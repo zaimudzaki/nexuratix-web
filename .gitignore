@@ -1,0 +1,16 @@
+# dependensi: jalankan `npm install` setelah clone
+node_modules/
+
+# hasil build
+dist/
+*.tsbuildinfo
+
+# keluaran ekspor Figma (bisa dibuat ulang: npm run figma:export)
+figma-kit/
+
+# lokal
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
