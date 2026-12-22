@@ -23,7 +23,7 @@ export default function HomeIntro() {
       <figure className="orbit rv" aria-label={`${x.hub.join(", ")}; ${x.orbit.join(", ")}`}>
         <div className="orbit-ring outer" aria-hidden="true">
           {x.orbit.map((o, i) => (
-            <span key={o} className={i % 2 ? "orbit-pill in" : "orbit-pill"} style={{ "--a": `${(360 / x.orbit.length) * i - 90}deg` } as React.CSSProperties}><i>{o}</i></span>
+            <span key={o} className="orbit-pill" style={{ "--a": `${(360 / x.orbit.length) * i - 90}deg` } as React.CSSProperties}><i>{o}</i></span>
           ))}
         </div>
         <div className="orbit-ring inner" aria-hidden="true" />
