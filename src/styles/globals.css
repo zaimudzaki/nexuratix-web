@@ -1307,30 +1307,33 @@ svg.fx-logo { grid-area: 1 / 1; }
 .intro2-points span { font: 400 34px/0.9 var(--serif); color: var(--lime); }
 .intro2-points b { display: block; font: 600 17px/1.3 var(--sans); }
 .intro2-points p { margin: 3px 0 0; font: 400 13px/1.5 var(--sans); color: var(--mute); }
-.orbit { container-type: inline-size; --r: 43cqw; position: relative; margin: 0; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
+.orbit { container-type: inline-size; --r: 42cqw; --r2: 29cqw; position: relative; margin: 0; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
 .orbit::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 20%, rgba(187, 242, 19, 0.22), transparent 55%), radial-gradient(circle, rgba(187, 242, 19, 0.08), transparent 65%); }
 .orbit-ring { position: absolute; border-radius: 50%; }
 .orbit-ring.outer { inset: 7%; border: 1px dashed rgba(187, 242, 19, 0.4); animation: orbitSpin 60s linear infinite; }
-.orbit-ring.inner { inset: 27%; border: 1px solid rgba(187, 242, 19, 0.5); box-shadow: 0 0 60px rgba(187, 242, 19, 0.12) inset; }
+.orbit-ring.inner { inset: 34.5%; border: 1px solid rgba(187, 242, 19, 0.5); box-shadow: 0 0 60px rgba(187, 242, 19, 0.12) inset; }
+.orbit-pill.in { --r: var(--r2); }
 .orbit-pill { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--r)); }
 .orbit-pill i { position: absolute; transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); }
-.orbit-pill i { display: block; white-space: nowrap; padding: 7px 16px; border-radius: 999px; background: var(--lime); color: #0a0d07; font: 700 italic 14px var(--sans); box-shadow: 0 0 24px rgba(187, 242, 19, 0.35); animation: orbitKeep 60s linear infinite; }
+.orbit-pill i { display: block; padding: 5px 12px; border-radius: 999px; width: max-content; white-space: nowrap; text-align: center; line-height: 1.2; background: var(--lime); color: #0a0d07; font: 700 italic clamp(9.5px, 2.2cqw, 12px) var(--sans); box-shadow: 0 0 24px rgba(187, 242, 19, 0.35); animation: orbitKeep 60s linear infinite; }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
 @keyframes orbitKeep { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a) - 360deg)); } }
-.orbit-core { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #0c1109; border: 1px solid rgba(187, 242, 19, 0.6); box-shadow: 0 0 50px rgba(187, 242, 19, 0.25); color: var(--lime); }
+.orbit-core { position: absolute; left: 50%; top: 50%; width: 20%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #0c1109; border: 1px solid rgba(187, 242, 19, 0.6); box-shadow: 0 0 50px rgba(187, 242, 19, 0.25); color: var(--lime); }
 .orbit-core svg { width: 72%; height: auto; }
-.orbit-hub { position: absolute; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--lime); background: #0a0d07; font: 600 14px var(--sans); white-space: nowrap; }
-.orbit-hub.h0 { left: 50%; top: 27%; }
-.orbit-hub.h1 { left: 30%; top: 64%; }
-.orbit-hub.h2 { left: 70%; top: 64%; }
+.orbit-hub { z-index: 2; position: absolute; transform: translate(-50%, -50%); padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--lime); background: #0a0d07; font: 600 13px var(--sans); white-space: nowrap; }
+.orbit-hub { --hr: 15.5%; }
+.orbit-hub.h0 { left: 50%; top: calc(50% - var(--hr)); }
+.orbit-hub.h1 { left: calc(50% - var(--hr) * 0.866); top: calc(50% + var(--hr) * 0.5); }
+.orbit-hub.h2 { left: calc(50% + var(--hr) * 0.866); top: calc(50% + var(--hr) * 0.5); }
 .orbit figcaption { position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font: 500 12px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
 @media (max-width: 980px) {
   .intro2 { grid-template-columns: 1fr; overflow-x: clip; }
-  .orbit { max-width: 440px; --r: 40cqw; }
+  .orbit { max-width: 440px; }
 }
 @media (max-width: 520px) {
-  .orbit-pill i { padding: 5px 11px; font-size: 12px; }
-  .orbit-hub { padding: 6px 12px; font-size: 12px; }
+  .orbit-pill i { padding: 3px 8px; }
+  .orbit { --r: 40.5cqw; --r2: 24.5cqw; }
+  .orbit-hub { padding: 4px 8px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .orbit-ring.outer, .orbit-pill i { animation: none; } }
 .facts-row b.long { font-size: clamp(32px, 3.3vw, 48px); line-height: 1.02; }

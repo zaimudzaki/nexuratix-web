@@ -170,7 +170,7 @@ export const home = tx({
       { h: "Jualan Bareng", p: "Kami ikut promosi dan menjual bersama tim kamu." },
     ],
     hub: ["Promotor", "Partner", "Penonton"],
-    orbit: ["Festival", "Fun run", "Konser", "Pameran", "Combat sports", "Seminar"],
+    orbit: ["Pameran", "Konser", "Konferensi", "Fun run", "Komunitas", "Kampus", "Pertunjukan", "Pensi", "Festival", "Seminar", "Olahraga", "Teater", "Workshop", "Expo", "Combat sports", "Bazar"],
     foot: "Satu ekosistem · Semua jenis event",
   },
   creatorsLabel: "Our Creator",
