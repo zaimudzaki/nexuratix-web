@@ -179,7 +179,7 @@ export const streetScene: CanvasScene<Scene> = {
 
 /** Footer: antrean penonton menuju GATE, dengan panggung festival besar menyala di belakangnya. */
 export default function Street({ title, cta, href }: { title: string; cta: string; href: string }) {
-  const ref = useCanvas<Scene>(streetScene, 2, 30);
+  const ref = useCanvas<Scene>(streetScene, 2, 30, true);
 
   return (
     <>

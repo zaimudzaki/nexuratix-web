@@ -16,8 +16,11 @@ export type Scene<S> = {
 let lastScroll = 0;
 if (typeof window !== "undefined") addEventListener("scroll", () => (lastScroll = performance.now()), { passive: true });
 
-/** fps < 60: animasi latar yang dibatasi kecepatannya dan berhenti sejenak saat scroll. */
-export function useCanvas<S>(scene: Scene<S>, cap = 2, fps = 60) {
+/**
+ * fps < 60: animasi dibatasi kecepatannya. pause = true: berhenti sejenak selama halaman di-scroll
+ * (hanya untuk latar besar seperti hero & jalan kota; ilustrasi solusi tetap jalan supaya tidak terlihat macet).
+ */
+export function useCanvas<S>(scene: Scene<S>, cap = 2, fps = 60, pause = false) {
   const ref = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef(scene);
   sceneRef.current = scene;
@@ -35,7 +38,7 @@ export function useCanvas<S>(scene: Scene<S>, cap = 2, fps = 60) {
     let last = 0;
     const loop = () => {
       const now = performance.now();
-      if (fps >= 60 || (now - last >= 1000 / fps && now - lastScroll > 160)) { last = now; draw(); }
+      if ((fps >= 60 || now - last >= 1000 / fps - 2) && (!pause || now - lastScroll > 160)) { last = now; draw(); }
       if (visible && !still) raf = requestAnimationFrame(loop);
     };
     const resize = () => {
@@ -63,7 +66,7 @@ export function useCanvas<S>(scene: Scene<S>, cap = 2, fps = 60) {
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [cap, fps]);
+  }, [cap, fps, pause]);
 
   return ref;
 }

@@ -8,6 +8,8 @@ import Shell from "@/components/Shell";
 import SubNav from "@/components/SubNav";
 import PageHead from "@/components/PageHead";
 import Plate from "@/components/Plate";
+import DashMock from "@/components/DashMock";
+import Tools from "@/components/Tools";
 import { creator, ecosystem, sitemap, solutions, statusLabel } from "@/lib/content";
 
 export default function SolutionDetailPage() {
@@ -52,6 +54,11 @@ export default function SolutionDetailPage() {
             </li>
           ))}
         </ol>
+      </section>
+      {s.slug === "ticketing" && <Tools compact />}
+      <section className="block wrap tight">
+        <DashMock slug={s.slug} />
+        <p className="guide-link rv">Mau tahu cara kerja tiap fitur? <a href={`/nexuraverse/guidebook#${s.slug}`}>Baca Guidebook {s.title} →</a></p>
         <nav className="pager rv" aria-label="Solusi lain">
           <a href={`/nexuraverse/solutions/${prev.slug}`}><small>← Sebelumnya</small>{prev.no}. {prev.title}</a>
           <a href={`/nexuraverse/solutions/${next.slug}`}><small>Berikutnya →</small>{next.no}. {next.title}</a>

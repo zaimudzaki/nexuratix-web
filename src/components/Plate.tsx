@@ -18,7 +18,7 @@ export default function Plate({ scene, motif, seed = 1, className = "plate" }: {
       ctx.drawImage(s.bg, 0, 0, w, h);
       def.fg(ctx, w, h, t, s.data);
     },
-  }, 2, 30);
+  }, 1.5, 60);
   return (
     <div className={className}>
       <canvas ref={ref} aria-hidden="true" />

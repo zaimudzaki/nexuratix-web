@@ -5,7 +5,7 @@
 //     /nexuraverse/ecosystem           Ecosystem Nexuraverse
 //     /nexuraverse/solutions           6 Solutions
 //     /nexuraverse/solutions/[slug]    detail tiap solusi
-//     /nexuraverse/microsite           contoh Event Microsite gratis
+//     /nexuraverse/guidebook           Guidebook: cara kerja tiap solusi & fitur
 //   Footer: /about /contact /demo /faq /legal
 // Sisi pembeli (Explore Events, Checkout, My Tickets & Referral, Login) ada di situs utama nexuratix.com,
 // jadi di sini cukup ditautkan lewat `links`.
@@ -47,17 +47,8 @@ export const footerLinks = [
   { label: "Legal", href: "/legal" },
 ];
 
-/** Navigasi utama: Home, Events, Solution, About, FAQ. Events & Solution berupa dropdown. */
+/** Navigasi utama: Home, Solution (dropdown), Guidebook, FAQ. Explore Events mengarah ke nexuratix.com. */
 export const sitemap = {
-  events: {
-    label: "Events",
-    side: "Buy Tickets",
-    href: links.explore,
-    pages: [
-      { id: "explore", label: "Explore Events", note: "Cari & beli tiket di nexuratix.com", href: links.explore, icon: "search" as IconId, ext: true },
-      { id: "tickets", label: "My Tickets & Referral", note: "E-ticket & reward setelah checkout", href: links.tickets, icon: "ticket" as IconId, ext: true },
-    ],
-  },
   creator: {
     label: "Solution",
     side: "Build Your Event",
@@ -65,11 +56,11 @@ export const sitemap = {
     pages: [
       { id: "ecosystem", label: "Ecosystem Nexuraverse", note: "Tiga pilar, satu fondasi AI", href: "/nexuraverse/ecosystem", icon: "grid" as IconId, ext: false },
       { id: "solutions", label: "6 Solutions", note: "Semua fitur & layanan", href: "/nexuraverse/solutions", icon: "spark" as IconId, ext: false },
-      { id: "microsite", label: "Event Microsite", note: "Halaman event gratis untuk tiap event", href: "/nexuraverse/microsite", icon: "page" as IconId, ext: false },
+      { id: "guidebook", label: "Guidebook", note: "Cara kerja tiap fitur & solusi", href: "/nexuraverse/guidebook", icon: "page" as IconId, ext: false },
     ],
   },
 };
-export type SitemapPageId = "explore" | "tickets" | "ecosystem" | "solutions" | "microsite";
+export type SitemapPageId = "explore" | "ecosystem" | "solutions" | "guidebook";
 
 export const contact = {
   email: "support@nexuratix.com",
@@ -86,15 +77,7 @@ export const csTopics = [
 ];
 export const validateUrl = "https://nexuratix.com/validasi-tiket";
 
-/* ───────────── Event Microsite (contoh) ───────────── */
-
-export const buyer = {
-  tiers: [
-    { id: "presale", name: "Presale", note: "Kuota terbatas, harga terendah.", mult: 1 },
-    { id: "reguler", name: "Reguler", note: "Akses festival area.", mult: 1.35 },
-    { id: "vip", name: "VIP", note: "Area depan panggung, jalur masuk khusus, merch.", mult: 2.4 },
-  ],
-};
+/* ───────────── Contoh event (poster di paket Figma) ───────────── */
 
 export type EventItem = {
   slug: string;
@@ -174,14 +157,10 @@ export const creator = {
 
 export const home = {
   heroTitle: ["Your Partner for", "Experience & Growth"],
-  heroCtas: [
-    { label: "Explore Events", href: links.explore, solid: true },
-    { label: "Book a Demo", href: "/demo", solid: false },
-  ],
   intro:
     "Trusted tech partner for event experience & growth Indonesia Creator. Penonton menemukan event dengan pengalaman terbaik serta event creator menjual lebih banyak tiket bersama kami.",
   partnersLabel: "Our Network",
-  partnerGroups: { company: "Company Partner", community: "Community Partner", media: "Media Partner", radio: "Radio & News Partner" },
+  partnerGroups: { event: "Event Partner", company: "Company Partner", community: "Community Partner", media: "Media Partner", radio: "Radio & News Partner" },
   sidesTitle: "Dua pintu, satu ekosistem",
   sidesSub: "Mau beli tiket atau mau bikin event, mulai dari sini.",
   sides: [
@@ -192,7 +171,6 @@ export const home = {
       seed: 7,
       items: [
         { label: "Explore Events", href: links.explore },
-        { label: "My Tickets & Referral", href: links.tickets },
         { label: "Masuk sebagai pembeli", href: links.loginBuyer },
       ],
       cta: { label: "Explore Events", href: links.explore },
@@ -204,7 +182,7 @@ export const home = {
       items: [
         { label: "Ecosystem Nexuraverse", href: "/nexuraverse/ecosystem" },
         { label: "6 Solutions", href: "/nexuraverse/solutions" },
-        { label: "Event Microsite", href: "/nexuraverse/microsite" },
+        { label: "Guidebook", href: "/nexuraverse/guidebook" },
         { label: "AI Partner", href: "/nexuraverse/solutions/ai" },
       ],
       cta: { label: "Book a Demo", href: "/demo" },
@@ -215,6 +193,8 @@ export const home = {
     { big: "100%", text: "Ticket & add-on fee masuk ke creator, platform fee ditanggung pembeli" },
     { big: "Jualan Bareng", text: "Kami ikut promosi dan menjual tiket bersama kamu" },
     { big: "Free Wristband", text: "Include platform fee, tanpa biaya tambahan" },
+    { big: "Alat Pendukung", text: "Scanner QR, device operasional, dan wristband RFID/NFC untuk hari-H" },
+    { big: "Semua Jenis Event", text: "Konser, fun run, combat sports, kampus, konferensi, sampai pameran" },
   ],
   faqTitle: "Pertanyaan yang sering masuk",
   faqSub: "Belum ketemu jawabannya? Chat CS kami langsung lewat WhatsApp untuk urusan tiket & pembayaran.",
@@ -364,6 +344,9 @@ export const solutions: Solution[] = [
       { name: "Tracking Links & QR", text: "Kunjungan, order, dan revenue per KOL, poster, atau media.", status: "live", kind: "Feature" },
       { name: "IG Comment-to-DM", text: "Komentar dengan kata kunci dibalas link tiket lewat DM.", status: "live", kind: "Feature" },
       { name: "KOL & Ads Management", text: "Kelola KOL dan iklan berbayar atas nama event creator.", status: "live", kind: "Service" },
+      { name: "Abandoned Cart Recovery", text: "Pembeli yang berhenti di tengah checkout diingatkan lewat WhatsApp dan email, lengkap dengan link untuk melanjutkan.", status: "live", kind: "Feature" },
+      { name: "Promo Code & Special Offer", text: "Kode promo, harga grup, dan akses tiket khusus untuk komunitas, pelajar, atau sponsor tertentu.", status: "live", kind: "Feature" },
+      { name: "Laporan Detail & Export", text: "Laporan penjualan, pembeli, order, dan kanal secara live, bisa diunduh ke Excel kapan saja.", status: "live", kind: "Feature" },
     ],
   },
   {
@@ -441,7 +424,7 @@ export const pages = {
   },
   demo: {
     title: "Book a Demo",
-    lead: "Ceritakan event-mu. Tim Nexuraverse akan menghubungi dalam satu hari kerja untuk sesi demo 30 menit.",
+    lead: "Susun event-mu dalam empat langkah: jenis event, detail, paket solusi, lalu kontak. Tim Nexuraverse menghubungi dalam satu hari kerja untuk sesi demo 30 menit.",
     scales: ["< 500 penonton", "500–5.000", "5.000–20.000", "> 20.000"],
   },
 };
@@ -459,7 +442,27 @@ export const creatorRings = {
 } as const;
 
 /** Logo partner asli (sumber: nexuratix.com). dark = logo putih, butuh dasar gelap. */
-export const partnerLogos: { name: string; src: string; group: "company" | "community" | "media" | "radio"; dark?: boolean }[] = [
+export const partnerLogos: { name: string; src: string; group: "event" | "company" | "community" | "media" | "radio"; dark?: boolean }[] = [
+  // Event Partner: organizer terverifikasi yang menjual tiket di nexuratix.com
+  { name: "Color Run Indonesia", src: "/partners/event-color-run-indonesia.webp", group: "event" },
+  { name: "Latar Cerita", src: "/partners/event-latar-cerita.webp", group: "event" },
+  { name: "Yorska Official", src: "/partners/event-yorska-official.webp", group: "event" },
+  { name: "CFD Samarinda", src: "/partners/event-cfd-samarinda.webp", group: "event" },
+  { name: "Triple M Management", src: "/partners/event-triple-m-management.webp", group: "event" },
+  { name: "MÖVINC", src: "/partners/event-m-vinc.webp", group: "event" },
+  { name: "Sanggorun", src: "/partners/event-sanggorun.webp", group: "event" },
+  { name: "MudaJago Project", src: "/partners/event-mudajago-project.svg", group: "event" },
+  { name: "Communication In Action", src: "/partners/event-communication-in-action.webp", group: "event" },
+  { name: "Pasar Swakarya", src: "/partners/event-pasar-swakarya.webp", group: "event" },
+  { name: "Raw Combat Sport", src: "/partners/event-raw-combat-sport.webp", group: "event" },
+  { name: "Fight Club Surabaya", src: "/partners/event-fight-club-surabaya.webp", group: "event" },
+  { name: "Beaufort Combat Sport", src: "/partners/event-beaufort-combat-sport.webp", group: "event" },
+  { name: "Ensiklomusika Music School", src: "/partners/event-ensiklomusika-music-school.webp", group: "event" },
+  { name: "Kreasi 3 Events", src: "/partners/event-ikb-makayoa-bersatu-kreasi-3-events.webp", group: "event" },
+  { name: "Safari Sarana Kreatif", src: "/partners/event-safari-sarana-kreatif.webp", group: "event" },
+  { name: "Rajadevis", src: "/partners/event-rajadevis.webp", group: "event" },
+  { name: "Socialize", src: "/partners/event-socialize-by-realway-media-digital.webp", group: "event" },
+  { name: "Open Mind", src: "/partners/event-open-mind.webp", group: "event" },
   { name: "Bobobox", src: "/partners/company-bobobox-vertical-positive-3.webp", group: "company" },
   { name: "Domino's Pizza", src: "/partners/company-dpz-2025-logo-combinationmark-vertical-300dpi-rgb.webp", group: "company" },
   { name: "Dulux", src: "/partners/company-dul-tag-cmyk.webp", group: "company" },

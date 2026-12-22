@@ -10,7 +10,7 @@ const STICKERS = [
 /** Nama halaman tujuan untuk tirai transisi. */
 const NAMES: [RegExp, string][] = [
   [/events(\/|--)[a-z0-9-]+/, "Event Microsite"], [/events/, "Explore Events"], [/tickets/, "My Tickets"], [/checkout/, "Checkout"],
-  [/nexuraverse(\/|--)ecosystem/, "Ecosystem"], [/nexuraverse(\/|--)solutions(\/|--)[a-z]+/, ""], [/nexuraverse(\/|--)solutions/, "6 Solutions"], [/nexuraverse/, "Nexuraverse"],
+  [/nexuraverse(\/|--)ecosystem/, "Ecosystem"], [/nexuraverse(\/|--)guidebook/, "Guidebook"], [/nexuraverse(\/|--)solutions(\/|--)[a-z]+/, ""], [/nexuraverse(\/|--)solutions/, "6 Solutions"], [/nexuraverse/, "Nexuraverse"],
   [/about/, "About"], [/contact/, "Contact"], [/demo/, "Book a Demo"], [/faq/, "FAQ"], [/legal/, "Legal"],
 ];
 /** Markup tirai: statis, tidak dibandingkan React saat hidrasi. */

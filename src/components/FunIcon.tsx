@@ -65,7 +65,7 @@ const BY_NAME: Record<string, FunId> = {
   "Promo di Kanal Nexuratix": "megaphone", "Desain Materi Promo": "brush",
   "Agent & Affiliate Links": "link", "Pre-registration & Presale": "rocket",
   "Agent Dashboard": "chart", "Meta & TikTok Pixel": "pixel", "Tracking Links & QR": "qr", "IG Comment-to-DM": "dm",
-  "KOL & Ads Management": "star", Government: "gov", Academia: "cap", "Sponsor & Tenant": "handshake", Community: "people",
+  "KOL & Ads Management": "star", "Abandoned Cart Recovery": "bell", "Promo Code & Special Offer": "tag", "Laporan Detail & Export": "chart", Government: "gov", Academia: "cap", "Sponsor & Tenant": "handshake", Community: "people",
   Media: "mic", "IP & Concept Development": "bulb", "Event OS Lite": "clipboard", "Production Network": "network",
   "AI Microsite Builder": "magic", "AI Admin": "robot", "AI Event Assistant": "bot-chat",
 };

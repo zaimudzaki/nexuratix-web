@@ -17,8 +17,9 @@ function Row({ items, reverse = false, speed }: { items: Logo[]; reverse?: boole
   );
 }
 
-/** Our Network: logo asli partner Nexuratix dalam dua pita berjalan berlawanan arah. */
+/** Our Network: logo asli partner Nexuratix (event, company, radio, media, community) dalam tiga pita berjalan. */
 export default function Partners() {
+  const e = partnerLogos.filter((p) => p.group === "event");
   const a = partnerLogos.filter((p) => p.group === "company" || p.group === "radio");
   const b = partnerLogos.filter((p) => p.group === "media" || p.group === "community");
   return (
@@ -27,8 +28,9 @@ export default function Partners() {
         <h2 id="net-title">{home.partnersLabel}</h2>
         <p className="mono-sub">{Object.values(home.partnerGroups).join(" · ")}</p>
       </header>
-      <Row items={a} speed={90} />
-      <Row items={b} speed={80} reverse />
+      <Row items={e} speed={75} />
+      <Row items={a} speed={90} reverse />
+      <Row items={b} speed={80} />
     </section>
   );
 }

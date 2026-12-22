@@ -205,7 +205,7 @@ export function heroScene(variant: Variant): Scene<S> {
 }
 
 export default function Hero({ title, variant = "buyer", ctas }: { title: string[]; variant?: Variant; ctas?: readonly { label: string; href: string; solid?: boolean }[] }) {
-  const ref = useCanvas<S>(heroScene(variant), 2, 30);
+  const ref = useCanvas<S>(heroScene(variant), 2, 30, true);
 
   useEffect(() => {
     const el = ref.current;

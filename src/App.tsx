@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "@/pages/HomePage";
-import EventMicrositePage from "@/pages/EventMicrositePage";
+import GuidebookPage from "@/pages/GuidebookPage";
 import NexuraversePage from "@/pages/NexuraversePage";
 import EcosystemPage from "@/pages/EcosystemPage";
 import SolutionsPage from "@/pages/SolutionsPage";
@@ -40,8 +40,9 @@ export default function App() {
         <Route path="/nexuraverse/ecosystem" element={<EcosystemPage />} />
         <Route path="/nexuraverse/solutions" element={<SolutionsPage />} />
         <Route path="/nexuraverse/solutions/:slug" element={<SolutionDetailPage />} />
-        <Route path="/nexuraverse/microsite" element={<EventMicrositePage />} />
-        <Route path="/nexuraverse/microsite/:slug" element={<EventMicrositePage />} />
+        <Route path="/nexuraverse/guidebook" element={<GuidebookPage />} />
+        {/* Event Microsite sekarang bagian dari solusi Ticketing (fitur Free Microsite) */}
+        <Route path="/nexuraverse/microsite/*" element={<GoTo href="/nexuraverse/solutions/ticketing" />} />
         {/* halaman footer */}
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

@@ -13,7 +13,7 @@ const transitions = [
     spec: "Tutup 0,58 s · buka 0,75 s · cubic-bezier(.7,0,.25,1) + pantulan logo", label: "",
   },
   {
-    id: "nv", k: "fun", logo: "nv", name: "Logo Pop · Nexuraverse", when: "Pindah ke halaman Solution: Nexuraverse, Ecosystem, 6 Solutions, tiap solusi, dan Event Microsite.",
+    id: "nv", k: "fun", logo: "nv", name: "Logo Pop · Nexuraverse", when: "Pindah ke halaman Solution: Nexuraverse, Ecosystem, 6 Solutions, tiap solusi, dan Guidebook.",
     frames: ["Klik fitur Nexuraverse", "Lingkaran lime membesar, logo Nexuraverse memantul masuk + stiker kecil", "Halaman baru: logo mengecil, lingkaran menyusut ke tengah"],
     spec: "Sama dengan Logo Pop Nexuratix, hanya logonya yang berganti", label: "",
   },

@@ -5,6 +5,8 @@ import Partners from "@/components/Partners";
 import Sides from "@/components/Sides";
 import Facts from "@/components/Facts";
 import Faq from "@/components/Faq";
+import EventTypes from "@/components/EventTypes";
+import Tools from "@/components/Tools";
 import { home } from "@/lib/content";
 import Seo from "@/components/Seo";
 
@@ -13,12 +15,14 @@ export default function Home() {
   return (
     <Shell current="home" street={home.street}>
       <Seo />
-      <Hero title={home.heroTitle} variant="home" ctas={home.heroCtas} />
+      <Hero title={home.heroTitle} variant="home" />
       <Intro text={home.intro} />
-      <Partners />
       <Facts />
+      <EventTypes />
+      <Tools />
       <Sides />
       <Faq />
+      <Partners />
     </Shell>
   );
 }

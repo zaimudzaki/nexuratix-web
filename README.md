@@ -34,7 +34,8 @@ Buka `http://localhost:5173`. Folder `node_modules` sengaja tidak ikut di repo, 
 | `/nexuraverse/ecosystem` | `EcosystemPage.tsx` | Creator: Ecosystem |
 | `/nexuraverse/solutions` | `SolutionsPage.tsx` | Creator: 6 Solutions |
 | `/nexuraverse/solutions/:slug` | `SolutionDetailPage.tsx` | Creator: detail solusi |
-| `/nexuraverse/microsite` | `EventMicrositePage.tsx` | Creator: contoh Event Microsite |
+| `/nexuraverse/guidebook` | `GuidebookPage.tsx` | Creator: Guidebook (cara kerja tiap solusi & fitur) |
+| `/nexuraverse/microsite` | `App.tsx` (`GoTo`) | Redirect ke solusi Ticketing (Free Microsite) |
 | `/events`, `/events/*`, `/checkout` | `App.tsx` (`GoTo`) | Redirect ke nexuratix.com |
 | `/tickets` | `App.tsx` (`GoTo`) | Redirect ke nexuratix.com/tiket |
 | `/about`, `/contact`, `/demo`, `/faq`, `/legal` | `AboutPage.tsx` dst. | Halaman footer |
@@ -43,7 +44,7 @@ Buka `http://localhost:5173`. Folder `node_modules` sengaja tidak ikut di repo, 
 
 Routing ada di `src/App.tsx`.
 
-Navbar (`components/Mast.tsx`): Home · Events ▾ (Explore Events, My Tickets & Referral, ke nexuratix.com) · Solution ▾ (Ecosystem, 6 Solutions, Event Microsite) · About · FAQ, dengan tombol Book a Demo dan Login ▾ (pembeli: nexuratix.com/masuk, creator: creator.nexuratix.com/masuk). Semua URL eksternal ada di `links` di `content.ts`.
+Navbar (`components/Mast.tsx`): Home · Solution ▾ (Ecosystem, 6 Solutions, Guidebook, dan keenam solusi) · Guidebook · FAQ, dengan tombol Explore Events (ke nexuratix.com), Book a Demo, dan Login ▾ (pembeli: nexuratix.com/masuk, creator: creator.nexuratix.com/masuk). Semua URL eksternal ada di `links` di `content.ts`.
 
 ## Struktur folder
 
@@ -55,7 +56,8 @@ src/
 ├─ components/           section & UI (Hero, Mast, Partners, Line, Street, …)
 │  └─ xp/                lapisan motion & interaksi (transisi, preloader, stiker, smooth scroll, …)
 ├─ lib/
-│  ├─ content.ts         SEMUA teks & data (event, solusi, FAQ, kontak, sitemap)
+│  ├─ content.ts         teks & data utama (solusi, FAQ, kontak, sitemap, logo partner)
+│  ├─ guide.ts           jenis event, alat pendukung, Guidebook, template event untuk Book a Demo
 │  ├─ paint.ts           primitif gambar canvas (langit, bukit, gedung, kerumunan, lampu)
 │  ├─ stage.ts           panggung festival (hero & footer)
 │  ├─ scenes.ts          ilustrasi kartu solusi & poster event
@@ -72,10 +74,10 @@ public/                  favicon, logo partner (`partners/`), logo Nexuraverse (
 ## Hal penting untuk engineer
 
 ### 1. Konten & data masih contoh
-Semua isi ada di `src/lib/content.ts`. Statistik, contoh event di Event Microsite, dan tier tiket masih **data contoh**. Logo partner (`partnerLogos`) diambil dari nexuratix.com. Yang perlu disambungkan:
+Isi ada di `src/lib/content.ts` dan `src/lib/guide.ts`. Statistik dan angka di mockup dashboard (`components/DashMock.tsx`) masih **data contoh**. Logo partner (`partnerLogos`) diambil dari nexuratix.com; Event Partner adalah organizer terverifikasi yang menjual tiket di sana. Yang perlu disambungkan:
 
-- **Event Microsite** (`pages/EventMicrositePage.tsx`): halaman contoh; tombol beli & referral mengarah ke nexuratix.com.
-- **Book a Demo** (`components/DemoForm.tsx`): sekarang membuka email (`mailto:`). Ganti dengan API / CRM.
+- **Book a Demo** (`components/DemoForm.tsx`): alur 4 langkah (template jenis event → detail event → paket solusi → kontak), lalu layar upgrade/add-on solusi. Sekarang hasilnya dikirim lewat email (`mailto:`). Ganti dengan API / CRM, atau sambungkan ke pembuatan event di creator.nexuratix.com.
+- **Mockup dashboard** (`components/DashMock.tsx`): HTML/CSS statis per solusi, ganti dengan screenshot atau data asli bila dashboard sudah final.
 - **Chat CS** di FAQ: link WhatsApp di `home.faqCs`.
 
 ### 2. Navigasi sengaja muat ulang halaman penuh
@@ -92,7 +94,7 @@ Panggung, kota, landmark, kerumunan, antrean gate, poster event, dan ilustrasi s
 
 - resolusi layar,
 - animasi berhenti saat tidak terlihat,
-- fps dibatasi dan animasi istirahat saat di-scroll supaya scroll tetap mulus,
+- latar besar (hero & jalan kota) dibatasi 30fps dan istirahat saat di-scroll; ilustrasi solusi tetap jalan 60fps supaya tidak terlihat macet,
 - satu frame statis untuk pengguna yang memilih *reduced motion*.
 
 Parallax hero dikerjakan CSS transform (`components/Hero.tsx`).
