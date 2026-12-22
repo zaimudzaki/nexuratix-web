@@ -27,7 +27,7 @@ const sizes = { desktop: [1440, 900], mobile: [390, 844] } as const;
 function illustrations(): Out[] {
   const out: Out[] = [];
   for (const [dev, [w, h]] of Object.entries(sizes)) {
-    for (const v of ["home", "buyer", "creator"] as const) {
+    for (const v of ["home", "creator"] as const) {
       const sc = heroScene(v);
       out.push({ path: `01-hero/hero-${v}-${dev}.svg`, data: record(`Hero ${v} ${dev}`, w, h, (ctx) => sc.frame(ctx, w, h, T, sc.setup(w, h))) });
     }
