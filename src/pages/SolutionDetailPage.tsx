@@ -8,9 +8,10 @@ import Shell from "@/components/Shell";
 import SubNav from "@/components/SubNav";
 import PageHead from "@/components/PageHead";
 import Plate from "@/components/Plate";
-import DashMock from "@/components/DashMock";
+import DemoDash from "@/components/DemoDash";
 import Tools from "@/components/Tools";
 import { creator, ecosystem, sitemap, solutions, statusLabel } from "@/lib/content";
+import { t } from "@/lib/i18n";
 
 export default function SolutionDetailPage() {
   const { slug } = useParams();
@@ -28,8 +29,8 @@ export default function SolutionDetailPage() {
         sub={s.lead}
       >
         <p className="phead-tags">
-          {s.slug === "ai" ? <span>Fondasi semua pilar</span> : pillars.map((p) => <span key={p.id}>Pilar · {p.title}</span>)}
-          <span>{s.features.length} fitur · semua live</span>
+          {s.slug === "ai" ? <span>{t("Fondasi semua pilar", "Foundation of every pillar")}</span> : pillars.map((p) => <span key={p.id}>{t("Pilar", "Pillar")} · {p.title}</span>)}
+          <span>{s.features.length} {t("fitur · semua live", "features · all live")}</span>
         </p>
       </PageHead>
       <SubNav side="creator" current="solutions" />
@@ -43,7 +44,7 @@ export default function SolutionDetailPage() {
             </li>
           ))}
         </ul>
-        <h2 className="sec-title rv">Fitur & layanan</h2>
+        <h2 className="sec-title rv">{t("Fitur & layanan", "Features & services")}</h2>
         <ol className="feat-grid">
           {s.features.map((f, k) => (
             <li key={f.name} className="feat rv rv-box">
@@ -57,11 +58,11 @@ export default function SolutionDetailPage() {
       </section>
       {s.slug === "ticketing" && <Tools compact />}
       <section className="block wrap tight">
-        <DashMock slug={s.slug} />
-        <p className="guide-link rv">Mau tahu cara kerja tiap fitur? <a href={`/nexuraverse/guidebook#${s.slug}`}>Baca Guidebook {s.title} →</a></p>
-        <nav className="pager rv" aria-label="Solusi lain">
-          <a href={`/nexuraverse/solutions/${prev.slug}`}><small>← Sebelumnya</small>{prev.no}. {prev.title}</a>
-          <a href={`/nexuraverse/solutions/${next.slug}`}><small>Berikutnya →</small>{next.no}. {next.title}</a>
+        {s.slug === "ticketing" && <DemoDash />}
+        <p className="guide-link rv">{t("Mau tahu cara kerja tiap fitur?", "Want to know how each feature works?")} <a href={`/nexuraverse/guidebook#${s.slug}`}>{t("Baca Guidebook", "Read the Guidebook for")} {s.title} →</a></p>
+        <nav className="pager rv" aria-label={t("Solusi lain", "Other solutions")}>
+          <a href={`/nexuraverse/solutions/${prev.slug}`}><small>← {t("Sebelumnya", "Previous")}</small>{prev.no}. {prev.title}</a>
+          <a href={`/nexuraverse/solutions/${next.slug}`}><small>{t("Berikutnya", "Next")} →</small>{next.no}. {next.title}</a>
         </nav>
       </section>
       <LimeCta {...limeCta} />

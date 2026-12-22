@@ -2,10 +2,11 @@
 // dan template event untuk alur Book a Demo. Copy tanpa tanda pisah panjang.
 import type { FunId } from "@/components/FunIcon";
 import type { SolutionSlug } from "./content";
+import { tx } from "./i18n";
 
 /* ───────────── Untuk semua jenis event ───────────── */
 
-export const eventTypes = {
+export const eventTypes = tx({
   title: "Dibuat untuk semua jenis event",
   sub: "Dari pentas kampus 50 orang sampai festival puluhan ribu penonton, satu platform yang sama.",
   items: [
@@ -19,11 +20,11 @@ export const eventTypes = {
     { title: "Teater & pertunjukan", text: "Denah kursi per tier, jadwal pertunjukan, dan add-on program.", icon: "seat" as FunId },
   ],
   alsoSell: ["parkir", "merchandise", "race pack", "voucher F&B", "shuttle", "loker", "meet & greet", "upgrade tiket"],
-};
+});
 
 /* ───────────── Alat pendukung hari-H ───────────── */
 
-export const tools = {
+export const tools = tx({
   title: "Alat pendukung hari-H",
   sub: "Selain sistemnya, kami siapkan perangkatnya. Tim kamu tinggal fokus ke penonton.",
   items: [
@@ -40,13 +41,13 @@ export const tools = {
       uses: ["Tap masuk dan keluar zona tanpa antre", "Warna dan akses berbeda per kategori", "Bisa dipakai untuk crew pass dan akreditasi"],
     },
   ],
-};
+});
 
 /* ───────────── Guidebook ───────────── */
 
 export type Guide = { slug: SolutionSlug; for: string; steps: { h: string; p: string }[]; benefits: Record<string, string>; faq: { q: string; a: string }[] };
 
-export const guidebook = {
+export const guidebook = tx({
   title: "Guidebook",
   lead: "Cara kerja setiap solusi dan fitur Nexuraverse, langkah demi langkah, plus manfaatnya untuk event kamu. Baca di sini dulu sebelum tanya ke tim kami.",
   manual: "https://nexuratix.com/manual-book-creator",
@@ -78,19 +79,17 @@ export const guidebook = {
       },
       faq: [
         { q: "Berapa biaya untuk creator?", a: "Ticketing fee ditanggung pembeli, jadi tiket dan add-on diterima 100% oleh creator. Event gratis Rp0." },
-        { q: "Bisa jual tiket di pintu?", a: "Bisa, lewat OTS di Gate dengan QRIS, memakai kuota yang sama dengan penjualan online." },
       ],
     },
     {
       slug: "gamification", for: "Event yang ingin penonton mengajak teman dan kembali di edisi berikutnya.",
       steps: [
-        { h: "Nyalakan referral", p: "Tentukan target ajakan dan hadiahnya: cashback, voucher, atau upgrade." },
+        { h: "Siapkan tantangan", p: "Tentukan quest, cap paspor, dan hadiah untuk penonton yang paling aktif." },
         { h: "Bagikan kartu share", p: "Pembeli mendapat SIM Share Card personal untuk IG Story dan WhatsApp." },
         { h: "Main di venue", p: "Penonton scan QR di booth sponsor, kumpulkan poin dan cap paspor." },
         { h: "Lihat peringkat", p: "Leaderboard pengajak dan agent, lalu bagikan hadiah ke yang teratas." },
       ],
       benefits: {
-        "Referral Rewards": "Setiap pembeli bisa jadi penjual tiket berikutnya.",
         "Referral & Agent Leaderboard": "Kompetisi sehat yang mendorong penjualan.",
         "SIM Share Card": "Promosi organik dari pembeli sendiri.",
         "Digital Passport": "Alasan kuat untuk datang ke edisi berikutnya.",
@@ -98,13 +97,13 @@ export const guidebook = {
         "3D Venue & Seating": "Pembeli lebih yakin memilih kursi dan area.",
       },
       faq: [
-        { q: "Siapa yang menanggung hadiah referral?", a: "Hadiah diambil dari sebagian harga tiket teman yang sudah dibayar, jadi tidak ada biaya di muka." },
+        { q: "Apakah sponsor bisa ikut mendanai hadiah?", a: "Bisa. Quest dan hadiah bisa digarap bersama sponsor sebagai added value untuk mereka." },
       ],
     },
     {
       slug: "marketing", for: "Event yang butuh bantuan jualan dan ingin tahu kanal mana yang paling menghasilkan.",
       steps: [
-        { h: "Buat link per kanal", p: "Setiap KOL, agent, komunitas, poster, dan iklan mendapat link atau QR sendiri." },
+        { h: "Buat link per kanal", p: "Setiap KOL, agent, komunitas, poster, dan iklan mendapat link atau QR sendiri. Nyalakan referral rewards supaya pembeli ikut mengajak teman." },
         { h: "Promosi bareng", p: "Tim Nexuratix ikut mempromosikan lewat Instagram, email blast, dan jaringan agent." },
         { h: "Pulihkan pembeli", p: "Promo code untuk segmen tertentu dan pengingat untuk checkout yang belum selesai." },
         { h: "Ukur hasilnya", p: "Laporan kunjungan, order, dan revenue per kanal, bisa diekspor kapan saja." },
@@ -113,6 +112,7 @@ export const guidebook = {
         "Promo di Kanal Nexuratix": "Jangkauan ke database pembeli Nexuratix.",
         "Desain Materi Promo": "Materi siap pakai tanpa menyewa desainer.",
         "Agent & Affiliate Links": "Komisi agent dihitung otomatis.",
+        "Referral Rewards": "Setiap pembeli bisa jadi penjual tiket berikutnya.",
         "Pre-registration & Presale": "Demand terukur sebelum tiket dibuka.",
         "Agent Dashboard": "Agent memantau penjualan sendiri tanpa tanya admin.",
         "Meta & TikTok Pixel": "Iklan lebih tepat sasaran dan hemat budget.",
@@ -125,6 +125,7 @@ export const guidebook = {
       },
       faq: [
         { q: "Apakah wajib memakai jasa promosi Nexuratix?", a: "Tidak. Fitur tracking bisa dipakai sendiri, layanan promosi bisa ditambahkan kapan saja." },
+        { q: "Siapa yang menanggung hadiah referral?", a: "Hadiah diambil dari sebagian harga tiket teman yang sudah dibayar, jadi tidak ada biaya di muka." },
       ],
     },
     {
@@ -159,9 +160,7 @@ export const guidebook = {
         "Event OS Lite": "Tahu kapan event mulai untung.",
         "Production Network": "Vendor terpercaya tanpa mencari dari nol.",
       },
-      faq: [
-        { q: "Bagaimana skema bagi hasilnya?", a: "Nexuratix ikut menanggung risiko lewat revenue share. Detailnya disepakati per proyek." },
-      ],
+      faq: [],
     },
     {
       slug: "ai", for: "Semua creator, sebagai asisten di setiap solusi.",
@@ -181,13 +180,13 @@ export const guidebook = {
       ],
     },
   ] as Guide[],
-};
+});
 
 /* ───────────── Template event untuk Book a Demo ───────────── */
 
 export type EventTemplate = { id: string; title: string; text: string; icon: FunId; tickets: string[]; addons: string[]; suggest: SolutionSlug[] };
 
-export const templates: EventTemplate[] = [
+export const templates: EventTemplate[] = tx([
   { id: "concert", title: "Konser", text: "Satu malam, satu panggung.", icon: "mic", tickets: ["Presale", "Reguler", "VIP"], addons: ["Merchandise", "Parkir"], suggest: ["ticketing", "marketing"] },
   { id: "festival", title: "Festival multi-hari", text: "Day pass, weekend pass, tenant.", icon: "confetti", tickets: ["Day pass", "Weekend pass", "VIP"], addons: ["Parkir", "Loker", "Voucher F&B"], suggest: ["ticketing", "gamification", "marketing", "pentahelix"] },
   { id: "run", title: "Fun run", text: "Kategori jarak dan race pack.", icon: "rocket", tickets: ["5K", "10K", "Half marathon"], addons: ["Jersey", "Race pack delivery"], suggest: ["ticketing", "gamification", "marketing"] },
@@ -197,11 +196,4 @@ export const templates: EventTemplate[] = [
   { id: "community", title: "Komunitas & workshop", text: "RSVP gratis atau kelas berbayar.", icon: "people", tickets: ["RSVP gratis", "Kelas"], addons: ["Kit workshop"], suggest: ["ticketing", "gamification"] },
   { id: "expo", title: "Pameran & expo", text: "Tiket harian dan booth sponsor.", icon: "pin", tickets: ["Harian", "Terusan"], addons: ["Parkir", "Audio guide"], suggest: ["ticketing", "gamification", "pentahelix"] },
   { id: "theater", title: "Teater & pertunjukan", text: "Kursi bernomor per tier.", icon: "seat", tickets: ["Balkon", "Mezzanine", "Orchestra"], addons: ["Buku program"], suggest: ["ticketing", "marketing"] },
-];
-
-/* ───────────── Mockup dashboard per solusi ───────────── */
-
-export const dashIntro = {
-  title: "Dashboard yang kamu dapat",
-  sub: "Gambaran tampilan dashboard creator untuk solusi ini. Angka hanya contoh.",
-};
+]);

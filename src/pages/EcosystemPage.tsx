@@ -8,6 +8,7 @@ import EcoDiagram from "@/components/EcoDiagram";
 import Line from "@/components/Line";
 import { creator, ecosystem, sitemap } from "@/lib/content";
 import Seo from "@/components/Seo";
+import { t } from "@/lib/i18n";
 
 export default function EcosystemPage() {
   return (
@@ -21,8 +22,8 @@ export default function EcosystemPage() {
       </section>
       <section className="block wrap tight">
         <header className="block-head rv">
-          <h2>Perjalanan event creator</h2>
-          <p className="mono-sub">Enam tahap, dari memilih platform sampai evaluasi, dan fitur yang menjawab tiap tahap.</p>
+          <h2>{t("Perjalanan event creator", "The event creator journey")}</h2>
+          <p className="mono-sub">{t("Enam tahap, dari memilih platform sampai evaluasi, dan fitur yang menjawab tiap tahap.", "Six stages, from choosing a platform to the post-event review, and the features that answer each one.")}</p>
         </header>
         <JourneyPath steps={ecosystem.journey} />
       </section>

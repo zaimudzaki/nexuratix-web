@@ -1,5 +1,6 @@
 import Logo from "@/components/Logo";
 import { useEffect, useRef } from "react";
+import { t } from "@/lib/i18n";
 
 /**
  * Preloader kunjungan pertama: wordmark NEXURATIX terisi lime dari kiri sambil persen naik,
@@ -28,7 +29,7 @@ export default function Preloader() {
     <div id="pre" className="pre" aria-hidden="true">
       <div className="pre-mark"><span className="pre-base"><Logo /></span><span className="pre-fill"><Logo title="Nexuratix" /></span></div>
       <span className="pre-num" ref={num}>0%</span>
-      <span className="pre-sub">Tiket · Event · Creator</span>
+      <span className="pre-sub">{t("Tiket · Event · Creator", "Tickets · Events · Creators")}</span>
     </div>
   );
 }

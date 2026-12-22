@@ -58,6 +58,8 @@ src/
 ├─ lib/
 │  ├─ content.ts         teks & data utama (solusi, FAQ, kontak, sitemap, logo partner)
 │  ├─ guide.ts           jenis event, alat pendukung, Guidebook, template event untuk Book a Demo
+│  ├─ i18n.ts            bahasa ID/EN: t(), tx(), setLang()
+│  ├─ en.ts              kamus English untuk isi content.ts & guide.ts
 │  ├─ paint.ts           primitif gambar canvas (langit, bukit, gedung, kerumunan, lampu)
 │  ├─ stage.ts           panggung festival (hero & footer)
 │  ├─ scenes.ts          ilustrasi kartu solusi & poster event
@@ -74,10 +76,11 @@ public/                  favicon, logo partner (`partners/`), logo Nexuraverse (
 ## Hal penting untuk engineer
 
 ### 1. Konten & data masih contoh
-Isi ada di `src/lib/content.ts` dan `src/lib/guide.ts`. Statistik dan angka di mockup dashboard (`components/DashMock.tsx`) masih **data contoh**. Logo partner (`partnerLogos`) diambil dari nexuratix.com; Event Partner adalah organizer terverifikasi yang menjual tiket di sana. Yang perlu disambungkan:
+Isi ada di `src/lib/content.ts` dan `src/lib/guide.ts`. Statistik dan percakapan di demo AI Partner (`components/AiDemo.tsx`) masih **data contoh**. Logo partner (`partnerLogos`) diambil dari nexuratix.com; Our Creator berisi organizer terverifikasi yang menjual tiket di sana. Yang perlu disambungkan:
 
 - **Book a Demo** (`components/DemoForm.tsx`): alur 4 langkah (template jenis event → detail event → paket solusi → kontak), lalu layar upgrade/add-on solusi. Sekarang hasilnya dikirim lewat email (`mailto:`). Ganti dengan API / CRM, atau sambungkan ke pembuatan event di creator.nexuratix.com.
-- **Mockup dashboard** (`components/DashMock.tsx`): HTML/CSS statis per solusi, ganti dengan screenshot atau data asli bila dashboard sudah final.
+- **Dashboard demo** (`components/DemoDash.tsx`, gambar di `public/demo-dashboard/`): screenshot mode demo creator.nexuratix.com, tampil di solusi Ticketing. Ambil ulang screenshot bila tampilan dashboard berubah.
+- **Bahasa ID/EN** (`lib/i18n.ts`): pilihan disimpan di localStorage (`nx-lang`), default ID. Isi `content.ts` & `guide.ts` dibungkus `tx()` dan diterjemahkan lewat kamus `lib/en.ts` (kunci = teks Indonesia persis). Teks di komponen memakai `t("Indonesia", "English")`. Kalau mengubah teks Indonesia di file konten, ubah juga kuncinya di `en.ts`, kalau tidak versi English akan tetap tampil Indonesia.
 - **Chat CS** di FAQ: link WhatsApp di `home.faqCs`.
 
 ### 2. Navigasi sengaja muat ulang halaman penuh

@@ -1,4 +1,5 @@
 import { ecosystem, solutions } from "@/lib/content";
+import { t } from "@/lib/i18n";
 
 /**
  * Kartu bertumpuk (sticky) untuk tiga pilar + fondasi AI.
@@ -12,8 +13,8 @@ export default function PillarStack() {
   return (
     <section className="stack wrap" aria-labelledby="stack-title">
       <header className="block-head rv">
-        <h2 id="stack-title">Tiga pilar, satu fondasi AI</h2>
-        <p className="mono-sub">Scroll untuk membuka tiap lapisan</p>
+        <h2 id="stack-title">{t("Tiga pilar, satu fondasi AI", "Three pillars, one AI foundation")}</h2>
+        <p className="mono-sub">{t("Scroll untuk membuka tiap lapisan", "Scroll to open each layer")}</p>
       </header>
       <ol className="stack-list">
         {cards.map((c, i) => {
@@ -22,7 +23,7 @@ export default function PillarStack() {
             <li key={c.no} className={`stack-card sc-${i}`} style={{ ["--i" as string]: i }}>
               <div className="sc-top">
                 <span className="sc-no">{c.no}</span>
-                <span className="sc-count">{sols.reduce((n, s) => n + s.features.length, 0)} fitur</span>
+                <span className="sc-count">{sols.reduce((n, s) => n + s.features.length, 0)} {t("fitur", "features")}</span>
               </div>
               <h3>{c.title}</h3>
               <p className="sc-text">{c.text}</p>
@@ -33,10 +34,10 @@ export default function PillarStack() {
                     <a key={s.slug} href={`/nexuraverse/solutions/${s.slug}`} className="sc-sol" data-fx={s.title}>
                       <b>{s.title}</b>
                       <span>{s.usp[0]?.h}</span>
-                      <i className="sc-meter" aria-label={`${live} dari ${s.features.length} fitur sudah live`}>
+                      <i className="sc-meter" aria-label={t(`${live} dari ${s.features.length} fitur sudah live`, `${live} of ${s.features.length} features live`)}>
                         <em style={{ width: `${Math.round((live / s.features.length) * 100)}%` }} />
                       </i>
-                      <small>{live} fitur live</small>
+                      <small>{live} {t("fitur live", "features live")}</small>
                     </a>
                   );
                 })}

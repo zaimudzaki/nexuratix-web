@@ -1,5 +1,6 @@
 import FunIcon from "./FunIcon";
 import { becomeCreator as b } from "@/lib/content";
+import { t } from "@/lib/i18n";
 
 /** Langkah jadi creator + manfaat + modul manual book (konten dari nexuratix.com/become-creator). */
 export default function BecomeCreator() {
@@ -27,13 +28,13 @@ export default function BecomeCreator() {
       <div className="manual rv">
         <div>
           <small>Manual Book Creator · {b.modules.length} modul</small>
-          <p>Panduan resmi dari membuat event sampai mencairkan dana.</p>
+          <p>{t("Panduan resmi dari membuat event sampai mencairkan dana.", "The official guide, from creating an event to withdrawing funds.")}</p>
         </div>
         <ol>{b.modules.map((m, i) => <li key={m}><span>{String(i + 1).padStart(2, "0")}</span>{m}</li>)}</ol>
       </div>
       <p className="center-cta rv">
-        <a className="btn-frame solid" href={b.register} target="_blank" rel="noopener noreferrer">Daftar jadi creator ↗</a>{" "}
-        <a className="btn-frame" href={b.manual} target="_blank" rel="noopener noreferrer">Buka Manual Book ↗</a>
+        <a className="btn-frame solid" href={b.register} target="_blank" rel="noopener noreferrer">{t("Daftar jadi creator", "Sign up as a creator")} ↗</a>{" "}
+        <a className="btn-frame" href={b.manual} target="_blank" rel="noopener noreferrer">{t("Buka Manual Book", "Open the Manual Book")} ↗</a>
       </p>
     </section>
   );

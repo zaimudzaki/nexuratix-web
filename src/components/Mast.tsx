@@ -2,12 +2,14 @@ import Logo from "@/components/Logo";
 import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { links, sitemap, solutions } from "@/lib/content";
+import { t } from "@/lib/i18n";
+import LangSwitch from "./LangSwitch";
 
 type Drop = "solution" | "login" | null;
 
 const loginOpts = [
-  { label: "Masuk sebagai pembeli", note: "Tiket, referral, & riwayat", href: links.loginBuyer },
-  { label: "Masuk sebagai creator", note: "Dashboard event creator", href: links.loginCreator },
+  { label: t("Masuk sebagai pembeli", "Log in as buyer"), note: t("Tiket & riwayat pembelian", "Tickets & order history"), href: links.loginBuyer },
+  { label: t("Masuk sebagai creator", "Log in as creator"), note: t("Dashboard event creator", "Event creator dashboard"), href: links.loginCreator },
 ];
 
 const Chev = () => (
@@ -49,9 +51,9 @@ export default function Mast({ current }: { current?: string; cta?: { label: str
   return (
     <header ref={ref} className={`mast${open ? " open" : ""}${scrolled ? " scrolled" : ""}`}>
       <div className="mast-bar">
-        <a className="mast-brand" href="/" aria-label="Nexuratix, ke Home"><Logo className="mast-logo" /></a>
+        <a className="mast-brand" href="/" aria-label={t("Nexuratix, ke Home", "Nexuratix, go to Home")}><Logo className="mast-logo" /></a>
 
-        <nav className="nav-main" aria-label="Navigasi utama">
+        <nav className="nav-main" aria-label={t("Navigasi utama", "Main navigation")}>
           <a href="/" className={current === "home" ? "on" : undefined} aria-current={current === "home" ? "page" : undefined}>Home</a>
 
           <div className={`nav-item${drop === "solution" ? " show" : ""}`} {...hover("solution")}>
@@ -94,8 +96,10 @@ export default function Mast({ current }: { current?: string; cta?: { label: str
               ))}
             </div>
           </div>
+          <LangSwitch />
         </div>
 
+        <LangSwitch className="mobile" />
         <button className="mast-toggle" type="button" aria-expanded={open} aria-controls="mast-menu" aria-label="Menu" onClick={() => setOpen(!open)}>
           <i /><i /><i />
         </button>
@@ -113,8 +117,8 @@ export default function Mast({ current }: { current?: string; cta?: { label: str
         <div className="mast-acts">
           <a className="btn-frame wide" href={links.explore} target="_blank" rel="noopener noreferrer">Explore Events ↗</a>
           <a className="btn-frame" href="/demo">Book a Demo</a>
-          <a className="btn-frame solid" href={links.loginBuyer} target="_blank" rel="noopener noreferrer">Login pembeli</a>
-          <a className="btn-frame wide" href={links.loginCreator} target="_blank" rel="noopener noreferrer">Login creator ↗</a>
+          <a className="btn-frame solid" href={links.loginBuyer} target="_blank" rel="noopener noreferrer">{t("Login pembeli", "Buyer login")}</a>
+          <a className="btn-frame wide" href={links.loginCreator} target="_blank" rel="noopener noreferrer">{t("Login creator", "Creator login")} ↗</a>
         </div>
       </div>
     </header>

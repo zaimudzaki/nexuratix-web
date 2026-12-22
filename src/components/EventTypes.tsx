@@ -1,5 +1,6 @@
 import FunIcon from "./FunIcon";
 import { eventTypes as e } from "@/lib/guide";
+import { t } from "@/lib/i18n";
 
 /** Untuk semua jenis event: delapan tipe event yang didukung, plus hal lain yang bisa dijual. */
 export default function EventTypes() {
@@ -18,7 +19,7 @@ export default function EventTypes() {
           </li>
         ))}
       </ul>
-      <p className="types-also rv"><b>Juga bisa jual:</b>{e.alsoSell.map((x) => <span key={x}>{x}</span>)}</p>
+      <p className="types-also rv"><b>{t("Juga bisa jual:", "Also sell:")}</b>{e.alsoSell.map((x) => <span key={x}>{x}</span>)}</p>
     </section>
   );
 }

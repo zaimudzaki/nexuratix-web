@@ -1,7 +1,7 @@
 import Shell from "@/components/Shell";
 import PageHead from "@/components/PageHead";
 import Facts from "@/components/Facts";
-import Partners from "@/components/Partners";
+import Partners, { Creators } from "@/components/Partners";
 import { home, pages } from "@/lib/content";
 import Seo from "@/components/Seo";
 
@@ -14,6 +14,7 @@ export default function About() {
         {pages.about.body.map((p) => <p key={p} className="rv">{p}</p>)}
       </section>
       <Facts />
+      <Creators />
       <Partners />
     </Shell>
   );

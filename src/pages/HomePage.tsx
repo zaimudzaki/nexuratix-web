@@ -1,10 +1,11 @@
 import Shell from "@/components/Shell";
 import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
-import Partners from "@/components/Partners";
+import HomeIntro from "@/components/HomeIntro";
+import Partners, { Creators } from "@/components/Partners";
 import Sides from "@/components/Sides";
 import Facts from "@/components/Facts";
 import Faq from "@/components/Faq";
+import AiDemo from "@/components/AiDemo";
 import EventTypes from "@/components/EventTypes";
 import Tools from "@/components/Tools";
 import { home } from "@/lib/content";
@@ -16,12 +17,14 @@ export default function Home() {
     <Shell current="home" street={home.street}>
       <Seo />
       <Hero title={home.heroTitle} variant="home" />
-      <Intro text={home.intro} />
+      <HomeIntro />
       <Facts />
+      <AiDemo />
       <EventTypes />
       <Tools />
       <Sides />
       <Faq />
+      <Creators />
       <Partners />
     </Shell>
   );

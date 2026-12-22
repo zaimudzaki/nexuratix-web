@@ -1,3 +1,4 @@
+import { tr, tx } from "./i18n";
 // Copy halaman Nexuraverse (situs creator Nexuratix):
 //   /                                  Home
 //   Solution · Nexuraverse (Build Your Event)
@@ -31,24 +32,24 @@ export const links = {
 };
 
 /** Penutup lime di halaman Solution. */
-export const limeCta = {
+export const limeCta = tx({
   title: "Siap bikin event terbaikmu menjual lebih banyak tiket?",
   kicker: "<b>Grow</b> and enjoy the best experience!",
   text: "Ceritakan skala dan jenis event kamu. Tim kami tunjukkan modul yang relevan untuk pengalaman event yang lebih baik.",
   primary: { label: "Book a Demo", href: "/demo" },
   secondary: { label: "Daftar jadi creator", href: "https://creator.nexuratix.com/daftar" },
-};
+});
 
-export const footerLinks = [
+export const footerLinks = tx([
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Book a Demo", href: "/demo" },
   { label: "FAQ", href: "/faq" },
   { label: "Legal", href: "/legal" },
-];
+]);
 
 /** Navigasi utama: Home, Solution (dropdown), Guidebook, FAQ. Explore Events mengarah ke nexuratix.com. */
-export const sitemap = {
+export const sitemap = tx({
   creator: {
     label: "Solution",
     side: "Build Your Event",
@@ -59,22 +60,22 @@ export const sitemap = {
       { id: "guidebook", label: "Guidebook", note: "Cara kerja tiap fitur & solusi", href: "/nexuraverse/guidebook", icon: "page" as IconId, ext: false },
     ],
   },
-};
+});
 export type SitemapPageId = "explore" | "ecosystem" | "solutions" | "guidebook";
 
-export const contact = {
+export const contact = tx({
   email: "support@nexuratix.com",
   phone: "+62 851-2334-0467",
   address: "CFX Tower, Jl. Gatot Subroto, Jakarta Selatan 12950",
-};
-export const copyright = "© 2026 Nexuratix · PT Nexa Digital Setya";
-export const tagline = "The trusted event ticketing platform for Indonesian communities. Discover, create, and celebrate your best moments.";
+});
+export const copyright = tr("© 2026 Nexuratix · PT Nexa Digital Setya");
+export const tagline = tr("The trusted event ticketing platform for Indonesian communities. Discover, create, and celebrate your best moments.");
 /** Topik CS WhatsApp (sumber: widget CS di nexuratix.com). */
-export const csTopics = [
+export const csTopics = tx([
   { label: "Tanya soal tiket", note: "Pembelian & e-ticket", href: "https://wa.me/6285123340467?text=Hi%20Nexuratix%2C%20I%27d%20like%20to%20ask%20about%20tickets." },
   { label: "Masalah pembayaran", note: "Transaksi gagal / belum terkonfirmasi", href: "https://wa.me/6285123340467?text=Hi%20Nexuratix%2C%20I%27m%20having%20a%20payment%20issue." },
   { label: "Jadi creator", note: "Daftar & buat event di Nexuratix", href: "https://wa.me/6285123340467?text=Hi%20Nexuratix%2C%20I%27m%20interested%20in%20becoming%20a%20Creator." },
-];
+]);
 export const validateUrl = "https://nexuratix.com/validasi-tiket";
 
 /* ───────────── Contoh event (poster di paket Figma) ───────────── */
@@ -108,7 +109,7 @@ export const events: EventItem[] = [
 
 /* ───────────── Creator ───────────── */
 
-export const creator = {
+export const creator = tx({
   heroTitle: ["Partner teknologi untuk", "event yang terus tumbuh"],
   intro:
     "The Tech Partner for Creator Experience and Growth. Nexuraverse membantu event creator (promotor, EO, komunitas, kampus, dan pemilik IP) menjual lebih banyak, menjalankan event lebih ringan, dan membuat penonton kembali lagi.",
@@ -116,7 +117,7 @@ export const creator = {
   solutionsSub: "Enam solusi modular di tiga pilar: Event Management, Marketing & Selling, dan Customer Experience, dengan AI Partner di dalam semuanya.",
   solutions: [
     { no: "01", title: "Ticketing Platform", text: "Organizers receive 100%. Tiket modular dari 50 tamu sampai festival, scan tetap jalan saat sinyal hilang.", scene: "ticketing" },
-    { no: "02", title: "Gamification & Experience", text: "Fans that bring fans. Referral, passport, dan quest yang loyalitasnya menempel ke IP event-mu.", scene: "gamification" },
+    { no: "02", title: "Gamification & Experience", text: "Fans that bring fans. Leaderboard, passport, dan quest yang loyalitasnya menempel ke IP event-mu.", scene: "gamification" },
     { no: "03", title: "Marketing & Selling", text: "We sell with you, not just for you. Setiap KOL, poster, dan agent punya link yang terlacak.", scene: "marketing" },
     { no: "04", title: "Pentahelix Partnership", text: "A network from day one: pemerintah, akademisi, bisnis, komunitas, dan media.", scene: "pentahelix" },
     { no: "05", title: "Co-Create Event", text: "A partner with skin in the game. Bangun IP event bersama, dari konsep sampai multi-kota.", scene: "cocreate" },
@@ -151,17 +152,32 @@ export const creator = {
     { no: "03", title: "Tumbuh", text: "Event pertama tetap jalan sementara edisi berikutnya disiapkan di atas datanya.", scene: "tumbuh", wide: true },
   ] as { no: string; title: string; text: string; scene: SceneId; wide?: boolean }[],
   street: { title: "Bangun panggung terbaikmu bersama kami!", cta: "Book a Demo", href: "/demo" },
-};
+});
 
 /* ───────────── Home ───────────── */
 
-export const home = {
+export const home = tx({
   heroTitle: ["Your Partner for", "Experience & Growth"],
-  intro:
-    "Trusted tech partner for event experience & growth Indonesia Creator. Penonton menemukan event dengan pengalaman terbaik serta event creator menjual lebih banyak tiket bersama kami.",
+  /** Pembuka setelah hero: lebih dari sekadar platform tiket (diagram ekosistem + empat alasan). */
+  intro: {
+    kicker: "Platform Tiket Modular",
+    title: ["Lebih dari Sekadar", "Platform Tiket"],
+    text: "Nexuratix adalah platform event berbasis AI yang menghubungkan promotor, penonton, dan partner event kamu dalam satu ekosistem pertumbuhan, dari pra-event sampai pasca-event.",
+    points: [
+      { h: "Modular", p: "Pilih fitur yang dibutuhkan, tidak ada yang mubazir." },
+      { h: "Customer Experience First", p: "Setiap fitur berangkat dari keinginan penonton." },
+      { h: "EO Terima 100%", p: "Pendapatan tiket dan add-on langsung masuk ke kamu." },
+      { h: "Jualan Bareng", p: "Kami ikut promosi dan menjual bersama tim kamu." },
+    ],
+    hub: ["Promotor", "Partner", "Penonton"],
+    orbit: ["Festival", "Fun run", "Konser", "Pameran", "Combat sports", "Seminar"],
+    foot: "Satu ekosistem · Semua jenis event",
+  },
+  creatorsLabel: "Our Creator",
+  creatorsSub: "Event creator yang sudah jualan dan tumbuh bersama Nexuratix",
   partnersLabel: "Our Network",
-  partnerGroups: { event: "Event Partner", company: "Company Partner", community: "Community Partner", media: "Media Partner", radio: "Radio & News Partner" },
-  sidesTitle: "Dua pintu, satu ekosistem",
+  partnerGroups: { company: "Company Partner", community: "Community Partner", media: "Media Partner", radio: "Radio & News Partner" },
+  sidesTitle: "Bertumbuh bersama dengan ekosistem",
   sidesSub: "Mau beli tiket atau mau bikin event, mulai dari sini.",
   sides: [
     {
@@ -183,7 +199,6 @@ export const home = {
         { label: "Ecosystem Nexuraverse", href: "/nexuraverse/ecosystem" },
         { label: "6 Solutions", href: "/nexuraverse/solutions" },
         { label: "Guidebook", href: "/nexuraverse/guidebook" },
-        { label: "AI Partner", href: "/nexuraverse/solutions/ai" },
       ],
       cta: { label: "Book a Demo", href: "/demo" },
     },
@@ -191,10 +206,10 @@ export const home = {
   facts: [
     { big: "D+1", text: "Payout ke rekeningmu setelah penjualan" },
     { big: "100%", text: "Ticket & add-on fee masuk ke creator, platform fee ditanggung pembeli" },
-    { big: "Jualan Bareng", text: "Kami ikut promosi dan menjual tiket bersama kamu" },
-    { big: "Free Wristband", text: "Include platform fee, tanpa biaya tambahan" },
-    { big: "Alat Pendukung", text: "Scanner QR, device operasional, dan wristband RFID/NFC untuk hari-H" },
-    { big: "Semua Jenis Event", text: "Konser, fun run, combat sports, kampus, konferensi, sampai pameran" },
+    { big: "Ecosystem Sharing", text: "Kami bantu akses ke stakeholder pendukung event kamu" },
+    { big: "Free Wristband & Website", text: "Wristband dan website event sudah termasuk platform fee, tanpa biaya tambahan" },
+    { big: "Personalized", text: "Bisa disesuaikan dengan kebutuhan creator & customer" },
+    { big: "Rp0", text: "Event gratis tetap gratis, tanpa biaya tiket. Event besar bisa dapat tailored pricing" },
   ],
   faqTitle: "Pertanyaan yang sering masuk",
   faqSub: "Belum ketemu jawabannya? Chat CS kami langsung lewat WhatsApp untuk urusan tiket & pembayaran.",
@@ -210,13 +225,63 @@ export const home = {
     { q: "Apakah semua solusi wajib dipakai?", a: "Tidak. Keenam solusi bersifat modular: mulai dari ticketing, lalu tambahkan marketing, gamification, atau AI Partner saat dibutuhkan." },
   ],
   street: { title: "Bangun panggung terbaikmu bersama kami!", cta: "Book a Demo", href: "/demo" },
-};
+});
+
+/** Section AI Partner di Home: demo interaktif kegunaan AI untuk creator (skenario contoh, bukan AI sungguhan). */
+export const aiDemo = tx({
+  kicker: "AI Partner",
+  title: ["AI yang ikut kerja", "untuk event kamu"],
+  sub: "AI does the work, humans approve. Pilih contoh di bawah dan lihat cara AI Partner membantu creator dari jualan sampai hari-H.",
+  console: "AI Partner · Soundwave Fest 2027",
+  typing: "AI sedang menyiapkan draft",
+  approved: "Disetujui. Perubahan aktif, tercatat di log, dan bisa di-undo.",
+  principles: ["Draft, preview, lalu approve", "Ikut izin role user", "Tidak pernah memindahkan uang", "Bahasa Indonesia & WhatsApp"],
+  cta: { label: "Lihat AI Partner", href: "/nexuraverse/solutions/ai" },
+  scenarios: [
+    {
+      id: "voucher", tab: "Bikin voucher & promo", tool: "AI Admin",
+      prompt: "Buat voucher 20% untuk komunitas lari, kuota 100, sampai akhir bulan.",
+      reply: "Draft voucher siap. Cek dulu sebelum aktif:",
+      rows: [["Kode", "LARI20"], ["Diskon", "20% · kategori Reguler"], ["Kuota", "100 pemakaian"], ["Berlaku", "s.d. 31 Januari"]],
+      action: "Approve voucher",
+    },
+    {
+      id: "sales", tab: "Cek penjualan & insight", tool: "AI Admin",
+      prompt: "Gimana penjualan minggu ini? Ada yang perlu aku lakukan?",
+      reply: "Penjualan naik 18% dari minggu lalu. Tiket VIP tinggal 12%, Reguler masih 41%. Saran: buka presale tahap 2 hari Jumat jam 19.00.",
+      bars: [32, 41, 38, 52, 47, 61, 74],
+      days: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      action: "Buat draft presale tahap 2",
+    },
+    {
+      id: "wa", tab: "Jawab pembeli di WhatsApp", tool: "AI Event Assistant",
+      prompt: "Kak, parkir motor di mana? Bisa beli tiket parkir sekalian?",
+      reply: "Parkir motor ada di Gate C, Rp5.000 per hari. Bisa beli sekarang supaya tidak antre di lokasi:",
+      card: ["Tiket Parkir Motor", "Rp5.000 · 15 Mar"],
+      action: "Kirim link checkout",
+    },
+    {
+      id: "site", tab: "Bikin microsite dari poster", tool: "AI Microsite Builder",
+      prompt: "Ini poster event-ku, tolong buatkan halaman event-nya.",
+      reply: "Halaman event siap: judul, jadwal, line-up, kategori tiket, dan FAQ diambil dari poster.",
+      site: ["Soundwave Fest 2027", "14-15 Mar · Ancol Beach City", "Line-up", "Tiket", "FAQ"],
+      action: "Publish microsite",
+    },
+    {
+      id: "blast", tab: "Draft broadcast ke pembeli", tool: "AI Admin",
+      prompt: "Kirim info open gate dan rundown ke semua pembeli H-1.",
+      reply: "Draft broadcast untuk 3.482 pembeli lewat WhatsApp dan email:",
+      message: "Halo! Besok gate dibuka jam 14.00. Tunjukkan QR e-ticket di Gate A-D, wristband dibagikan sesuai kategori. Sampai ketemu di Soundwave Fest!",
+      action: "Jadwalkan H-1 jam 10.00",
+    },
+  ],
+});
 
 /* ───────────── Nexuraverse: Ecosystem & 6 Solutions ─────────────
    Sumber: dokumen Nexuratix Product Hub 2027 (Solution Framework).
    Status fitur: "live" = sudah ada sekarang; "Q1"–"Q4" = roadmap 2027. */
 
-export const ecosystem = {
+export const ecosystem = tx({
   title: "Ecosystem Nexuraverse",
   tagline: "The Tech Partner for Creator Experience and Growth",
   intro:
@@ -241,19 +306,19 @@ export const ecosystem = {
     { no: "05", stage: "Hari-H", doing: "Check-in, wristband, dan crew.", answer: "Scan multi-gate offline, OTS di gate, crew pass QR." },
     { no: "06", stage: "Setelah event", doing: "Payout, laporan, sponsor, evaluasi.", answer: "Payout D+1, laporan real-time, sponsor report, database penonton." },
   ],
-};
+});
 
 /** Masalah yang paling sering dihadapi event creator (Product Hub: pain point exploration). */
-export const pains = [
-  { who: "Event creator", pain: "Penjualan lambat di minggu awal, baru ketahuan telat.", fix: "AI Admin, referral rewards, presale", href: "/nexuraverse/solutions/ai" },
+export const pains = tx([
+  { who: "Event creator", pain: "Penjualan lambat di minggu awal, baru ketahuan telat.", fix: "AI Admin, presale, referral rewards", href: "/nexuraverse/solutions/ai" },
   { who: "Event creator", pain: "Jualan sendirian, platform cuma jual tiket.", fix: "Agent dashboard dengan komisi otomatis", href: "/nexuraverse/solutions/marketing" },
   { who: "Event creator", pain: "RAB, rundown, dan checklist izin tersebar di Excel dan grup WA.", fix: "Event OS Lite", href: "/nexuraverse/solutions/cocreate" },
   { who: "Event creator", pain: "Laporan ke sponsor dirakit manual dan telat.", fix: "Sponsor quest + laporan otomatis", href: "/nexuraverse/solutions/gamification" },
   { who: "Crew gate", pain: "Sinyal hilang di venue, antrean menumpuk.", fix: "Scan multi-gate offline + OTS di gate", href: "/nexuraverse/solutions/ticketing" },
-];
+]);
 
 /** Mulai jadi creator (sumber: nexuratix.com/become-creator). */
-export const becomeCreator = {
+export const becomeCreator = tx({
   title: "Mulai jual tiket hari ini",
   sub: "Daftar sebagai creator, buat event, dan publish ke ribuan audiens Nexuratix.",
   steps: [
@@ -270,7 +335,7 @@ export const becomeCreator = {
   register: links.registerCreator,
   manual: "https://nexuratix.com/manual-book-creator",
   modules: ["Pendaftaran & masuk akun", "Dashboard creator", "Membuat & mengelola event", "Kategori tiket", "Data pengunjung", "Check-in tiket", "Laporan penjualan", "Voucher promosi", "Penarikan dana", "Manajemen staff", "Custom order", "Broadcast email", "Formulir tambahan", "Profil creator"],
-};
+});
 
 export type SolutionSlug = "ticketing" | "gamification" | "marketing" | "pentahelix" | "cocreate" | "ai";
 export type FeatureStatus = "live" | "Q1" | "Q2" | "Q3" | "Q4";
@@ -288,7 +353,7 @@ export type Solution = {
 /** Semua fitur ditampilkan sebagai Live. */
 export const statusLabel = (_s: FeatureStatus) => "Live";
 
-export const solutions: Solution[] = [
+export const solutions: Solution[] = tx([
   {
     slug: "ticketing", no: "1", title: "Ticketing Platform", pillar: "Event Management", scene: "ticketing",
     lead: "Tiket modular untuk event 50 orang sampai festival besar, dengan seluruh pendapatan tiket dan add-on diterima event creator.",
@@ -314,12 +379,11 @@ export const solutions: Solution[] = [
     slug: "gamification", no: "2", title: "Gamification & Experience", pillar: "Customer Experience", scene: "gamification",
     lead: "Penonton ikut “main” sebelum, saat, dan sesudah event, sehingga mereka membawa teman dan kembali ke event berikutnya. Loyalitasnya menempel ke IP event creator, bukan ke platform.",
     usp: [
-      { h: "Fans that bring fans", p: "Referral bertingkat yang mengembalikan sebagian harga tiket." },
+      { h: "Fans that bring fans", p: "Leaderboard, SIM share card, dan quest yang bikin penonton mengajak temannya." },
       { h: "Loyalty owned by the event creator", p: "Paspor, badge, dan membership atas nama brand event." },
       { h: "Sponsor-funded fun", p: "Experience, aktivasi, dan branding yang bisa digarap bersama sponsor sebagai added value." },
     ],
     features: [
-      { name: "Referral Rewards", text: "Tiga target, cashback atau voucher otomatis dari order teman yang sudah dibayar.", status: "live" },
       { name: "Referral & Agent Leaderboard", text: "Peringkat pengajak dan agent per event, dengan hadiah upgrade atau merch.", status: "live" },
       { name: "SIM Share Card", text: "SIM (Surat Izin Mewarnai): kartu share personal berisi nama, kategori tiket, dan warna event untuk IG Story & WA.", status: "live" },
       { name: "Digital Passport", text: "Kumpulkan cap per edisi atau roadshow, buka hadiah di target tertentu.", status: "live" },
@@ -332,12 +396,14 @@ export const solutions: Solution[] = [
     lead: "Nexuratix ikut menjual tiket bersama event creator lewat kanal sendiri, jaringan agent, KOL, dan affiliate, dengan setiap kanal terlacak sampai ke penjualan.",
     usp: [
       { h: "We sell with you, not just for you", p: "Promosi di kanal Nexuratix dan jaringan agent/KOL, bukan hanya halaman jualan." },
+      { h: "Buyers become sellers", p: "Referral rewards bertingkat mengembalikan sebagian harga tiket ke pembeli yang mengajak teman." },
       { h: "Every rupiah tracked", p: "Setiap KOL, poster, agent, dan iklan punya link sendiri, jadi kelihatan mana yang menghasilkan tiket." },
     ],
     features: [
       { name: "Promo di Kanal Nexuratix", text: "Feed & story Instagram serta email blast ke database pembeli.", status: "live", kind: "Service" },
       { name: "Desain Materi Promo", text: "Banner promo dengan gaya doodle khas Nexuratix.", status: "live", kind: "Service" },
       { name: "Agent & Affiliate Links", text: "Lacak penjualan dari KOL, komunitas, dan agent.", status: "live", kind: "Feature" },
+      { name: "Referral Rewards", text: "Tiga target, cashback atau voucher otomatis dari order teman yang sudah dibayar.", status: "live", kind: "Feature" },
       { name: "Pre-registration & Presale", text: "Daftar sejak pengumuman, presale untuk yang terdaftar; total pendaftar jadi patokan demand.", status: "live", kind: "Feature" },
       { name: "Agent Dashboard", text: "Pendaftaran agent, link, rekap, dan statement komisi otomatis.", status: "live", kind: "Feature" },
       { name: "Meta & TikTok Pixel", text: "Meta pixel + Conversions API dan TikTok pixel; pasang sekali per brand, purchase dikirim dari server.", status: "live", kind: "Feature" },
@@ -393,11 +459,28 @@ export const solutions: Solution[] = [
       { name: "AI Event Assistant", text: "Chat WhatsApp dan microsite untuk pembeli: FAQ, handoff ke admin, info hotel, parkir, rombongan, sampai link checkout.", status: "live" },
     ],
   },
-];
+]);
+
+/** Contoh dashboard asli dari mode demo creator.nexuratix.com (tampil di solusi Ticketing). */
+export const demoDash = tx({
+  title: "Dashboard creator yang kamu dapat",
+  sub: "Tampilan asli dashboard Nexuratix dalam mode demo. Geser untuk melihat tiap halaman, atau coba sendiri tanpa daftar.",
+  try: { label: "Coba demo dashboard", href: "https://creator.nexuratix.com/masuk", note: "Klik “Coba Demo Dashboard (tanpa daftar)” di halaman masuk" },
+  slides: [
+    { src: "/demo-dashboard/01-ringkasan.webp", title: "Ringkasan", text: "Tiket terjual, net revenue, dan event aktif dalam satu layar." },
+    { src: "/demo-dashboard/02-penjualan.webp", title: "Sales performance", text: "Grafik tiket terjual per hari, filter per event dan rentang tanggal." },
+    { src: "/demo-dashboard/03-event.webp", title: "Event list", text: "Semua event beserta revenue dan progres penjualan tiket." },
+    { src: "/demo-dashboard/04-demografi.webp", title: "Demografi peserta", text: "Gender, umur, dan asal kota pembeli tiket." },
+    { src: "/demo-dashboard/05-kota.webp", title: "Peta peserta", text: "Kota dan provinsi asal penonton terbanyak." },
+    { src: "/demo-dashboard/06-payout.webp", title: "Balance & withdrawal", text: "Saldo per event dan penarikan dana ke rekening." },
+    { src: "/demo-dashboard/07-ai-credit.webp", title: "AI Credit", text: "Token AI gratis setiap bikin event, plus paket top-up." },
+    { src: "/demo-dashboard/08-qr.webp", title: "QR Generator", text: "Bikin QR custom dengan logo untuk poster dan materi promo." },
+  ],
+});
 
 /* ───────────── Halaman footer ───────────── */
 
-export const pages = {
+export const pages = tx({
   about: {
     title: "About",
     lead: "Nexuratix adalah platform tiket & teknologi event dari Indonesia, dikelola PT Nexa Digital Setya.",
@@ -427,10 +510,10 @@ export const pages = {
     lead: "Susun event-mu dalam empat langkah: jenis event, detail, paket solusi, lalu kontak. Tim Nexuraverse menghubungi dalam satu hari kerja untuk sesi demo 30 menit.",
     scales: ["< 500 penonton", "500–5.000", "5.000–20.000", "> 20.000"],
   },
-};
+});
 
 /** Angka bercincin (RingStats). Sisi creator: dari Product Hub. */
-export const creatorRings = {
+export const creatorRings = tx({
   title: "Dibangun untuk event yang serius",
   kicker: "<b>Empat</b> angka yang kami pegang",
   items: [
@@ -439,7 +522,7 @@ export const creatorRings = {
     { value: "6", label: "Solusi dalam satu ekosistem", text: "Ticketing, gamification, marketing, pentahelix, co-create, dan AI Partner.", icon: "grid", alt: "spark", fill: 0.66, tone: "blue" },
     { value: "14", label: "Modul manual book", text: "Panduan langkah demi langkah dari daftar sampai laporan penjualan.", icon: "page", alt: "search", fill: 0.5, tone: "amber" },
   ],
-} as const;
+} as const);
 
 /** Logo partner asli (sumber: nexuratix.com). dark = logo putih, butuh dasar gelap. */
 export const partnerLogos: { name: string; src: string; group: "event" | "company" | "community" | "media" | "radio"; dark?: boolean }[] = [

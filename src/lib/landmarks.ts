@@ -22,19 +22,6 @@ function glow(ctx: Ctx, x: number, y: number, r: number, a = 0.8, rgb = "187,242
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
-/** Label kecil di lantai, di bawah garis cakrawala. */
-export function landmarkLabel(ctx: Ctx, x: number, y: number, s: number, city: string, name: string) {
-  ctx.textBaseline = "top";
-  const f1 = `600 ${Math.round(10 * s)}px ${fam("--f-mono", "monospace")}`, f2 = `400 ${Math.round(10 * s)}px ${fam("--f-mono", "monospace")}`;
-  const a = city.toUpperCase(), b = ` · ${name}`;
-  ctx.font = f1; const wa = ctx.measureText(a).width;
-  ctx.font = f2; const wb = ctx.measureText(b).width;
-  const x0 = x - (wa + wb) / 2;
-  ctx.textAlign = "left";
-  ctx.font = f1; ctx.fillStyle = LIME; ctx.fillText(a, x0, y);
-  ctx.font = f2; ctx.fillStyle = "rgba(244,246,236,.62)"; ctx.fillText(b, x0 + wa, y);
-}
-
 /** Monas, Jakarta: pelataran bertingkat, tugu meruncing, cawan, dan api emas yang menyala. */
 export function monas(ctx: Ctx, x: number, base: number, s: number) {
   ink(ctx, s);
@@ -226,4 +213,101 @@ export function trussStage(ctx: Ctx, x: number, base: number, w: number, h: numb
   // dek
   ctx.fillStyle = BODY; ctx.fillRect(L - 6 * s, base - 10 * s, w + 12 * s, 10 * s);
   ctx.fillStyle = LIME; ctx.fillRect(L - 6 * s, base - 10 * s, w + 12 * s, 1.5 * s);
+}
+
+/**
+ * Panggung konser utama di ujung kota: atap truss lebar, layar LED NEXURATIX, dua layar samping,
+ * tumpukan speaker, dan siluet penonton di depan. Kembang api digambar terpisah (animasi) di belakangnya.
+ */
+export function concertStage(ctx: Ctx, x: number, base: number, w: number, h: number, s: number, screen = "NEXURATIX") {
+  const L = x - w / 2, R = x + w / 2, top = base - h;
+  glow(ctx, x, top + h * 0.4, w * 0.62, 0.22);
+  ink(ctx, s);
+  // atap melengkung
+  ctx.beginPath();
+  ctx.moveTo(L - 14 * s, top + 10 * s);
+  ctx.quadraticCurveTo(x, top - h * 0.2, R + 14 * s, top + 10 * s);
+  ctx.lineTo(R + 14 * s, top + 22 * s);
+  ctx.quadraticCurveTo(x, top - h * 0.08, L - 14 * s, top + 22 * s);
+  ctx.closePath();
+  both(ctx);
+  // lampu di bibir atap
+  ctx.fillStyle = "#f4f6ec";
+  for (let k = 0; k <= 16; k++) {
+    const u = k / 16, px = L + u * w, py = top + 16 * s - Math.sin(u * Math.PI) * h * 0.13;
+    ctx.beginPath(); ctx.arc(px, py, 1.6 * s, 0, Math.PI * 2); ctx.fill();
+  }
+  // tiang truss kiri & kanan
+  ctx.strokeStyle = EDGE; ctx.lineWidth = Math.max(1, 1.1 * s);
+  for (const px of [L, R - 10 * s]) {
+    ctx.strokeRect(px, top + 18 * s, 10 * s, h - 18 * s);
+    for (let y = top + 18 * s; y < base - 10 * s; y += 10 * s) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + 10 * s, y + 10 * s); ctx.stroke(); }
+  }
+  // dinding belakang panggung
+  ctx.fillStyle = BODY; ctx.fillRect(L + 10 * s, top + 22 * s, w - 20 * s, h - 32 * s);
+  // layar utama
+  const sw = w * 0.5, sh = h * 0.4, sy = top + h * 0.2;
+  glow(ctx, x, sy + sh / 2, sw * 0.75, 0.3);
+  ctx.fillStyle = LIME; ctx.fillRect(x - sw / 2, sy, sw, sh);
+  ctx.fillStyle = "#070a06";
+  let fs = Math.round(sh * 0.34);
+  ctx.font = `800 ${fs}px ${fam("--f-sans", "sans-serif")}`;
+  const tw = ctx.measureText(screen).width;
+  if (tw > sw * 0.84) { fs = Math.floor(fs * (sw * 0.84) / tw); ctx.font = `800 ${fs}px ${fam("--f-sans", "sans-serif")}`; }
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(screen, x, sy + sh / 2);
+  // layar samping
+  const ssw = w * 0.12, ssh = sh * 0.8;
+  for (const sx of [L + w * 0.1, R - w * 0.1 - ssw]) {
+    ctx.fillStyle = "rgba(187,242,19,.35)"; ctx.fillRect(sx, sy + sh * 0.1, ssw, ssh);
+    ctx.strokeStyle = EDGE; ctx.strokeRect(sx, sy + sh * 0.1, ssw, ssh);
+  }
+  // speaker stack
+  ctx.fillStyle = "#050804"; ctx.strokeStyle = EDGE;
+  for (const sx of [L - 26 * s, R + 4 * s]) {
+    for (let k = 0; k < 4; k++) { const y = base - 10 * s - (k + 1) * 16 * s; ctx.fillRect(sx, y, 22 * s, 15 * s); ctx.strokeRect(sx, y, 22 * s, 15 * s); }
+  }
+  // dek panggung
+  ctx.fillStyle = BODY; ctx.fillRect(L - 8 * s, base - 12 * s, w + 16 * s, 12 * s);
+  ctx.fillStyle = LIME; ctx.fillRect(L - 8 * s, base - 12 * s, w + 16 * s, 1.5 * s);
+  // siluet penonton dengan tangan terangkat
+  ctx.fillStyle = "#030502";
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let px = L - 30 * s; px < R + 30 * s; px += (7 + rnd() * 6) * s) {
+    const hh = (10 + rnd() * 8) * s;
+    ctx.beginPath(); ctx.arc(px, base - hh, 3.2 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(px - 3.5 * s, base - hh + 2 * s, 7 * s, hh);
+    if (rnd() > 0.7) { ctx.fillRect(px + 1.5 * s, base - hh - 9 * s, 1.6 * s, 9 * s); }
+  }
+}
+
+/** Satu kembang api: ledakan partikel yang mengembang lalu memudar. ph 0..1 adalah fase ledakan. */
+export function firework(ctx: Ctx, x: number, y: number, r: number, ph: number, rgb = "187,242,19") {
+  if (ph <= 0 || ph >= 1) return;
+  // jejak naik sebelum meledak
+  if (ph < 0.25) {
+    const u = ph / 0.25;
+    ctx.fillStyle = `rgba(${rgb},.9)`;
+    ctx.fillRect(x - 1, y + r * 2.2 * (1 - u), 2, 10);
+    return;
+  }
+  const u = (ph - 0.25) / 0.75;
+  const rad = r * (1 - Math.pow(1 - u, 3));
+  const a = Math.max(0, 1 - u * 1.1);
+  const n = 28;
+  ctx.lineCap = "round";
+  for (let k = 0; k < n; k++) {
+    const t = (k / n) * Math.PI * 2 + (k % 2) * 0.06;
+    const rr = rad * (k % 3 ? 1 : 0.78);
+    const drop = u * u * r * 0.35;
+    const px = x + Math.cos(t) * rr, py = y + Math.sin(t) * rr + drop;
+    // ekor percikan
+    ctx.strokeStyle = `rgba(${rgb},${a * 0.55})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x + Math.cos(t) * rr * 0.62, y + Math.sin(t) * rr * 0.62 + drop * 0.6); ctx.lineTo(px, py); ctx.stroke();
+    ctx.fillStyle = `rgba(${rgb},${a})`;
+    ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill();
+  }
+  if (u < 0.3) glow(ctx, x, y, r * 0.8, 0.6 * (1 - u / 0.3), rgb);
 }

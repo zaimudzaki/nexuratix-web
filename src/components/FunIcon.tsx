@@ -1,3 +1,4 @@
+import { untr } from "@/lib/i18n";
 /**
  * Set icon bertema event yang fun, digambar sendiri untuk Nexuratix.
  * Gaya stiker: garis gelap tebal, satu bidang isian (lime / biru / amber / putih), sudut membulat.
@@ -75,7 +76,7 @@ const KEYS: [RegExp, FunId][] = [
   [/ai\b/i, "robot"], [/laporan|report|data/i, "chart"], [/cari|explore|temukan/i, "star"],
 ];
 export function funIconFor(name: string): FunId {
-  return BY_NAME[name] ?? KEYS.find(([r]) => r.test(name))?.[1] ?? "confetti";
+  return BY_NAME[name] ?? BY_NAME[untr(name)] ?? KEYS.find(([r]) => r.test(name))?.[1] ?? "confetti";
 }
 
 const TONES = ["lime", "blue", "amber", "paper"] as const;

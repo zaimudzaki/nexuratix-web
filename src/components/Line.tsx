@@ -3,10 +3,13 @@ import type { Sign, Stage } from "@/lib/content";
 import { beam, drawStars, fit, makeStars, reduced, rng, type Ctx, type Star } from "@/lib/paint";
 import { NX, floorGrid, gate, haloDisc, nxSky, ticketLamp, ticketRoad, ticketTram, tower, type TowerKind } from "@/lib/nx";
 import Icon from "./Icon";
-import { candiBentar, expoHall, gedungSate, jamGadang, landmarkLabel, monas, stadium, suramadu, trussStage } from "@/lib/landmarks";
+import { candiBentar, concertStage, expoHall, firework, gedungSate, jamGadang, monas, stadium, suramadu, trussStage } from "@/lib/landmarks";
 
 const ROAD = 0.8; // posisi jalan (fraksi tinggi layar)
 const HORIZON = 0.62;
+
+/** Posisi panggung konser utama di dunia (dipakai juga untuk sorot & kembang api yang ikut bergeser). */
+const stageX = (W: number) => (W / 4) * 3.72;
 
 /** Kota tiket yang tumbuh bersama creator: kampung & pentas → Bandung → Surabaya & ICE BSD → Jakarta, GBK & main stage. */
 export function paintWorld(ctx: Ctx, W: number, H: number) {
@@ -36,7 +39,7 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
     [seg * 0.2, 60], [seg * 0.55, 70], [seg * 0.86, 40],
     [seg * 1.24, 110], [seg * 1.5, 110], [seg * 1.8, 70],
     [seg * 2.04, 10], [seg * 2.26, 170], [seg * 2.62, 120], [seg * 2.88, 90],
-    [seg * 3.14, 60], [seg * 3.33, 130], [seg * 3.6, 200], [seg * 3.88, 130],
+    [seg * 3.12, 60], [seg * 3.3, 120], [seg * 3.72, 260],
   ].map(([x, r]) => [x, r * s0]);
   const free = (x: number) => spots.some(([cx, r]) => x > cx - r - 40 && x < cx + r);
 
@@ -55,10 +58,6 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
   row(seg + 8, seg * 1.97, 34, 50, ["tower", "tower", "stub", "slab"], 0.4, 8, 14, 26, 22, free);
   gedungSate(ctx, seg * 1.24, hz + 2, s0);
   tower(ctx, seg * 1.5 - 95, hz + 2, 190, 52, 5, "slab", 0.7);
-  ctx.fillStyle = NX.lime;
-  ctx.font = "700 12px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText("GOR · ADMIT ALL", seg * 1.5, hz - 24);
   trussStage(ctx, seg * 1.8, hz + 2, 120 * s0, 80 * s0, s0, "LIVE");
 
   // segmen 2 · Marketing & Selling: Suramadu, ICE BSD, panggung festival
@@ -67,12 +66,11 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
   expoHall(ctx, seg * 2.62, hz + 2, 220 * s0, 90 * s0, s0);
   trussStage(ctx, seg * 2.88, hz + 2, 170 * s0, 110 * s0, s0, "SOLD OUT");
 
-  // segmen 3 · AI Partner: Monas, stadion GBK, gerbang venue, panggung utama
+  // segmen 3 · AI Partner: Monas, stadion, lalu panggung konser utama (kembang api dianimasikan di draw)
   row(seg * 3 + 8, W - 8, 120, 220, ["spire", "qr", "tower", "slab"], 0.85, 6, 10, 36, 40, free);
-  monas(ctx, seg * 3.14, hz + 2, s0);
-  stadium(ctx, seg * 3.33, hz + 2, 230 * s0, 100 * s0, s0);
-  gate(ctx, seg * 3.6, hz + 2, 300, 150, "NEXURATIX");
-  trussStage(ctx, seg * 3.88, hz + 2, 240 * s0, 150 * s0, s0, "NX");
+  monas(ctx, seg * 3.12, hz + 2, s0);
+  stadium(ctx, seg * 3.3, hz + 2, 200 * s0, 90 * s0, s0);
+  concertStage(ctx, stageX(W), hz + 2, 420 * s0, 190 * s0, s0, "NEXURATIX");
 
   // tanah: lantai grid perspektif
   ctx.fillStyle = "#040602";
@@ -80,14 +78,6 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
   floorGrid(ctx, W, hz + 2, H, [seg * 0.55, seg * 1.5, seg * 2.5, seg * 3.55], 0.16);
   ctx.fillStyle = NX.lime;
   ctx.fillRect(0, hz + 2, W, 1);
-  // label kota & venue di lantai
-  const ly = hz + 8;
-  ([
-    [seg * 0.2, "Bali", "Candi Bentar"], [seg * 0.86, "Bukittinggi", "Jam Gadang"],
-    [seg * 1.24, "Bandung", "Gedung Sate"], [seg * 1.8, "Panggung", "Event pertama"],
-    [seg * 2.26, "Surabaya", "Suramadu"], [seg * 2.62, "Tangerang", "ICE BSD"], [seg * 2.88, "Panggung", "Festival"],
-    [seg * 3.14, "Jakarta", "Monas"], [seg * 3.33, "Jakarta", "GBK"], [seg * 3.88, "Panggung", "Main stage"],
-  ] as [number, string, string][]).forEach(([x, c, n]) => landmarkLabel(ctx, x, ly, s0, c, n));
   // jalan pita tiket
   ticketRoad(ctx, W, ry, 30, 9);
   for (let k = 60; k < W; k += 150 - Math.min(70, (k / W) * 100)) ticketLamp(ctx, k, ry, 46, k > seg * 0.6);
@@ -103,7 +93,7 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
 
   useEffect(() => {
     const el = sec.current!, wd = world.current!, sc = strip.current!, oc = over.current!;
-    let W = 0, vw = 0, vh = 0, p = 0, raf = 0, visible = false, octx: Ctx, stars: Star[] = [];
+    let W = 0, vw = 0, vh = 0, p = 0, tx = 0, raf = 0, visible = false, octx: Ctx, stars: Star[] = [];
     const still = reduced();
     const signEls = () => Array.from(wd.querySelectorAll<HTMLElement>(".sign"));
     let xs: number[] = [];
@@ -133,7 +123,7 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
     const update = () => {
       const r = el.getBoundingClientRect();
       p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
-      const tx = -p * (W - vw);
+      tx = -p * (W - vw);
       wd.style.transform = `translate3d(${tx}px,0,0)`;
       setStage(Math.min(3, Math.floor(p * 4 * 0.999)));
       signEls().forEach((s, i) => s.classList.toggle("on", xs[i] + tx < vw * 0.9));
@@ -150,10 +140,18 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
         haloDisc(octx, vw * 0.72, vh * 0.2, Math.max(20, vh * 0.045), 1, 4);
         octx.globalAlpha = 1;
       }
-      if (p > 0.66) {
-        const k = (p - 0.66) / 0.34;
+      // sorot & kembang api menempel di panggung konser (ikut bergeser bersama kota, tidak diam di layar)
+      const sx = stageX(W) + tx;
+      if (sx > -vw * 0.6 && sx < vw * 1.6) {
+        const s0 = Math.max(0.7, Math.min(1.35, (vh / 900) * 1.25));
+        const base = vh * HORIZON;
+        const fw: [number, number, number, number, string][] = [
+          [-0.85, 0.66, 0, 70, "187,242,19"], [0.1, 0.86, 0.35, 92, "244,247,236"], [0.95, 0.64, 0.62, 76, "187,242,19"],
+          [-0.4, 0.98, 0.8, 58, "37,136,255"], [0.55, 1.02, 0.15, 54, "187,242,19"], [1.25, 0.9, 0.48, 50, "244,247,236"],
+        ];
+        for (const [dx, dy, off, r, c] of fw) firework(octx, sx + dx * 230 * s0, base - dy * 300 * s0, r * s0, ((t * 0.32 + off) % 1) * 1.25, c);
         for (let i = 0; i < 4; i++) {
-          beam(octx, vw * (0.55 + i * 0.12), vh * HORIZON, Math.PI + Math.sin(t * 0.6 + i * 1.6) * 0.4, vh * 0.7, vh * 0.2, i % 2 ? "187,242,19" : "244,247,236", 0.22 * k);
+          beam(octx, sx + (i - 1.5) * 110 * s0, base - 150 * s0, Math.PI + Math.sin(t * 0.6 + i * 1.6) * 0.35, vh * 0.55, vh * 0.18, i % 2 ? "187,242,19" : "244,247,236", 0.2);
         }
       }
       const s = Math.max(0.7, Math.min(1.2, vh / 800));
