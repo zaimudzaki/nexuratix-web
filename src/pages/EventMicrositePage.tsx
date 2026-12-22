@@ -4,24 +4,23 @@ import NotFoundPage from "./NotFoundPage";
 import Shell from "@/components/Shell";
 import SubNav from "@/components/SubNav";
 import Plate from "@/components/Plate";
-import { buyer, events, sitemap } from "@/lib/content";
+import { buyer, events, links, sitemap } from "@/lib/content";
 import { rupiah, tierPrice } from "@/lib/format";
 
-// Nexuratix · sisi buyer · Event Microsite
+// Solution · Event Microsite: contoh halaman event gratis yang didapat setiap event di Nexuratix
 export default function EventMicrositePage() {
-  const { slug } = useParams();
+  const { slug = "soundwave-fest" } = useParams();
   const e = events.find((x) => x.slug === slug);
   if (!e) return <NotFoundPage />;
-  const others = events.filter((x) => x.slug !== e.slug).slice(0, 3);
   return (
-    <Shell xp="fun" current="microsite" street={buyer.street}>
-      <Seo title={`${e.title} — Nexuratix`} description={`${e.date} · ${e.venue}, ${e.city}. ${e.blurb}`} />
+    <Shell xp="pro" current="microsite" street={{ title: "Bangun panggung terbaikmu bersama kami!", cta: "Book a Demo", href: "/demo" }}>
+      <Seo title="Event Microsite | Nexuraverse" description="Contoh microsite gratis untuk setiap event di Nexuratix: tiket, line-up, venue, dan info penting dalam satu halaman." />
       <section className="ms-hero">
         <Plate motif={e.motif} seed={e.seed} className="ms-hero-media" />
         <div className="ms-hero-copy wrap">
           <ol className="crumbs" aria-label="Breadcrumb">
             <li><a href="/">Home</a></li>
-            <li><a href="/events">{sitemap.buyer.label}</a></li>
+            <li><a href={sitemap.creator.href}>{sitemap.creator.label}</a></li>
             <li><span aria-current="page">Event Microsite</span></li>
           </ol>
           <span className="tile-cat static">{e.cat}</span>
@@ -29,7 +28,8 @@ export default function EventMicrositePage() {
           <p className="ms-hero-meta">{e.date} · {e.venue}, {e.city}</p>
         </div>
       </section>
-      <SubNav side="buyer" current="microsite" />
+      <SubNav current="microsite" />
+      <div className="wrap"><p className="ms-demo rv"><b>Contoh Event Microsite.</b> Setiap event di Nexuratix dapat halaman seperti ini gratis: tiket, line-up, denah venue, dan info penting dalam satu link. Tombol beli mengarah ke checkout di nexuratix.com.</p></div>
       <div className="ms-layout wrap">
         <div className="ms-main">
           <nav className="ms-tabbar" aria-label="Bagian halaman event">
@@ -45,14 +45,14 @@ export default function EventMicrositePage() {
                     <span>{t.note}</span>
                   </div>
                   <strong>{rupiah(tierPrice(e.base, t.mult))}</strong>
-                  <a className={`btn-frame${i === 0 ? " solid" : ""}`} href={`/checkout?event=${e.slug}&tier=${t.id}`}>Pilih</a>
+                  <a className={`btn-frame${i === 0 ? " solid" : ""}`} href={links.explore} target="_blank" rel="noopener noreferrer">Pilih</a>
                 </li>
               ))}
             </ul>
           </section>
           <section id="lineup" className="ms-sec rv">
             <h2>Line-up & acara</h2>
-            <ol className="lineup">{e.lineup.map((l, i) => <li key={l}><small>/{String(i + 1).padStart(2, "0")}</small>{l}</li>)}</ol>
+            <ol className="lineup">{e.lineup.map((l, i) => <li key={l}><small>{String(i + 1).padStart(2, "0")}</small>{l}</li>)}</ol>
           </section>
           <section id="venue" className="ms-sec rv">
             <h2>Venue · {e.venue}</h2>
@@ -80,29 +80,18 @@ export default function EventMicrositePage() {
             <small>Mulai dari</small>
             <b>{rupiah(e.base)}</b>
             <p>{e.date}<br />{e.venue}, {e.city}</p>
-            <a className="btn-frame solid" href={`/checkout?event=${e.slug}&tier=presale`}>Beli tiket</a>
+            <a className="btn-frame solid" href={links.explore} target="_blank" rel="noopener noreferrer">Beli tiket ↗</a>
           </div>
           <div className="ms-card ref">
             <small>Ajak teman, dapat reward</small>
             <p>Bagikan link referral-mu dari halaman ini. Setiap teman yang beli, kamu dapat poin.</p>
-            <a className="btn-frame" href="/tickets#referral">Lihat referral-ku</a>
+            <a className="btn-frame" href={links.tickets} target="_blank" rel="noopener noreferrer">Lihat referral-ku ↗</a>
           </div>
         </aside>
       </div>
-      <section className="block wrap tight">
-        <header className="block-head rv"><h2>Event lain</h2></header>
-        <ul className="teaser">
-          {others.map((o) => (
-            <li key={o.slug} className="rv rv-box">
-              <a className="tile" href={`/events/${o.slug}`}>
-                <Plate motif={o.motif} seed={o.seed} className="tile-media" />
-                <span className="tile-cat">{o.cat}</span>
-                <p className="tile-cap"><b>{o.title}:</b> {o.blurb}</p>
-                <p className="tile-meta">{o.date} | {o.city} | Mulai {o.price}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section className="block wrap tight ms-cta rv">
+        <h2>Mau microsite seperti ini untuk event-mu?</h2>
+        <p><a className="btn-frame solid" href="/demo">Book a Demo</a> <a className="btn-frame" href="/nexuraverse/solutions/ticketing">Lihat Ticketing Platform</a></p>
       </section>
     </Shell>
   );

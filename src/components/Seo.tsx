@@ -1,5 +1,5 @@
 /** Judul tab & deskripsi halaman. React 19 otomatis memindahkan <title>/<meta> ke <head>. */
-const DEFAULT_TITLE = "Nexuratix — Platform tiket & teknologi event";
+const DEFAULT_TITLE = "Nexuratix | Event Experience & Tech Solutions";
 const DEFAULT_DESC =
   "Nexuratix: temukan event dan amankan tiketmu. Nexuraverse: partner teknologi untuk experience dan growth event creator.";
 

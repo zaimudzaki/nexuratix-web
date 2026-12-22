@@ -17,18 +17,17 @@ const NAMES: [RegExp, string][] = [
 const FX_HTML =
   `<div class="fx-pop"><div class="fx-pop-in">` +
   STICKERS.map((k) => `<i class="fx-stk fx-${k.c}" style="--sx:${k.x}vmin;--sy:${k.y}vmin;--sr:${k.r}deg;--sd:${k.d}s"></i>`).join("") +
-  `<svg class="fx-logo" viewBox="${FULL_VB}"><path d="${FULL_D}"/></svg></div></div><div class="fx-panel"><span id="fx-label" class="fx-label"></span></div>` +
+  `<svg class="fx-logo fx-logo-nx" viewBox="${FULL_VB}"><path d="${FULL_D}"/></svg><img class="fx-logo fx-logo-nv" src="/brand/nexuraverse-black.webp" alt="" /></div></div><div class="fx-panel"><span id="fx-label" class="fx-label"></span></div>` +
   `<div class="fx-tear fx-tear-a"><i class="fx-perf"></i><span class="fx-stub"><b>ADMIT ONE</b><em id="fx-tear-label"></em></span></div>` +
   `<div class="fx-tear fx-tear-b"><i class="fx-perf"></i><span class="fx-code">NX · ${"▮▯▮▮▯▮▯▯▮▮▯▮▮▯▮▯▮▮▯▮"}</span></div>`;
 
-const BUYER = /(^|\/)(events|tickets|checkout)([\/.?#-]|$)/;
 const CREATOR = /(^|\/)nexuraverse([\/.?#-]|$)/;
 
 
 /**
- * Transisi antar halaman.
- * Buyer (fun): lingkaran lime membesar dari titik klik membawa logo Nexuratix + stiker kecil, lalu menyusut membuka halaman baru.
- * Creator (informatif): panel hitam bersudut bulat naik dari bawah membawa nama halaman tujuan.
+ * Transisi antar halaman: Logo Pop.
+ * Lingkaran lime membesar dari titik klik membawa logo + stiker kecil, lalu menyusut membuka halaman baru.
+ * Tujuan halaman Nexuraverse/Solution memakai logo Nexuraverse, halaman lain logo Nexuratix.
  */
 export default function PageFx() {
   useEffect(() => {
@@ -47,13 +46,14 @@ export default function PageFx() {
       if (d.intro) sessionStorage.setItem("nx-intro", "1");
       setLabel(d.l || "");
       fx.dataset.k = d.k;
+      fx.dataset.logo = d.g || "nx";
       fx.classList.toggle("intro", !!d.intro);
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        root.classList.remove("fx-in", "fx-in-fun", "fx-in-pro", "fx-in-tear");
+        root.classList.remove("fx-in", "fx-in-fun", "fx-in-pro", "fx-in-tear", "fx-g-nx", "fx-g-nv");
         fx.classList.add("open");
         setTimeout(() => fx.classList.remove("open", "intro"), d.intro ? 1500 : 1000);
       }));
-    } else root.classList.remove("fx-in", "fx-in-fun", "fx-in-pro", "fx-in-tear");
+    } else root.classList.remove("fx-in", "fx-in-fun", "fx-in-pro", "fx-in-tear", "fx-g-nx", "fx-g-nv");
 
     // --- keluar: tutup tirai lalu pindah halaman
     const onClick = (e: MouseEvent) => {
@@ -63,29 +63,26 @@ export default function PageFx() {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.search === location.search) return; // anchor di halaman sama
-      const h = a.getAttribute("href") || "";
-      // pindah antar fitur di sisi yang sama: tiket sobek. Pindah sisi: bintang (buyer) atau panel (creator).
-      const side = (u: string) => (BUYER.test(u) ? "fun" : CREATOR.test(u) ? "pro" : "home");
-      const to = side(url.pathname) !== "home" ? side(url.pathname) : side(h);
-      const from = side(location.pathname);
-      const k = to !== "home" && to !== from ? to : "tear";
+      const k = "fun";
+      const g = CREATOR.test(url.pathname) ? "nv" : "nx";
       e.preventDefault();
       const named = NAMES.find(([r]) => r.test(url.pathname));
       const own = (a.dataset.fx || a.querySelector("b, h3, strong")?.textContent || a.textContent || "").replace(/\s+/g, " ").trim();
       const l = a.dataset.fx || (named && named[1]) || (url.pathname.replace(/\.html$/, "") === "/" || /index/.test(url.pathname) ? "Home" : own.slice(0, 36));
-      sessionStorage.setItem("nx-fx", JSON.stringify({ k, l }));
+      sessionStorage.setItem("nx-fx", JSON.stringify({ k, l, g }));
       setLabel(l);
       fx.dataset.k = k;
+      fx.dataset.logo = g;
       fx.style.setProperty("--x", `${e.clientX}px`);
       fx.style.setProperty("--y", `${e.clientY}px`);
       fx.classList.add("close");
-      setTimeout(() => (location.href = url.href), k === "fun" ? 560 : k === "tear" ? 620 : 640);
+      setTimeout(() => (location.href = url.href), 560);
     };
     document.addEventListener("click", onClick);
     // dipakai halaman Motion Kit: putar transisi di tempat tanpa pindah halaman
-    (window as unknown as { nxFx?: (k: string, l: string) => void }).nxFx = (k, l) => {
+    (window as unknown as { nxFx?: (k: string, l: string, g?: string) => void }).nxFx = (k, l, g = "nx") => {
       if (!fx) return;
-      setLabel(l); fx.dataset.k = k;
+      setLabel(l); fx.dataset.k = k; fx.dataset.logo = g;
       fx.style.setProperty("--x", "50vw"); fx.style.setProperty("--y", "50vh");
       fx.classList.remove("open"); fx.classList.add("close");
       setTimeout(() => { fx.classList.remove("close"); fx.classList.add("open"); setTimeout(() => fx.classList.remove("open"), 1000); }, 900);

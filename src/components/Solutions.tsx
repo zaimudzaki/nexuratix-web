@@ -10,7 +10,7 @@ export default function Solutions() {
       </header>
       <div className="bento three">
         {creator.solutions.map((s) => (
-          <a key={s.no} href={`/nexuraverse/solutions/${solutions[Number(s.no.slice(1)) - 1].slug}`} className="bcard bcard-link rv rv-box">
+          <a key={s.no} href={`/nexuraverse/solutions/${solutions[Number(s.no) - 1].slug}`} className="bcard bcard-link rv rv-box">
             <div className="bcard-head">
               <h3><small>{s.no}</small> {s.title}</h3>
               <p>{s.text}</p>

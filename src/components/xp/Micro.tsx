@@ -1,83 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import FunIcon, { type FunId } from "@/components/FunIcon";
-
-type Note = { icon: FunId; title: string; sub: string; ago: string };
-
-/** Notifikasi aktivitas live (social proof) yang muncul bergantian di pojok kiri bawah, isinya beda per sisi. */
-const NOTES: Record<string, Note[]> = {
-  fun: [
-    { icon: "ticket", title: "Rina baru checkout 2 tiket", sub: "Soundwave Fest · bayar via QRIS", ago: "baru saja" },
-    { icon: "seat", title: "Presale tinggal 120 kursi", sub: "Jakarta Night Run · tutup 23.59", ago: "2 mnt" },
-    { icon: "gift", title: "Dimas dapat +300 poin", sub: "ajak 3 teman ke Bandung Indie Day", ago: "5 mnt" },
-    { icon: "gate", title: "Gate 3 dibuka 18.30", sub: "Pasar Malam Raya · siapkan QR tiketmu", ago: "8 mnt" },
-  ],
-  pro: [
-    { icon: "wallet", title: "Payout D+2 terkirim", sub: "ke rekening organizer · tanpa potongan", ago: "baru saja" },
-    { icon: "qr", title: "1.240 penonton check-in", sub: "Gate A · scan offline tetap jalan", ago: "3 mnt" },
-    { icon: "robot", title: "AI Partner kasih saran", sub: "penjualan minggu 1 melambat → aktifkan referral", ago: "6 mnt" },
-    { icon: "chart", title: "Laporan sponsor siap", sub: "otomatis dari dashboard event", ago: "10 mnt" },
-  ],
-  home: [
-    { icon: "ticket", title: "Rina baru checkout 2 tiket", sub: "Soundwave Fest · bayar via QRIS", ago: "baru saja" },
-    { icon: "wallet", title: "Payout D+2 terkirim", sub: "dana creator masuk rekening", ago: "2 mnt" },
-    { icon: "qr", title: "1.240 penonton check-in", sub: "Gate A · antre cuma 3 menit", ago: "4 mnt" },
-    { icon: "rocket", title: "Event baru tayang", sub: "Pekan Kopi Nusantara · presale dibuka", ago: "7 mnt" },
-  ],
-};
-
-/** Toast live activity: muncul 4,5 dtk, jeda, lalu notifikasi berikutnya. */
-function LiveToast({ side }: { side: string }) {
-  const list = NOTES[side];
-  const [i, setI] = useState(-1);
-  const [shown, setShown] = useState(false);
-  const [closed, setClosed] = useState(false);
-  const [blocked, setBlocked] = useState(false);
-  // minggir saat footer terlihat (ada kontak di sana) dan, di layar kecil, selama hero masih menutupi layar
-  useEffect(() => {
-    let foot = false;
-    const check = () => setBlocked(foot || (innerWidth < 720 && scrollY < innerHeight * 0.6));
-    const street = document.querySelector(".street");
-    const io = new IntersectionObserver(([e]) => { foot = e.isIntersecting; check(); });
-    if (street) io.observe(street);
-    addEventListener("scroll", check, { passive: true });
-    check();
-    return () => { io.disconnect(); removeEventListener("scroll", check); };
-  }, []);
-  useEffect(() => {
-    if (closed) return;
-    let n = -1, alive = true;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const next = () => {
-      if (!alive) return;
-      n = (n + 1) % list.length;
-      setI(n); setShown(true);
-      timers.push(setTimeout(() => setShown(false), 4500));
-      timers.push(setTimeout(next, 7500));
-    };
-    timers.push(setTimeout(next, 3500));
-    return () => { alive = false; timers.forEach(clearTimeout); };
-  }, [list, closed]);
-  if (closed || i < 0) return null;
-  const nt = list[i];
-  return (
-    <div className={`live-toast${shown && !blocked ? " on" : ""}`} role="status" aria-live="polite">
-      <FunIcon id={nt.icon} i={i} />
-      <span className="lt-txt">
-        <span className="lt-top"><i className="lt-dot" />Live di Nexuratix · {nt.ago}</span>
-        <b>{nt.title}</b>
-        <em>{nt.sub}</em>
-      </span>
-      <button type="button" className="lt-x" aria-label="Tutup notifikasi" onClick={() => setClosed(true)}>×</button>
-    </div>
-  );
-}
 
 /**
  * Micro-move saat scroll (semua halaman):
- * ticket rail di tepi kiri (hanya halaman utama tertentu), toast live activity,
+ * ticket rail di tepi kiri (hanya halaman utama tertentu),
  * coretan tangan di kata terakhir judul section, dan tepi section yang melengkung lalu rata saat masuk layar.
  */
-export default function Micro({ side, rail = false }: { side: "fun" | "pro" | "home"; rail?: boolean }) {
+export default function Micro({ rail = false }: { side: "pro" | "home"; rail?: boolean }) {
   const [marks, setMarks] = useState<number[]>([]);
   const railRef = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
@@ -161,7 +89,6 @@ export default function Micro({ side, rail = false }: { side: "fun" | "pro" | "h
         </div>
       )}
     </div>
-    <LiveToast side={side} />
     </>
   );
 }

@@ -6,7 +6,7 @@ import Seo from "@/components/Seo";
 export default function Legal() {
   return (
     <Shell current="legal" street={home.street}>
-      <Seo title="Legal — Nexuratix" description={pages.legal.lead} />
+      <Seo title="Legal | Nexuratix" description={pages.legal.lead} />
       <PageHead crumbs={[{ label: "Legal" }]} title={pages.legal.title} sub={pages.legal.lead} />
       <section className="block wrap tight legal-docs">
         {pages.legal.docs.map((d) => (

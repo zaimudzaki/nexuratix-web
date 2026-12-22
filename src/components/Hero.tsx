@@ -204,7 +204,7 @@ export function heroScene(variant: Variant): Scene<S> {
   };
 }
 
-export default function Hero({ title, variant = "buyer" }: { title: string[]; variant?: Variant }) {
+export default function Hero({ title, variant = "buyer", ctas }: { title: string[]; variant?: Variant; ctas?: readonly { label: string; href: string; solid?: boolean }[] }) {
   const ref = useCanvas<S>(heroScene(variant), 2, 30);
 
   useEffect(() => {
@@ -234,6 +234,14 @@ export default function Hero({ title, variant = "buyer" }: { title: string[]; va
           </span>
         ))}
       </h1>
+      {ctas && (
+        <p className="hero-ctas">
+          {ctas.map((c) => {
+            const ext = c.href.startsWith("http");
+            return <a key={c.label} className={`hero-cta${c.solid ? " solid" : ""}`} href={c.href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>{c.label}{ext ? " ↗" : ""}</a>;
+          })}
+        </p>
+      )}
     </section>
   );
 }

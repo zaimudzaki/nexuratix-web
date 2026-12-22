@@ -182,6 +182,17 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
   const ref = useCanvas<Scene>(streetScene, 2, 30);
 
   return (
+    <>
+    <section className="footmark-sec" aria-label="Nexuratix">
+      <div
+          className="footmark"
+          aria-hidden="true"
+          onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
+        >
+          <span className="fm-line">NEXURATIX</span>
+          <span className="fm-glow">NEXURATIX</span>
+        </div>
+    </section>
     <footer className="street">
       <canvas ref={ref} className="street-canvas" aria-hidden="true" />
       <div className="street-top wrap">
@@ -202,14 +213,7 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
           {footerLinks.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
         </nav>
       </div>
-      <div
-        className="footmark"
-        aria-hidden="true"
-        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
-      >
-        <span className="fm-line">NEXURATIX</span>
-        <span className="fm-glow">NEXURATIX</span>
-      </div>
     </footer>
+    </>
   );
 }

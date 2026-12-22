@@ -1,6 +1,6 @@
 # Nexuratix Web
 
-Website Nexuratix: platform tiket event (sisi **buyer**) dan **Nexuraverse**, solusi teknologi untuk event creator (sisi **creator**).
+Website Nexuratix: company profile Nexuratix dan **Nexuraverse**, solusi teknologi untuk event creator. Alur pembeli (explore event, checkout, My Tickets, login) ada di situs utama [nexuratix.com](https://nexuratix.com); website ini hanya menautkan ke sana.
 
 Dibangun dengan **React 19 + TypeScript + Vite + React Router**. Tidak ada framework server dan tidak butuh backend untuk jalan: hasil build-nya file statis biasa.
 
@@ -30,19 +30,20 @@ Buka `http://localhost:5173`. Folder `node_modules` sengaja tidak ikut di repo, 
 | URL | File | Sisi |
 |---|---|---|
 | `/` | `src/pages/HomePage.tsx` | Home |
-| `/events` | `EventsPage.tsx` | Buyer: Explore Events |
-| `/events/:slug` | `EventMicrositePage.tsx` | Buyer: Event Microsite |
-| `/tickets` | `TicketsPage.tsx` | Buyer: My Tickets & Referral |
-| `/checkout` | `CheckoutPage.tsx` | Buyer: Checkout (`?event=…&tier=…`) |
 | `/nexuraverse` | `NexuraversePage.tsx` | Creator: Nexuraverse |
 | `/nexuraverse/ecosystem` | `EcosystemPage.tsx` | Creator: Ecosystem |
 | `/nexuraverse/solutions` | `SolutionsPage.tsx` | Creator: 6 Solutions |
 | `/nexuraverse/solutions/:slug` | `SolutionDetailPage.tsx` | Creator: detail solusi |
+| `/nexuraverse/microsite` | `EventMicrositePage.tsx` | Creator: contoh Event Microsite |
+| `/events`, `/events/*`, `/checkout` | `App.tsx` (`GoTo`) | Redirect ke nexuratix.com |
+| `/tickets` | `App.tsx` (`GoTo`) | Redirect ke nexuratix.com/tiket |
 | `/about`, `/contact`, `/demo`, `/faq`, `/legal` | `AboutPage.tsx` dst. | Halaman footer |
 | `/motion` | `MotionKitPage.tsx` | Motion Kit: spesifikasi transisi & micro-motion |
 | lainnya | `NotFoundPage.tsx` | 404 |
 
 Routing ada di `src/App.tsx`.
+
+Navbar (`components/Mast.tsx`): Home · Events ▾ (Explore Events, My Tickets & Referral, ke nexuratix.com) · Solution ▾ (Ecosystem, 6 Solutions, Event Microsite) · About · FAQ, dengan tombol Book a Demo dan Login ▾ (pembeli: nexuratix.com/masuk, creator: creator.nexuratix.com/masuk). Semua URL eksternal ada di `links` di `content.ts`.
 
 ## Struktur folder
 
@@ -51,7 +52,7 @@ src/
 ├─ main.tsx              entry: font + CSS global + <App/>
 ├─ App.tsx               peta URL → halaman
 ├─ pages/                satu file per halaman
-├─ components/           section & UI (Hero, Mast, Explore, Checkout, …)
+├─ components/           section & UI (Hero, Mast, Partners, Line, Street, …)
 │  └─ xp/                lapisan motion & interaksi (transisi, preloader, stiker, smooth scroll, …)
 ├─ lib/
 │  ├─ content.ts         SEMUA teks & data (event, solusi, FAQ, kontak, sitemap)
@@ -59,37 +60,35 @@ src/
 │  ├─ stage.ts           panggung festival (hero & footer)
 │  ├─ scenes.ts          ilustrasi kartu solusi & poster event
 │  ├─ nx.ts              elemen kota tiket (gate, tram, tower)
+│  ├─ landmarks.ts       landmark kota & venue Indonesia (Monas, Gedung Sate, Suramadu, GBK, ICE BSD, …)
 │  ├─ useCanvas.ts       hook canvas: ukuran, animasi, pause saat tidak terlihat
 │  ├─ fx.ts              script <head> untuk preloader & transisi
 │  └─ logo.ts            path SVG logo resmi
 └─ styles/globals.css    seluruh styling (palet, layout, motion)
 scripts/figma/           ekspor ilustrasi canvas → SVG berlayer untuk Figma
-public/                  favicon, aturan redirect hosting
+public/                  favicon, logo partner (`partners/`), logo Nexuraverse (`brand/`), aturan redirect hosting
 ```
 
 ## Hal penting untuk engineer
 
 ### 1. Konten & data masih contoh
-Semua isi ada di `src/lib/content.ts`. Event, harga, tier tiket, data akun di My Tickets, statistik, dan logo partner masih **data contoh**. Yang perlu disambungkan ke backend Nexuratix:
+Semua isi ada di `src/lib/content.ts`. Statistik, contoh event di Event Microsite, dan tier tiket masih **data contoh**. Logo partner (`partnerLogos`) diambil dari nexuratix.com. Yang perlu disambungkan:
 
-- **Daftar & detail event**: `events` di `content.ts`, dipakai `Explore`, `Teaser`, `Lineup`, dan `EventMicrositePage`. Ganti dengan fetch ke API event.
-- **Checkout** (`components/Checkout.tsx`): form-nya baru validasi di sisi klien lalu menampilkan status sukses. Sambungkan ke payment gateway / API order.
-- **My Tickets & Referral** (`pages/TicketsPage.tsx`, `account` di `content.ts`): data user, e-ticket, QR, dan poin masih statis. Butuh login + API tiket.
+- **Event Microsite** (`pages/EventMicrositePage.tsx`): halaman contoh; tombol beli & referral mengarah ke nexuratix.com.
 - **Book a Demo** (`components/DemoForm.tsx`): sekarang membuka email (`mailto:`). Ganti dengan API / CRM.
-- **Langganan kabar presale** (`components/xp/StickerPit.tsx`): form belum mengirim ke mana pun.
-- **Pencarian event** (`components/Explore.tsx`): filter di sisi klien atas data contoh.
+- **Chat CS** di FAQ: link WhatsApp di `home.faqCs`.
 
 ### 2. Navigasi sengaja muat ulang halaman penuh
 Link memakai `<a href>` biasa, bukan `<Link>` React Router. Ini **disengaja**: preloader, tirai transisi antar halaman (`components/xp/PageFx.tsx`), dan efek scroll dirancang berjalan sekali per pemuatan halaman. Alurnya:
 
-1. Klik link → `PageFx` menutup tirai (lingkaran lime + logo untuk sisi buyer, panel hitam untuk creator, tiket sobek untuk antar fitur di sisi yang sama).
+1. Klik link → `PageFx` menutup tirai Logo Pop: logo Nexuratix, atau logo Nexuraverse kalau tujuannya halaman `/nexuraverse/*`.
 2. Halaman baru dimuat → `lib/fx.ts` (disisipkan ke `<head>` oleh `vite.config.ts`) langsung menutup layar sebelum React tampil.
 3. `PageFx` membuka tirai.
 
 Kalau nanti mau pindah ke navigasi SPA penuh (`<Link>`), efek di `components/xp/*` perlu disesuaikan supaya bisa jalan ulang tiap ganti rute.
 
 ### 3. Ilustrasi digambar pakai kode, bukan gambar
-Panggung, kota, kerumunan, antrean gate, poster event, dan ilustrasi solusi digambar di `<canvas>` lewat `lib/paint.ts`, `lib/stage.ts`, `lib/scenes.ts`, dan `lib/nx.ts`. Hook `useCanvas` mengatur:
+Panggung, kota, landmark, kerumunan, antrean gate, poster event, dan ilustrasi solusi digambar di `<canvas>` lewat `lib/paint.ts`, `lib/stage.ts`, `lib/scenes.ts`, `lib/nx.ts`, dan `lib/landmarks.ts`. Hook `useCanvas` mengatur:
 
 - resolusi layar,
 - animasi berhenti saat tidak terlihat,
@@ -101,9 +100,8 @@ Parallax hero dikerjakan CSS transform (`components/Hero.tsx`).
 ### 4. Dua pengalaman berbeda
 `Shell` menerima `xp`:
 
-- `"fun"`: sisi buyer. Stiker jatuh yang bisa dilempar, kursor fun, transisi Logo Pop.
-- `"pro"`: sisi creator. Smooth scroll, judul naik per kata, kartu bertumpuk.
-- `"home"`: netral.
+- `"pro"`: halaman Nexuraverse. Smooth scroll, judul naik per kata, kartu bertumpuk.
+- `"home"`: Home dan halaman footer.
 
 Spesifikasi lengkap ada di halaman `/motion`.
 

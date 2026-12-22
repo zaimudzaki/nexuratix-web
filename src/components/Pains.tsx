@@ -13,7 +13,7 @@ export default function Pains() {
         {pains.map((p, i) => (
           <li key={p.pain} className="rv rv-box">
             <FunIcon id={(["bell", "people", "clipboard", "deck", "chat", "wifi-off"] as const)[i % 6]} i={i} />
-            <small>/{String(i + 1).padStart(2, "0")} · {p.who}</small>
+            <small>{String(i + 1).padStart(2, "0")} · {p.who}</small>
             <p className="pain">{p.pain}</p>
             <a href={p.href}><span>Jawabannya</span>{p.fix} →</a>
           </li>

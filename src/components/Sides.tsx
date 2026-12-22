@@ -1,7 +1,9 @@
 import Plate from "./Plate";
 import { home } from "@/lib/content";
 
-/** Dua pintu masuk sesuai sitemap: sisi buyer (Nexuratix) dan sisi creator (Nexuraverse). */
+const ext = (h: string) => (h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
+/** Dua pintu masuk: Buy Tickets (ke nexuratix.com) dan Build Your Event (Nexuraverse). */
 export default function Sides() {
   return (
     <section id="sisi" className="block wrap">
@@ -18,10 +20,10 @@ export default function Sides() {
               <h3 className="side-title">{s.title}</h3>
               <ul>
                 {s.items.map((it) => (
-                  <li key={it.label}><a href={it.href}><span>{it.label}</span><span aria-hidden="true">→</span></a></li>
+                  <li key={it.label}><a href={it.href} {...ext(it.href)}><span>{it.label}</span><span aria-hidden="true">{it.href.startsWith("http") ? "↗" : "→"}</span></a></li>
                 ))}
               </ul>
-              <a className={`btn-frame${i ? " solid" : ""}`} href={s.cta.href}>{s.cta.label}</a>
+              <a className={`btn-frame${i ? " solid" : ""}`} href={s.cta.href} {...ext(s.cta.href)}>{s.cta.label}</a>
             </div>
           </article>
         ))}

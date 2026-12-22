@@ -4,7 +4,7 @@ import { solutions } from "@/lib/content";
 export default function SolutionCards() {
   return (
     <>
-      <p className="legend rv"><span><i className="dot live" />Live</span><span><i className="dot soon" />Segera (roadmap 2027)</span></p>
+      <p className="legend rv"><span><i className="dot live" />Semua fitur live</span></p>
       <div className="sol-grid">
         {solutions.map((s) => (
           <a key={s.slug} href={`/nexuraverse/solutions/${s.slug}`} className="sol-card rv rv-box">

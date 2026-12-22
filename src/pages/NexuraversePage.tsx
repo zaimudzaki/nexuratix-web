@@ -1,5 +1,6 @@
 import RingStats from "@/components/xp/RingStats";
 import LimeCta from "@/components/xp/LimeCta";
+import { limeCta } from "@/lib/content";
 import Shell from "@/components/Shell";
 import Hero from "@/components/Hero";
 import SubNav from "@/components/SubNav";
@@ -19,7 +20,7 @@ import Seo from "@/components/Seo";
 export default function CreatorHome() {
   return (
     <Shell xp="pro" current="creator" cta={{ label: "Book a Demo", href: "/demo" }} street={creator.street}>
-      <Seo title="Nexuraverse — Solusi untuk event creator" description="The tech partner for creator experience and growth: ticketing, gamification, marketing, pentahelix, co-create, dan AI Partner." />
+      <Seo title="Nexuraverse | Event Experience & Tech Solutions" description="The tech partner for creator experience and growth: ticketing, gamification, marketing, pentahelix, co-create, dan AI Partner." />
       <Hero title={creator.heroTitle} variant="creator" />
       <SubNav side="creator" />
       <Intro text={creator.intro} />
@@ -40,7 +41,7 @@ export default function CreatorHome() {
       <Line id="ecosystem" title={creator.ecoTitle} stages={creator.stages} signs={creator.signs} />
       <How />
       <BecomeCreator />
-      <LimeCta title="Siap bikin event berikutnya lebih ringan?" kicker="<b>Satu</b> demo, langsung ke intinya" text="Ceritakan skala dan jenis event kamu. Tim kami tunjukkan modul yang relevan, tanpa paket yang tidak kamu perlukan." primary={{ label: "Book a Demo", href: "/demo" }} secondary={{ label: "Daftar jadi creator", href: "https://creator.nexuratix.com/daftar" }} />
+      <LimeCta {...limeCta} />
     </Shell>
   );
 }

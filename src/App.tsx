@@ -1,9 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "@/pages/HomePage";
-import EventsPage from "@/pages/EventsPage";
 import EventMicrositePage from "@/pages/EventMicrositePage";
-import TicketsPage from "@/pages/TicketsPage";
-import CheckoutPage from "@/pages/CheckoutPage";
 import NexuraversePage from "@/pages/NexuraversePage";
 import EcosystemPage from "@/pages/EcosystemPage";
 import SolutionsPage from "@/pages/SolutionsPage";
@@ -15,9 +12,17 @@ import FaqPage from "@/pages/FaqPage";
 import LegalPage from "@/pages/LegalPage";
 import MotionKitPage from "@/pages/MotionKitPage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import { links } from "@/lib/content";
+import { useEffect } from "react";
+
+/** Halaman pembeli lama pindah ke situs utama nexuratix.com: arahkan ke sana. */
+function GoTo({ href }: { href: string }) {
+  useEffect(() => { location.replace(href); }, [href]);
+  return null;
+}
 
 /**
- * Peta URL → halaman, mengikuti sitemap Nexuratix.
+ * Peta URL → halaman. Sisi pembeli (Explore, Checkout, My Tickets) ada di nexuratix.com.
  * Link di situs memakai <a href> biasa (muat ulang halaman penuh) supaya preloader & tirai transisi
  * di components/xp/PageFx.tsx berjalan persis seperti desainnya.
  */
@@ -26,16 +31,17 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        {/* sisi buyer */}
-        <Route path="/events" element={<EventsPage />} />
-        <Route path="/events/:slug" element={<EventMicrositePage />} />
-        <Route path="/tickets" element={<TicketsPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
-        {/* sisi creator: Nexuraverse */}
+        {/* sisi pembeli: sudah ada di situs utama */}
+        <Route path="/events/*" element={<GoTo href={links.explore} />} />
+        <Route path="/checkout" element={<GoTo href={links.explore} />} />
+        <Route path="/tickets" element={<GoTo href={links.tickets} />} />
+        {/* Solution: Nexuraverse */}
         <Route path="/nexuraverse" element={<NexuraversePage />} />
         <Route path="/nexuraverse/ecosystem" element={<EcosystemPage />} />
         <Route path="/nexuraverse/solutions" element={<SolutionsPage />} />
         <Route path="/nexuraverse/solutions/:slug" element={<SolutionDetailPage />} />
+        <Route path="/nexuraverse/microsite" element={<EventMicrositePage />} />
+        <Route path="/nexuraverse/microsite/:slug" element={<EventMicrositePage />} />
         {/* halaman footer */}
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

@@ -7,7 +7,7 @@ import { ecosystem, solutions } from "@/lib/content";
 export default function PillarStack() {
   const cards = [
     ...ecosystem.pillars.map((p) => ({ no: p.no, title: p.title, text: p.text, ids: p.solutions })),
-    { no: "/AI", title: ecosystem.base.title, text: ecosystem.base.text, ids: [ecosystem.base.solution] },
+    { no: "AI", title: ecosystem.base.title, text: ecosystem.base.text, ids: [ecosystem.base.solution] },
   ];
   return (
     <section className="stack wrap" aria-labelledby="stack-title">
@@ -36,7 +36,7 @@ export default function PillarStack() {
                       <i className="sc-meter" aria-label={`${live} dari ${s.features.length} fitur sudah live`}>
                         <em style={{ width: `${Math.round((live / s.features.length) * 100)}%` }} />
                       </i>
-                      <small>{live} live · {s.features.length - live} segera</small>
+                      <small>{live} fitur live</small>
                     </a>
                   );
                 })}

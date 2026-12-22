@@ -1,18 +1,34 @@
-import { home } from "@/lib/content";
+import { home, partnerLogos } from "@/lib/content";
 
-/** Pita nama partner yang berjalan, dibingkai garis tipis. */
-export default function Partners() {
-  const row = [...home.partners, ...home.partners];
+type Logo = (typeof partnerLogos)[number];
+
+function Row({ items, reverse = false, speed }: { items: Logo[]; reverse?: boolean; speed: number }) {
+  const twice = [...items, ...items];
   return (
-    <section className="partners" aria-label="Partner">
-      <p className="mono-sub">{home.partnersLabel}</p>
-      <div className="marquee">
-        <div className="marquee-track">
-          {row.map((p, i) => (
-            <span key={i} aria-hidden={i >= home.partners.length}>{p}<i>✦</i></span>
-          ))}
-        </div>
+    <div className="net-row">
+      <div className={`net-track${reverse ? " rev" : ""}`} style={{ animationDuration: `${speed}s` }}>
+        {twice.map((p, i) => (
+          <span key={i} className={`net-logo${p.dark ? " dark" : ""}`} aria-hidden={i >= items.length}>
+            <img src={p.src} alt={i < items.length ? p.name : ""} loading="lazy" decoding="async" />
+          </span>
+        ))}
       </div>
+    </div>
+  );
+}
+
+/** Our Network: logo asli partner Nexuratix dalam dua pita berjalan berlawanan arah. */
+export default function Partners() {
+  const a = partnerLogos.filter((p) => p.group === "company" || p.group === "radio");
+  const b = partnerLogos.filter((p) => p.group === "media" || p.group === "community");
+  return (
+    <section className="net" aria-labelledby="net-title">
+      <header className="net-head wrap rv">
+        <h2 id="net-title">{home.partnersLabel}</h2>
+        <p className="mono-sub">{Object.values(home.partnerGroups).join(" · ")}</p>
+      </header>
+      <Row items={a} speed={90} />
+      <Row items={b} speed={80} reverse />
     </section>
   );
 }

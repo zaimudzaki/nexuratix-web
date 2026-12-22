@@ -42,49 +42,146 @@ function ticketShape(ctx: Ctx, x: number, y: number, w: number, h: number) {
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (r() < 0.6) ctx.fillRect(x + w * 0.77 + i * 3, y + h * 0.25 + j * 3, 2.4, 2.4);
 }
 
+/** Sorot lampu panggung dari titik (x,y) ke arah sudut a. */
+function light(ctx: Ctx, x: number, y: number, a: number, len: number, wid: number, rgb: string, alpha: number) {
+  beam(ctx, x, y, a, len, wid, rgb, alpha);
+  ctx.fillStyle = `rgba(${rgb},.95)`;
+  ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
+}
+
+/** Orang siluet kecil; hold = benda di tangan (warna), arm = angkat tangan. */
+function person(ctx: Ctx, x: number, base: number, s: number, color = "#000", hold?: string, arm = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x, base - 17 * s, 3.6 * s, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x - 3.4 * s, base - 13 * s, 6.8 * s, 13 * s, 2 * s); ctx.fill();
+  if (arm) { ctx.fillRect(x + 2.4 * s, base - 13 * s - arm * 7 * s, 1.8 * s, 7 * s); }
+  if (hold) { ctx.fillStyle = hold; ctx.fillRect(x + 3 * s, base - (11 + arm * 7) * s, 3 * s, 4.5 * s); }
+}
+
+/** Ikon bulat berwarna untuk diagram jaringan & pentahelix. */
+type Glyph = "kol" | "aff" | "agent" | "kom" | "ads" | "gov" | "aka" | "spo" | "med";
+function glyph(ctx: Ctx, kind: Glyph, x: number, y: number, r: number, fill: string, ink = "#070a06") {
+  ctx.fillStyle = fill;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.2, r * 0.12); ctx.lineCap = "round";
+  const u = r / 10;
+  ctx.beginPath();
+  switch (kind) {
+    case "kol": // orang + bintang
+      ctx.arc(x - 1.5 * u, y - 2.5 * u, 2.6 * u, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(x - 5.5 * u, y + 1 * u, 8 * u, 5 * u, 2 * u); ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const rr = i % 2 ? 1.2 * u : 2.8 * u, a = -Math.PI / 2 + (i * Math.PI) / 5; ctx.lineTo(x + 4.6 * u + Math.cos(a) * rr, y - 4 * u + Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fill(); break;
+    case "aff": // rantai link
+      ctx.lineWidth = 1.8 * u;
+      ctx.beginPath(); ctx.roundRect(x - 6 * u, y - 2.6 * u, 7 * u, 5.2 * u, 2.6 * u); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x - 1 * u, y - 2.6 * u, 7 * u, 5.2 * u, 2.6 * u); ctx.stroke(); break;
+    case "agent": // toko dengan kanopi
+      ctx.fillRect(x - 5.5 * u, y - 1 * u, 11 * u, 6.5 * u);
+      ctx.beginPath(); ctx.moveTo(x - 6.5 * u, y - 1 * u); ctx.lineTo(x - 5 * u, y - 5.5 * u); ctx.lineTo(x + 5 * u, y - 5.5 * u); ctx.lineTo(x + 6.5 * u, y - 1 * u); ctx.fill();
+      ctx.fillStyle = fill; ctx.fillRect(x - 1.6 * u, y + 1.6 * u, 3.2 * u, 3.9 * u); break;
+    case "kom": // tiga kepala
+      for (const [dx, k] of [[-4.2, 0.8], [4.2, 0.8], [0, 1]] as [number, number][]) {
+        ctx.beginPath(); ctx.arc(x + dx * u, y - 2.6 * u, 2.2 * u * k, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x + dx * u - 3 * u * k, y + 0.6 * u, 6 * u * k, 4.6 * u, 2 * u); ctx.fill();
+      } break;
+    case "ads": // megafon
+      ctx.moveTo(x - 5.5 * u, y - 2 * u); ctx.lineTo(x + 4.5 * u, y - 6 * u); ctx.lineTo(x + 4.5 * u, y + 6 * u); ctx.lineTo(x - 5.5 * u, y + 2 * u); ctx.closePath(); ctx.fill();
+      ctx.fillRect(x - 4 * u, y + 2 * u, 2.4 * u, 4 * u); break;
+    case "gov": // gedung pemerintahan berkubah + bendera
+      ctx.fillRect(x - 6 * u, y + 1 * u, 12 * u, 5 * u);
+      ctx.beginPath(); ctx.arc(x, y + 1 * u, 4 * u, Math.PI, 0); ctx.fill();
+      ctx.fillRect(x - 0.5 * u, y - 7.5 * u, 1 * u, 5 * u);
+      ctx.fillStyle = "#e5322d"; ctx.fillRect(x + 0.5 * u, y - 7.5 * u, 3.5 * u, 1.3 * u);
+      ctx.fillStyle = "#fff"; ctx.fillRect(x + 0.5 * u, y - 6.2 * u, 3.5 * u, 1.3 * u);
+      ctx.fillStyle = fill; for (let i = -2; i <= 2; i++) ctx.fillRect(x + i * 2.2 * u - 0.5 * u, y + 2.4 * u, 1 * u, 3.6 * u); break;
+    case "aka": // toga
+      ctx.moveTo(x - 7 * u, y - 1.5 * u); ctx.lineTo(x, y - 5 * u); ctx.lineTo(x + 7 * u, y - 1.5 * u); ctx.lineTo(x, y + 2 * u); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - 4 * u, y + 0.5 * u); ctx.lineTo(x - 4 * u, y + 4 * u); ctx.quadraticCurveTo(x, y + 6.5 * u, x + 4 * u, y + 4 * u); ctx.lineTo(x + 4 * u, y + 0.5 * u); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + 6 * u, y - 1.5 * u); ctx.lineTo(x + 6 * u, y + 4 * u); ctx.stroke(); break;
+    case "spo": // koper + koin
+      ctx.beginPath(); ctx.roundRect(x - 6 * u, y - 2 * u, 12 * u, 8 * u, 1.5 * u); ctx.fill();
+      ctx.lineWidth = 1.4 * u; ctx.beginPath(); ctx.roundRect(x - 2.5 * u, y - 5 * u, 5 * u, 3.4 * u, 1 * u); ctx.stroke();
+      ctx.fillStyle = fill; ctx.fillRect(x - 6 * u, y + 1.2 * u, 12 * u, 1 * u); break;
+    case "med": // kamera video
+      ctx.beginPath(); ctx.roundRect(x - 6.5 * u, y - 3.5 * u, 9 * u, 7 * u, 1.5 * u); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + 2.5 * u, y - 1 * u); ctx.lineTo(x + 6.5 * u, y - 3.5 * u); ctx.lineTo(x + 6.5 * u, y + 3.5 * u); ctx.lineTo(x + 2.5 * u, y + 1 * u); ctx.fill();
+      ctx.fillStyle = "#e5322d"; ctx.beginPath(); ctx.arc(x - 4.4 * u, y - 1.6 * u, 0.9 * u, 0, 7); ctx.fill(); break;
+  }
+  ctx.lineCap = "butt";
+}
+
+function tag(ctx: Ctx, text: string, x: number, y: number, size = 9.5, color = "rgba(255,255,255,.78)") {
+  ctx.font = `600 ${size}px ${fam("--f-mono", "monospace")}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
 /* ─────────── 6 Solusi ─────────── */
 
 const ticketing: PlateScene = {
   bg(ctx, w, h) {
     night(ctx, w, h, 3, 0.78, [w / 2, h * 0.78]);
-    const gx = w / 2, base = h * 0.8, gw = Math.min(150, w * 0.42), gh = h * 0.42;
+    const gx = w / 2, base = h * 0.8, gw = Math.min(170, w * 0.46), gh = h * 0.44;
+    // cahaya hangat di mulut gate
+    const g = ctx.createRadialGradient(gx, base - gh * 0.4, 0, gx, base - gh * 0.4, gw * 0.75);
+    g.addColorStop(0, "rgba(187,242,19,.32)"); g.addColorStop(1, "rgba(187,242,19,0)");
+    ctx.fillStyle = g; ctx.fillRect(gx - gw, base - gh * 1.2, gw * 2, gh * 1.2);
+    // tiang truss & balok atas
     ctx.fillStyle = C.sil;
     ctx.fillRect(gx - gw / 2, base - gh, 14, gh);
     ctx.fillRect(gx + gw / 2 - 14, base - gh, 14, gh);
-    ctx.fillRect(gx - gw / 2 - 6, base - gh - 18, gw + 12, 20);
+    ctx.fillRect(gx - gw / 2 - 8, base - gh - 22, gw + 16, 24);
+    ctx.strokeStyle = "rgba(187,242,19,.45)"; ctx.lineWidth = 1;
+    for (const px of [gx - gw / 2, gx + gw / 2 - 14]) for (let y = base - gh; y < base; y += 10) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + 14, y + 10); ctx.stroke(); }
+    // LED strip menyala di sisi dalam tiang
+    for (const px of [gx - gw / 2 + 14, gx + gw / 2 - 16]) {
+      ctx.fillStyle = C.lime; ctx.fillRect(px, base - gh, 2, gh);
+      const sg = ctx.createLinearGradient(px - 10, 0, px + 12, 0);
+      sg.addColorStop(0, "rgba(187,242,19,0)"); sg.addColorStop(0.5, "rgba(187,242,19,.25)"); sg.addColorStop(1, "rgba(187,242,19,0)");
+      ctx.fillStyle = sg; ctx.fillRect(px - 10, base - gh, 22, gh);
+    }
     ctx.fillStyle = C.lime;
-    ctx.font = `600 11px ${fam("--f-mono", "monospace")}`;
+    ctx.font = `700 12px ${fam("--f-mono", "monospace")}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("GATE A", gx, base - gh - 8);
-    for (const tx of [gx - 26, gx + 16]) {
+    ctx.fillText("GATE A", gx, base - gh - 10);
+    for (const tx of [gx - 28, gx + 18]) {
       ctx.fillStyle = "#121c08";
       ctx.fillRect(tx, base - 22, 10, 22);
-      ctx.fillStyle = C.moss;
+      ctx.fillStyle = C.lime;
       ctx.fillRect(tx, base - 22, 10, 2);
     }
-    lamp(ctx, w * 0.12, h * 0.8, h * 0.35);
-    lamp(ctx, w * 0.88, h * 0.8, h * 0.35);
+    lamp(ctx, w * 0.1, h * 0.8, h * 0.35);
+    lamp(ctx, w * 0.9, h * 0.8, h * 0.35);
     return { gx, base, gw, gh };
   },
   fg(ctx, w, h, t, d) {
+    // moving head di atas gate menyapu langit
+    const top = d.base - d.gh - 22;
+    const heads = [-0.42, -0.14, 0.14, 0.42];
+    heads.forEach((k, i) => {
+      const a = Math.PI - Math.sin(t * 0.9 + i * 1.3) * 0.45 - k * 0.5;
+      light(ctx, d.gx + k * d.gw, top, a, h * 0.85, 22, i % 2 ? "244,247,236" : "187,242,19", 0.16);
+    });
+    // bohlam berkedip di balok atas
+    for (let i = 0; i < 9; i++) {
+      const on = (Math.floor(t * 4) + i) % 3 !== 0;
+      ctx.fillStyle = on ? (i % 2 ? C.lime : C.white) : "#2a3a14";
+      ctx.beginPath(); ctx.arc(d.gx - d.gw / 2 + (d.gw * (i + 0.5)) / 9, top + 3, 1.8, 0, 7); ctx.fill();
+    }
     // orang berjalan melewati gate
     for (let i = 0; i < 6; i++) {
-      const u = ((t * 0.08 + i / 6) % 1);
+      const u = (t * 0.08 + i / 6) % 1;
       const x = -10 + u * (w + 20);
-      const y = d.base - 2;
-      ctx.fillStyle = "#000";
-      ctx.beginPath();
-      ctx.arc(x, y - 16, 3.5, 0, 7);
-      ctx.fill();
-      ctx.fillRect(x - 3, y - 12, 6, 12);
-      if (Math.abs(x - d.gx) < 16) {
-        ctx.fillStyle = C.lime;
-        ctx.fillRect(x - 4, y - 24, 8, 2);
-      }
+      const near = Math.abs(x - d.gx) < 16;
+      person(ctx, x, d.base - 2, Math.max(1, h / 260), "#000", near ? C.lime : undefined, near ? 1 : 0);
     }
     // tiket melayang + sinar scan
-    const ty = d.base - d.gh - 50 + Math.sin(t * 1.4) * 4;
+    const ty = d.base - d.gh - 62 + Math.sin(t * 1.4) * 4;
     ticketShape(ctx, d.gx - 32, ty, 64, 28);
     const sweep = Math.sin(t * 1.8) * 0.35;
     beam(ctx, d.gx + d.gw / 2 - 7, d.base - d.gh * 0.7, Math.PI / 2 + 0.6 + sweep, 60, 26, "187,242,19", 0.35);
@@ -93,25 +190,54 @@ const ticketing: PlateScene = {
 
 const gamification: PlateScene = {
   bg(ctx, w, h) {
-    night(ctx, w, h, 5, 0.8, [w / 2, h * 0.5]);
-    const cx = w / 2, base = h * 0.82, bw = Math.min(54, w * 0.15);
-    const blocks: [number, number, string][] = [[-1, 0.18, "2"], [0, 0.28, "1"], [1, 0.12, "3"]];
+    night(ctx, w, h, 5, 0.86, [w / 2, h * 0.5]);
+    const k = Math.max(1, Math.min(1.9, h / 250));
+    const cx = w / 2, base = h * 0.86, bw = Math.min(50 * k, w * 0.13);
+    // lantai area event
+    ctx.fillStyle = "#0b1206"; ctx.fillRect(0, base, w, h - base);
+    ctx.fillStyle = "rgba(187,242,19,.5)"; ctx.fillRect(0, base, w, 1);
+    // booth kiri & kanan
+    const booth = (x: number, bw2: number, label: string, stripe: string) => {
+      const bh = h * 0.3, top = base - bh;
+      ctx.fillStyle = "#121c08"; ctx.fillRect(x, top + 16, bw2, bh - 16);
+      ctx.fillStyle = "rgba(187,242,19,.18)"; ctx.fillRect(x + 4, top + 22, bw2 - 8, bh * 0.36);
+      // kanopi bergaris
+      const n = 6;
+      for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? stripe : C.white; ctx.fillRect(x - 4 + ((bw2 + 8) * i) / n, top + 6 * k, (bw2 + 8) / n + 0.5, 12 * k); }
+      ctx.fillStyle = C.sil; ctx.fillRect(x - 4, top - 4 * k, bw2 + 8, 11 * k);
+      tag(ctx, label, x + bw2 / 2, top + 1.5 * k, Math.round(8 * k), C.lime);
+      // meja
+      ctx.fillStyle = C.sil; ctx.fillRect(x - 2, base - h * 0.09, bw2 + 4, h * 0.09);
+      ctx.fillStyle = C.lime; ctx.fillRect(x - 2, base - h * 0.09, bw2 + 4, 2);
+      // QR stand
+      ctx.fillStyle = C.white; ctx.fillRect(x + bw2 * 0.62, base - h * 0.09 - 14, 10, 12);
+      ctx.fillStyle = "#000"; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) ctx.fillRect(x + bw2 * 0.62 + 1.5 + i * 2.6, base - h * 0.09 - 12.5 + j * 2.6, 2, 2);
+    };
+    const bwid = Math.min(86 * k, w * 0.22);
+    booth(Math.max(w * 0.04, cx - bw * 1.9 - bwid * 2.4), bwid, "QUEST", C.lime);
+    booth(Math.min(w * 0.96 - bwid, cx + bw * 1.9 + bwid * 1.4), bwid, "MERCH", C.blue);
+    // podium berdiri di atas panggung kecil (tidak melayang)
+    const deckH = 8;
+    ctx.fillStyle = C.sil; ctx.fillRect(cx - bw * 1.9, base - deckH, bw * 3.8, deckH);
+    ctx.fillStyle = C.lime; ctx.fillRect(cx - bw * 1.9, base - deckH, bw * 3.8, 1.5);
+    const blocks: [number, number, string][] = [[-1, 0.15, "2"], [0, 0.24, "1"], [1, 0.1, "3"]];
     for (const [i, hh, n] of blocks) {
-      const x = cx + i * bw - bw / 2, y = base - h * hh;
-      ctx.fillStyle = C.sil;
+      const x = cx + i * bw - bw / 2, y = base - deckH - h * hh;
+      ctx.fillStyle = "#0e1608";
       ctx.fillRect(x, y, bw - 2, h * hh);
-      ctx.fillStyle = "rgba(187,242,19,.35)";
-      ctx.fillRect(x + bw - 8, y, 6, h * hh);
+      ctx.strokeStyle = "rgba(187,242,19,.55)"; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, bw - 3, h * hh - 1);
       ctx.fillStyle = n === "1" ? C.lime : C.white;
-      ctx.font = `600 16px ${fam("--f-serif", "serif")}`;
+      ctx.font = `600 ${Math.round(16 * k)}px ${fam("--f-serif", "serif")}`;
       ctx.textAlign = "center";
-      ctx.fillText(n, x + bw / 2 - 1, y + 20);
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(n, x + bw / 2 - 1, y + 20 * k);
     }
-    return { cx, top: base - h * 0.28, conf: Array.from({ length: 40 }, (_, i) => ({ x: rng(i + 1)() * w, s: rng(i + 7)(), c: [C.lime, C.white, C.moss][i % 3] })) };
+    const top = base - deckH - h * 0.24;
+    return { k, cx, base, bw, top, b1: Math.max(w * 0.04, cx - bw * 1.9 - bwid * 2.4) + bwid / 2, b2: Math.min(w * 0.96 - bwid, cx + bw * 1.9 + bwid * 1.4) + bwid / 2, conf: Array.from({ length: 34 }, (_, i) => ({ x: rng(i + 1)() * w, s: rng(i + 7)(), c: [C.lime, C.white, C.blue][i % 3] })) };
   },
   fg(ctx, w, h, t, d) {
     for (const c of d.conf) {
-      const y = ((t * (20 + c.s * 30) + c.s * h) % (h * 0.85));
+      const y = ((t * (20 + c.s * 30) + c.s * h) % (h * 0.8));
       ctx.fillStyle = c.c;
       ctx.save();
       ctx.translate(c.x + Math.sin(t * 2 + c.s * 9) * 6, y);
@@ -119,15 +245,37 @@ const gamification: PlateScene = {
       ctx.fillRect(-2, -1, 4, 2.5);
       ctx.restore();
     }
+    // pemenang di podium
+    const bounce = Math.abs(Math.sin(t * 3)) * 3;
+    const k = d.k;
+    person(ctx, d.cx, d.top - bounce, 1.1 * k, "#000", C.lime, 1);
+    person(ctx, d.cx - d.bw, d.base - 8 - h * 0.15, k, "#000");
+    person(ctx, d.cx + d.bw, d.base - 8 - h * 0.1, k, "#000");
+    // pengunjung berinteraksi di booth: scan QR, poin naik
+    [[d.b1 - 22 * k, 0], [d.b1 + 6 * k, 1], [d.b2 - 8 * k, 2], [d.b2 + 22 * k, 3]].forEach(([x, i]) => {
+      const scan = Math.sin(t * 2 + i * 1.7) > 0.2;
+      person(ctx, x, d.base, 1.05 * k, "#000", scan ? C.lime : C.white, scan ? 1 : 0);
+      if (scan) {
+        const q = (t * 1.2 + i * 0.37) % 1;
+        ctx.globalAlpha = 1 - q;
+        tag(ctx, "+10", x, d.base - 30 * k - q * 18, Math.round(9 * k), C.lime);
+        ctx.globalAlpha = 1;
+      }
+    });
+    // pengunjung lewat
+    for (let i = 0; i < 3; i++) {
+      const u = (t * 0.05 + i / 3) % 1;
+      person(ctx, u * w, d.base, 0.95 * k, "#000", i === 1 ? C.lime : undefined);
+    }
     // bintang trofi
     const s = 1 + Math.sin(t * 3) * 0.08;
     ctx.save();
-    ctx.translate(d.cx, d.top - 22);
+    ctx.translate(d.cx, d.top - 40 * k - bounce);
     ctx.scale(s, s);
     ctx.fillStyle = C.lime;
     ctx.beginPath();
     for (let i = 0; i < 10; i++) {
-      const r = i % 2 ? 6 : 14, a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const r = (i % 2 ? 5 : 11) * k, a = -Math.PI / 2 + (i * Math.PI) / 5;
       ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
     ctx.closePath();
@@ -138,186 +286,232 @@ const gamification: PlateScene = {
 
 const marketing: PlateScene = {
   bg(ctx, w, h) {
-    night(ctx, w, h, 8, 0.8);
+    night(ctx, w, h, 8, 0.84);
     const r = rng(3);
-    for (let x = 0; x < w; x += 30 + r() * 20) building(ctx, x, h * 0.8, 24 + r() * 20, h * (0.12 + r() * 0.22), Math.floor(r() * 1e5), "flat", 0.25);
-    const bx = w * 0.12, by = h * 0.22, bw = w * 0.42, bh = h * 0.3;
-    ctx.fillStyle = C.sil;
-    ctx.fillRect(bx + bw / 2 - 3, by + bh, 6, h * 0.8 - by - bh);
-    ctx.fillStyle = C.grey;
-    ctx.fillRect(bx, by, bw, bh);
-    ctx.fillStyle = C.moss;
-    ctx.fillRect(bx + 6, by + 6, bw * 0.38, bh - 12);
-    ctx.fillStyle = "#000";
-    ctx.font = `600 ${Math.round(bh * 0.2)}px ${fam("--f-sans", "sans-serif")}`;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText("PRESALE", bx + bw * 0.45, by + bh * 0.38);
-    ctx.fillStyle = "#555";
-    ctx.font = `500 ${Math.round(bh * 0.12)}px ${fam("--f-mono", "monospace")}`;
-    ctx.fillText("DIBUKA 20.00", bx + bw * 0.45, by + bh * 0.66);
-    const px = w * 0.74, py = h * 0.2;
-    ctx.fillStyle = "#0d100a";
-    ctx.beginPath();
-    ctx.roundRect(px, py, w * 0.18, h * 0.6, 8);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,.25)";
-    ctx.stroke();
-    return { bx, by, bw, bh, px, py, pw: w * 0.18, ph: h * 0.6 };
+    ctx.globalAlpha = 0.6;
+    for (let x = 0; x < w; x += 30 + r() * 20) building(ctx, x, h * 0.84, 24 + r() * 20, h * (0.08 + r() * 0.16), Math.floor(r() * 1e5), "flat", 0.2);
+    ctx.globalAlpha = 1;
+    const hub = { x: w / 2, y: h * 0.46 };
+    const R = Math.min(w * 0.36, h * 0.36);
+    const kinds: [Glyph, string, string][] = [["kol", "KOL", C.lime], ["aff", "Affiliate", C.white], ["agent", "Agent", C.blue], ["kom", "Komunitas", C.lime], ["ads", "Ads", C.white]];
+    const nodes = kinds.map(([k, label, col], i) => {
+      const a = Math.PI + (i / (kinds.length - 1)) * Math.PI;
+      return { k, label, col, x: hub.x + Math.cos(a) * R * 1.25, y: hub.y + Math.sin(a) * R * 0.95 + R * 0.15 };
+    });
+    // kabel jaringan (dasar)
+    ctx.strokeStyle = "rgba(187,242,19,.25)"; ctx.lineWidth = 1;
+    ctx.setLineDash([3, 4]);
+    for (const n of nodes) { ctx.beginPath(); ctx.moveTo(hub.x, hub.y); ctx.lineTo(n.x, n.y); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // ke pembeli di bawah
+    const buyers = [-0.3, -0.1, 0.1, 0.3].map((k) => ({ x: hub.x + k * w * 0.9, y: h * 0.84 }));
+    ctx.strokeStyle = "rgba(255,255,255,.14)";
+    for (const b of buyers) { ctx.beginPath(); ctx.moveTo(hub.x, hub.y + 20); ctx.lineTo(b.x, b.y - 22); ctx.stroke(); }
+    for (const n of nodes) {
+      const rr = Math.max(13, Math.min(26, w * 0.04, h * 0.06));
+      ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.beginPath(); ctx.arc(n.x, n.y, rr + 4, 0, 7); ctx.fill();
+      glyph(ctx, n.k, n.x, n.y, rr, n.col);
+      tag(ctx, n.label, n.x, n.y + rr + 11, rr > 20 ? 11 : 9);
+    }
+    return { hub, nodes, buyers };
   },
   fg(ctx, w, h, t, d) {
-    for (let i = 0; i < 3; i++) {
-      const u = (t * 0.5 + i / 3) % 1;
+    // paket tiket mengalir dari hub ke tiap kanal, lalu ke pembeli
+    d.nodes.forEach((n: { x: number; y: number }, i: number) => {
+      for (let j = 0; j < 2; j++) {
+        const u = (t * 0.45 + i * 0.17 + j * 0.5) % 1;
+        const x = d.hub.x + (n.x - d.hub.x) * u, y = d.hub.y + (n.y - d.hub.y) * u;
+        ctx.fillStyle = j ? C.white : C.lime;
+        ctx.fillRect(x - 3, y - 2, 6, 4);
+      }
+    });
+    d.buyers.forEach((b: { x: number; y: number }, i: number) => {
+      const u = (t * 0.35 + i * 0.25) % 1;
+      ctx.fillStyle = C.lime;
+      ctx.globalAlpha = 1 - u * 0.6;
+      ctx.fillRect(d.hub.x + (b.x - d.hub.x) * u - 2, d.hub.y + 20 + (b.y - 22 - d.hub.y - 20) * u - 2, 4, 4);
+      ctx.globalAlpha = 1;
+      person(ctx, b.x, b.y, 1, "#000", (Math.floor(t + i) % 2) ? C.lime : undefined, 0);
+    });
+    // hub: tiket dengan denyut sinyal
+    for (let i = 0; i < 2; i++) {
+      const u = (t * 0.6 + i / 2) % 1;
       ctx.strokeStyle = `rgba(187,242,19,${(1 - u) * 0.6})`;
       ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(d.bx + d.bw, d.by + d.bh / 2, 10 + u * 40, -0.7, 0.7);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(d.hub.x, d.hub.y, 24 + u * 40, 0, 7); ctx.stroke();
     }
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(d.px + 3, d.py + 8, d.pw - 6, d.ph - 16);
-    ctx.clip();
-    for (let i = 0; i < 4; i++) {
-      const u = (t * 0.25 + i / 4) % 1;
-      const y = d.py + d.ph - 10 - u * (d.ph + 10);
-      ctx.fillStyle = i % 2 ? C.lime : C.white;
-      ctx.globalAlpha = Math.min(1, (1 - u) * 2);
-      ctx.beginPath();
-      ctx.roundRect(d.px + 6, y, d.pw - 12, 14, 4);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    ctx.restore();
+    const g = ctx.createRadialGradient(d.hub.x, d.hub.y, 0, d.hub.x, d.hub.y, 46);
+    g.addColorStop(0, "rgba(187,242,19,.45)"); g.addColorStop(1, "rgba(187,242,19,0)");
+    ctx.fillStyle = g; ctx.fillRect(d.hub.x - 46, d.hub.y - 46, 92, 92);
+    ticketShape(ctx, d.hub.x - 30, d.hub.y - 13 + Math.sin(t * 1.5) * 2, 60, 26);
   },
 };
 
 const pentahelix: PlateScene = {
   bg(ctx, w, h) {
-    night(ctx, w, h, 11, 0.8);
-    const base = h * 0.8;
-    const nodes = [w * 0.1, w * 0.3, w * 0.5, w * 0.7, w * 0.9].map((x, i) => ({ x, y: base - [26, 34, 44, 30, 38][i] }));
-    building(ctx, nodes[0].x - 16, base, 32, 24, 1, "dome", 0.3);
-    building(ctx, nodes[1].x - 18, base, 36, 30, 2, "gable", 0.3);
-    building(ctx, nodes[2].x - 10, base, 20, 44, 3, "spire", 0.4);
-    ctx.fillStyle = C.sil;
-    ctx.beginPath();
-    ctx.moveTo(nodes[3].x - 18, base); ctx.lineTo(nodes[3].x, base - 26); ctx.lineTo(nodes[3].x + 18, base);
-    ctx.fill();
-    ctx.fillRect(nodes[4].x - 1.5, base - 40, 3, 40);
-    ctx.strokeStyle = C.sil;
-    ctx.beginPath();
-    ctx.moveTo(nodes[4].x - 10, base); ctx.lineTo(nodes[4].x, base - 40); ctx.lineTo(nodes[4].x + 10, base);
-    ctx.stroke();
-    const labels = ["Gov", "Akademia", "Sponsor", "Komunitas", "Media"];
-    ctx.font = `500 10px ${fam("--f-mono", "monospace")}`;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255,255,255,.7)";
-    nodes.forEach((n, i) => ctx.fillText(labels[i], n.x, base + 14));
-    return { nodes, hub: { x: w / 2, y: h * 0.2 } };
+    night(ctx, w, h, 11, 0.86);
+    const hub = { x: w / 2, y: h * 0.46 };
+    const R = Math.min(w * 0.38, h * 0.33);
+    const members: [Glyph, string, string][] = [["gov", "Pemerintah", C.blue], ["aka", "Akademisi", C.lime], ["spo", "Sponsor", C.white], ["kom", "Komunitas", C.lime], ["med", "Media", C.blue]];
+    const nodes = members.map(([k, label, col], i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      return { k, label, col, x: hub.x + Math.cos(a) * R * 1.3, y: hub.y + Math.sin(a) * R };
+    });
+    // segi lima penghubung antar anggota
+    ctx.strokeStyle = "rgba(187,242,19,.22)"; ctx.lineWidth = 1;
+    ctx.beginPath(); nodes.forEach((n, i) => (i ? ctx.lineTo(n.x, n.y) : ctx.moveTo(n.x, n.y))); ctx.closePath(); ctx.stroke();
+    for (const n of nodes) {
+      const rr = Math.max(14, Math.min(28, w * 0.042, h * 0.065));
+      ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.beginPath(); ctx.arc(n.x, n.y, rr + 4, 0, 7); ctx.fill();
+      glyph(ctx, n.k, n.x, n.y, rr, n.col);
+      tag(ctx, n.label, n.x, n.y + rr + 11, rr > 20 ? 11 : 9);
+    }
+    return { nodes, hub };
   },
   fg(ctx, w, h, t, d) {
     d.nodes.forEach((n: { x: number; y: number }, i: number) => {
-      ctx.strokeStyle = "rgba(187,242,19,.6)";
+      ctx.strokeStyle = "rgba(187,242,19,.55)";
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(n.x, n.y - 4);
-      ctx.lineTo(d.hub.x, d.hub.y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(d.hub.x, d.hub.y); ctx.stroke();
       const u = (t * 0.4 + i * 0.2) % 1;
-      ctx.fillStyle = C.lime;
-      ctx.fillRect(n.x + (d.hub.x - n.x) * u - 1.5, n.y - 4 + (d.hub.y - n.y + 4) * u - 1.5, 3, 3);
+      ctx.fillStyle = i % 2 ? C.white : C.lime;
+      ctx.fillRect(n.x + (d.hub.x - n.x) * u - 1.5, n.y + (d.hub.y - n.y) * u - 1.5, 3, 3);
     });
-    const g = ctx.createRadialGradient(d.hub.x, d.hub.y, 0, d.hub.x, d.hub.y, 26 + Math.sin(t * 2) * 4);
-    g.addColorStop(0, "rgba(187,242,19,.9)");
-    g.addColorStop(0.3, "rgba(187,242,19,.4)");
-    g.addColorStop(1, "rgba(187,242,19,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(d.hub.x - 34, d.hub.y - 34, 68, 68);
-    ctx.fillStyle = "#000";
-    ctx.font = `600 10px ${fam("--f-mono", "monospace")}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("EVENT", d.hub.x, d.hub.y);
+    // pusat: event creator di panggung kecil dengan headset & megafon
+    const R = 30 + Math.sin(t * 2) * 3;
+    const g = ctx.createRadialGradient(d.hub.x, d.hub.y, 0, d.hub.x, d.hub.y, R + 14);
+    g.addColorStop(0, "rgba(187,242,19,.55)"); g.addColorStop(1, "rgba(187,242,19,0)");
+    ctx.fillStyle = g; ctx.fillRect(d.hub.x - 50, d.hub.y - 50, 100, 100);
+    ctx.fillStyle = C.lime; ctx.beginPath(); ctx.arc(d.hub.x, d.hub.y, 22, 0, 7); ctx.fill();
+    ctx.fillStyle = "#070a06";
+    ctx.beginPath(); ctx.arc(d.hub.x, d.hub.y - 6, 5.5, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(d.hub.x - 8, d.hub.y + 1, 16, 11, 4); ctx.fill();
+    ctx.strokeStyle = "#070a06"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(d.hub.x, d.hub.y - 6, 7.5, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.fillRect(d.hub.x + 6.5, d.hub.y - 7, 2.4, 4);
+    tag(ctx, "EVENT CREATOR", d.hub.x, d.hub.y + 36, 9.5, C.lime);
   },
 };
 
 const cocreate: PlateScene = {
   bg(ctx, w, h) {
-    night(ctx, w, h, 14, 0.8, [w * 0.45, h * 0.8]);
-    const base = h * 0.8, sx = w * 0.25, sw = w * 0.42, sh = h * 0.4;
-    ctx.strokeStyle = "rgba(200,245,90,.7)";
-    ctx.lineWidth = 1;
-    for (let x = sx; x <= sx + sw; x += sw / 6) { ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base - sh); ctx.stroke(); }
-    for (let y = base; y >= base - sh; y -= sh / 4) { ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + sw, y); ctx.stroke(); }
-    for (let x = sx; x < sx + sw; x += sw / 6) { ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + sw / 6, base - sh / 4); ctx.stroke(); }
-    ctx.fillStyle = C.sil;
-    ctx.fillRect(sx - 4, base - 6, sw + 8, 6);
-    const cx = w * 0.82;
-    ctx.strokeStyle = C.sil;
-    ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(cx, base); ctx.lineTo(cx, h * 0.14); ctx.stroke();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(187,242,19,.5)";
-    for (let y = base; y > h * 0.14; y -= 8) { ctx.beginPath(); ctx.moveTo(cx - 2.5, y); ctx.lineTo(cx + 2.5, y - 8); ctx.stroke(); }
-    return { cx, top: h * 0.14, base, sx, sw, sh };
+    night(ctx, w, h, 14, 0.88, [w * 0.45, h * 0.82]);
+    const base = h * 0.82, sx = w * 0.16, sw = w * 0.52, sh = h * 0.44, T = 8;
+    // dek panggung sudah jadi
+    ctx.fillStyle = C.sil; ctx.fillRect(sx - 6, base - 12, sw + 12, 12);
+    ctx.fillStyle = C.lime; ctx.fillRect(sx - 6, base - 12, sw + 12, 1.5);
+    ctx.strokeStyle = "rgba(187,242,19,.55)"; ctx.lineWidth = 1;
+    // tiang kiri lengkap, tiang kanan baru setengah
+    const tower = (x: number, hh: number) => {
+      ctx.strokeRect(x, base - 12 - hh, T, hh);
+      for (let y = base - 12; y > base - 12 - hh; y -= T) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + T, y - T); ctx.stroke(); }
+    };
+    tower(sx, sh);
+    tower(sx + sw - T, sh * 0.55);
+    // scaffolding sementara di sisi kanan
+    ctx.strokeStyle = "rgba(244,246,236,.22)";
+    for (let y = base - 12; y > base - 12 - sh * 0.55; y -= sh / 6) { ctx.beginPath(); ctx.moveTo(sx + sw + 4, y); ctx.lineTo(sx + sw + 26, y); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(sx + sw + 4, base); ctx.lineTo(sx + sw + 4, base - 12 - sh * 0.55); ctx.moveTo(sx + sw + 26, base); ctx.lineTo(sx + sw + 26, base - 12 - sh * 0.55); ctx.stroke();
+    // panel layar menunggu dipasang, bertumpuk di lantai
+    for (let i = 0; i < 3; i++) { ctx.fillStyle = i ? "#1c2a0c" : "#2b4010"; ctx.fillRect(sx + sw * 0.3 + i * 4, base - 12 - 16 - i * 3, sw * 0.3, 14); }
+    // kerucut & garis pengaman
+    for (const cx of [sx - 18, sx + sw + 40]) { ctx.fillStyle = "#f08a24"; ctx.beginPath(); ctx.moveTo(cx - 5, base); ctx.lineTo(cx, base - 12); ctx.lineTo(cx + 5, base); ctx.fill(); ctx.fillStyle = C.white; ctx.fillRect(cx - 2.5, base - 7, 5, 1.6); }
+    // derek
+    const cx = Math.min(w * 0.88, sx + sw + w * 0.18);
+    ctx.strokeStyle = "#d9a520"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(cx, base); ctx.lineTo(cx, h * 0.12); ctx.stroke();
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(187,242,19,.5)";
+    for (let y = base; y > h * 0.12; y -= 8) { ctx.beginPath(); ctx.moveTo(cx - 2.5, y); ctx.lineTo(cx + 2.5, y - 8); ctx.stroke(); }
+    tag(ctx, "CO-CREATE · BUILD IN PROGRESS", w / 2, h * 0.93, 9, "rgba(187,242,19,.8)");
+    return { cx, top: h * 0.12, base, sx, sw, sh, T };
   },
   fg(ctx, w, h, t, d) {
-    const a = Math.PI + Math.sin(t * 0.5) * 0.18;
-    const L = w * 0.55;
-    const ex = d.cx + Math.cos(a) * L, ey = d.top + Math.sin(a) * L * 0.1;
-    ctx.strokeStyle = C.sil;
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(d.cx + 20, d.top); ctx.lineTo(ex, ey); ctx.stroke();
-    ctx.fillStyle = C.lime;
-    ctx.fillRect(d.cx - 3, d.top - 6, 6, 4);
-    const drop = (d.base - d.top - d.sh) * ease((Math.sin(t * 0.8) + 1) / 2) * 0.8 + 20;
-    ctx.strokeStyle = "rgba(255,255,255,.6)";
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex, ey + drop); ctx.stroke();
-    ctx.fillStyle = C.grey;
-    ctx.fillRect(ex - 12, ey + drop, 24, 9);
-    // percikan las
+    // atap truss diangkat derek: naik pelan lalu terpasang
+    const cyc = (t * 0.12) % 1;
+    const lift = ease(Math.min(1, cyc / 0.7));
+    const roofY = d.base - 12 - d.sh - 8 + (1 - lift) * d.sh * 0.65;
+    const armEnd = d.sx + d.sw / 2;
+    ctx.strokeStyle = "#d9a520"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(d.cx + 16, d.top); ctx.lineTo(armEnd - 20, d.top + 4); ctx.stroke();
+    ctx.fillStyle = "#d9a520"; ctx.fillRect(d.cx + 6, d.top - 2, 22, 12);
+    ctx.fillStyle = C.lime; ctx.fillRect(d.cx - 3, d.top - 6, 6, 4);
+    ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(armEnd, d.top + 4); ctx.lineTo(armEnd, roofY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(armEnd, roofY); ctx.lineTo(d.sx + 10, roofY + 1); ctx.moveTo(armEnd, roofY); ctx.lineTo(d.sx + d.sw - 10, roofY + 1); ctx.stroke();
+    ctx.strokeStyle = C.lime; ctx.lineWidth = 1;
+    ctx.strokeRect(d.sx, roofY, d.sw, d.T);
+    for (let x = d.sx; x < d.sx + d.sw; x += d.T) { ctx.beginPath(); ctx.moveTo(x, roofY + d.T); ctx.lineTo(x + d.T, roofY); ctx.stroke(); }
+    // kru bekerja
+    const q = Math.sin(t * 3), k = Math.max(1, Math.min(1.8, h / 250));
+    person(ctx, d.sx + d.sw * 0.2, d.base - 12, k, "#000", "#f08a24", q > 0 ? 1 : 0);
+    person(ctx, d.sx + d.sw * 0.55 + Math.sin(t * 0.6) * 18, d.base - 12, k, "#000", "#f08a24");
+    person(ctx, d.sx + d.sw + 15, d.base - 12 - d.sh * 0.37, 0.9 * k, "#000", "#f08a24", 1);
+    // percikan las di tiang kanan
     const r = rng(Math.floor(t * 8));
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       ctx.fillStyle = i % 2 ? C.lime : C.white;
-      ctx.fillRect(d.sx + d.sw * 0.66 + (r() - 0.5) * 14, d.base - d.sh * 0.5 + (r() - 0.3) * 12, 1.6, 1.6);
+      ctx.fillRect(d.sx + d.sw - d.T / 2 + (r() - 0.5) * 16, d.base - 12 - d.sh * 0.55 + (r() - 0.3) * 12, 1.6, 1.6);
     }
   },
 };
 
 const ai: PlateScene = {
   bg(ctx, w, h) {
-    night(ctx, w, h, 17, 0.72);
-    const tx = w * 0.16, base = h * 0.74;
-    ctx.fillStyle = C.sil;
-    ctx.beginPath();
-    ctx.moveTo(tx - 10, base); ctx.lineTo(tx - 4, h * 0.22); ctx.lineTo(tx + 4, h * 0.22); ctx.lineTo(tx + 10, base);
-    ctx.fill();
-    ctx.fillRect(tx - 9, h * 0.18, 18, 8);
-    const phones = crowd(ctx, w, h * 0.86, 0.6, 9, C.black, 0.25);
-    return { tx, ty: h * 0.2, phones };
+    night(ctx, w, h, 17, 0.74);
+    const phones = crowd(ctx, w, h * 0.88, 0.6, 9, C.black, 0.3);
+    return { phones, core: { x: w / 2, y: h * 0.28 } };
   },
   fg(ctx, w, h, t, d) {
-    const a = 0.25 + (Math.sin(t * 0.7) + 1) * 0.55;
-    beam(ctx, d.tx, d.ty, -Math.PI / 2 + a + 0.3, w * 1.1, h * 0.45, "187,242,19", 0.32);
-    ctx.fillStyle = C.lime;
-    ctx.beginPath();
-    ctx.arc(d.tx, d.ty, 4, 0, 7);
-    ctx.fill();
+    const { x, y } = d.core;
+    // jaringan data dari inti AI ke penonton
+    d.phones.slice(0, 14).forEach((p: { x: number; y: number }, i: number) => {
+      ctx.strokeStyle = "rgba(187,242,19,.14)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y + 26); ctx.lineTo(p.x, p.y); ctx.stroke();
+      const u = (t * 0.5 + i * 0.13) % 1;
+      ctx.fillStyle = i % 3 ? C.lime : C.white;
+      ctx.fillRect(p.x + (x - p.x) * u - 1.5, p.y + (y + 26 - p.y) * u - 1.5, 3, 3);
+    });
     drawPhones(ctx, d.phones, t);
-    // kilau "AI" di titik sorot
-    const phi = a + 0.3;
-    const hx = d.tx + (Math.cos(phi) * (h * 0.72 - d.ty)) / Math.sin(phi);
-    if (hx > 0 && hx < w) {
-      const s = 5 + Math.sin(t * 6) * 2;
-      ctx.fillStyle = C.white;
-      ctx.beginPath();
-      ctx.moveTo(hx, h * 0.72 - s * 2); ctx.lineTo(hx + s * 0.4, h * 0.72 - s * 0.4); ctx.lineTo(hx + s * 2, h * 0.72);
-      ctx.lineTo(hx + s * 0.4, h * 0.72 + s * 0.4); ctx.lineTo(hx, h * 0.72 + s * 2); ctx.lineTo(hx - s * 0.4, h * 0.72 + s * 0.4);
-      ctx.lineTo(hx - s * 2, h * 0.72); ctx.lineTo(hx - s * 0.4, h * 0.72 - s * 0.4);
-      ctx.fill();
+    // cincin orbit
+    for (let i = 0; i < 2; i++) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(t * (i ? -0.5 : 0.35));
+      ctx.strokeStyle = i ? "rgba(37,136,255,.6)" : "rgba(187,242,19,.6)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 46 + i * 10, 14 + i * 4, i ? 0.4 : -0.3, 0, 7); ctx.stroke();
+      ctx.fillStyle = i ? C.blue : C.lime; ctx.beginPath(); ctx.arc(46 + i * 10, 0, 2.6, 0, 7); ctx.fill();
+      ctx.restore();
     }
+    // inti chip AI
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 54);
+    g.addColorStop(0, "rgba(187,242,19,.5)"); g.addColorStop(1, "rgba(187,242,19,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - 54, y - 54, 108, 108);
+    ctx.strokeStyle = C.lime; ctx.lineWidth = 1.4;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath(); ctx.moveTo(x + i * 6, y - 22); ctx.lineTo(x + i * 6, y - 27); ctx.moveTo(x + i * 6, y + 22); ctx.lineTo(x + i * 6, y + 27);
+      ctx.moveTo(x - 22, y + i * 6); ctx.lineTo(x - 27, y + i * 6); ctx.moveTo(x + 22, y + i * 6); ctx.lineTo(x + 27, y + i * 6); ctx.stroke();
+    }
+    ctx.fillStyle = C.lime; ctx.beginPath(); ctx.roundRect(x - 22, y - 22, 44, 44, 7); ctx.fill();
+    ctx.fillStyle = "#070a06";
+    ctx.font = `800 17px ${fam("--f-sans", "sans-serif")}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("AI", x - 3, y + 1);
+    const s = 3.5 + Math.sin(t * 5) * 1.2, sx = x + 12, sy = y - 11;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - s * 2); ctx.lineTo(sx + s * 0.4, sy - s * 0.4); ctx.lineTo(sx + s * 2, sy); ctx.lineTo(sx + s * 0.4, sy + s * 0.4);
+    ctx.lineTo(sx, sy + s * 2); ctx.lineTo(sx - s * 0.4, sy + s * 0.4); ctx.lineTo(sx - s * 2, sy); ctx.lineTo(sx - s * 0.4, sy - s * 0.4);
+    ctx.fill();
+    // kartu insight melayang
+    const cards = ["Rekomendasi harga", "Cek data otomatis", "Insight penjualan"];
+    cards.forEach((c, i) => {
+      const k = (t * 0.25 + i / 3) % 1;
+      const cx = x + (i - 1) * Math.min(130, w * 0.3), cy = y + 30 - k * 26;
+      ctx.globalAlpha = Math.sin(k * Math.PI);
+      ctx.font = `600 9px ${fam("--f-mono", "monospace")}`;
+      const tw = ctx.measureText(c).width + 14;
+      ctx.fillStyle = "rgba(10,16,4,.85)"; ctx.strokeStyle = "rgba(187,242,19,.7)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(cx - tw / 2, cy - 64, tw, 16, 4); ctx.fill(); ctx.stroke();
+      tag(ctx, c, cx, cy - 56, 9, C.white);
+      ctx.globalAlpha = 1;
+    });
   },
 };
 

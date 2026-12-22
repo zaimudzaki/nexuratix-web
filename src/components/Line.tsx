@@ -3,11 +3,12 @@ import type { Sign, Stage } from "@/lib/content";
 import { beam, drawStars, fit, makeStars, reduced, rng, type Ctx, type Star } from "@/lib/paint";
 import { NX, floorGrid, gate, haloDisc, nxSky, ticketLamp, ticketRoad, ticketTram, tower, type TowerKind } from "@/lib/nx";
 import Icon from "./Icon";
+import { candiBentar, expoHall, gedungSate, jamGadang, landmarkLabel, monas, stadium, suramadu, trussStage } from "@/lib/landmarks";
 
 const ROAD = 0.8; // posisi jalan (fraksi tinggi layar)
 const HORIZON = 0.62;
 
-/** Kota tiket Nexuratix yang tumbuh: kampung stub → kota barcode → kota QR → metropolis gerbang. */
+/** Kota tiket yang tumbuh bersama creator: kampung & pentas → Bandung → Surabaya & ICE BSD → Jakarta, GBK & main stage. */
 export function paintWorld(ctx: Ctx, W: number, H: number) {
   const seg = W / 4;
   const hz = H * HORIZON;
@@ -29,29 +30,49 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
       x += w + gapMin + r() * gapVar;
     }
   };
+  // posisi landmark & venue per segmen (dipakai juga untuk mengosongkan deretan gedung di sekitarnya)
+  const s0 = Math.max(0.7, Math.min(1.35, k * 1.25));
+  const spots: [number, number][] = [
+    [seg * 0.2, 60], [seg * 0.55, 70], [seg * 0.86, 40],
+    [seg * 1.24, 110], [seg * 1.5, 110], [seg * 1.8, 70],
+    [seg * 2.04, 10], [seg * 2.26, 170], [seg * 2.62, 120], [seg * 2.88, 90],
+    [seg * 3.14, 60], [seg * 3.33, 130], [seg * 3.6, 200], [seg * 3.88, 130],
+  ].map(([x, r]) => [x, r * s0]);
+  const free = (x: number) => spots.some(([cx, r]) => x > cx - r - 40 && x < cx + r);
+
   // lapisan belakang (redup) di seluruh kota
-  ctx.globalAlpha = 0.45;
-  row(seg * 0.9, W, 60, 160, ["slab", "tower", "spire"], 0.1, 4, 10, 30, 30);
+  ctx.globalAlpha = 0.4;
+  row(seg * 0.9, W, 60, 160, ["slab", "tower", "spire"], 0.1, 4, 10, 30, 30, free);
   ctx.globalAlpha = 1;
 
-  // segmen 0: kampung stub + panggung kecil
-  row(14, seg * 0.95, 16, 14, ["stub"], 0.25, 18, 30, 18, 14, (x) => Math.abs(x - seg * 0.55) < 70);
+  // segmen 0 · Manual: kampung, gapura Bali, pentas kecil, Jam Gadang
+  row(14, seg * 0.95, 16, 14, ["stub"], 0.25, 18, 30, 18, 14, free);
+  candiBentar(ctx, seg * 0.2, hz + 2, s0 * 0.8);
   gate(ctx, seg * 0.55, hz + 2, 96, 54, "PENTAS");
+  jamGadang(ctx, seg * 0.86, hz + 2, s0 * 0.85);
 
-  // segmen 1: kota barcode + GOR berbentuk tiket
-  row(seg + 8, seg * 1.97, 34, 50, ["tower", "tower", "stub", "slab"], 0.4, 8, 14, 26, 22, (x) => Math.abs(x - seg * 1.5) < 110);
+  // segmen 1 · Event Management: Gedung Sate, GOR, panggung truss pertama
+  row(seg + 8, seg * 1.97, 34, 50, ["tower", "tower", "stub", "slab"], 0.4, 8, 14, 26, 22, free);
+  gedungSate(ctx, seg * 1.24, hz + 2, s0);
   tower(ctx, seg * 1.5 - 95, hz + 2, 190, 52, 5, "slab", 0.7);
   ctx.fillStyle = NX.lime;
   ctx.font = "700 12px monospace";
   ctx.textAlign = "center";
   ctx.fillText("GOR · ADMIT ALL", seg * 1.5, hz - 24);
+  trussStage(ctx, seg * 1.8, hz + 2, 120 * s0, 80 * s0, s0, "LIVE");
 
-  // segmen 2: kota QR besar
-  row(seg * 2 + 8, seg * 2.97, 70, 140, ["qr", "tower", "slab", "spire"], 0.6, 6, 12, 34, 30);
+  // segmen 2 · Marketing & Selling: Suramadu, ICE BSD, panggung festival
+  row(seg * 2 + 8, seg * 2.97, 70, 140, ["qr", "tower", "slab", "spire"], 0.6, 6, 12, 34, 30, free);
+  suramadu(ctx, seg * 2.1, seg * 2.42, hz + 2, s0);
+  expoHall(ctx, seg * 2.62, hz + 2, 220 * s0, 90 * s0, s0);
+  trussStage(ctx, seg * 2.88, hz + 2, 170 * s0, 110 * s0, s0, "SOLD OUT");
 
-  // segmen 3: metropolis + gerbang venue raksasa
-  row(seg * 3 + 8, W - 8, 120, 220, ["spire", "qr", "tower", "slab"], 0.85, 6, 10, 36, 40, (x) => Math.abs(x - seg * 3.55) < 200);
-  gate(ctx, seg * 3.55, hz + 2, 300, 150, "NEXURATIX");
+  // segmen 3 · AI Partner: Monas, stadion GBK, gerbang venue, panggung utama
+  row(seg * 3 + 8, W - 8, 120, 220, ["spire", "qr", "tower", "slab"], 0.85, 6, 10, 36, 40, free);
+  monas(ctx, seg * 3.14, hz + 2, s0);
+  stadium(ctx, seg * 3.33, hz + 2, 230 * s0, 100 * s0, s0);
+  gate(ctx, seg * 3.6, hz + 2, 300, 150, "NEXURATIX");
+  trussStage(ctx, seg * 3.88, hz + 2, 240 * s0, 150 * s0, s0, "NX");
 
   // tanah: lantai grid perspektif
   ctx.fillStyle = "#040602";
@@ -59,6 +80,14 @@ export function paintWorld(ctx: Ctx, W: number, H: number) {
   floorGrid(ctx, W, hz + 2, H, [seg * 0.55, seg * 1.5, seg * 2.5, seg * 3.55], 0.16);
   ctx.fillStyle = NX.lime;
   ctx.fillRect(0, hz + 2, W, 1);
+  // label kota & venue di lantai
+  const ly = hz + 8;
+  ([
+    [seg * 0.2, "Bali", "Candi Bentar"], [seg * 0.86, "Bukittinggi", "Jam Gadang"],
+    [seg * 1.24, "Bandung", "Gedung Sate"], [seg * 1.8, "Panggung", "Event pertama"],
+    [seg * 2.26, "Surabaya", "Suramadu"], [seg * 2.62, "Tangerang", "ICE BSD"], [seg * 2.88, "Panggung", "Festival"],
+    [seg * 3.14, "Jakarta", "Monas"], [seg * 3.33, "Jakarta", "GBK"], [seg * 3.88, "Panggung", "Main stage"],
+  ] as [number, string, string][]).forEach(([x, c, n]) => landmarkLabel(ctx, x, ly, s0, c, n));
   // jalan pita tiket
   ticketRoad(ctx, W, ry, 30, 9);
   for (let k = 60; k < W; k += 150 - Math.min(70, (k / W) * 100)) ticketLamp(ctx, k, ry, 46, k > seg * 0.6);

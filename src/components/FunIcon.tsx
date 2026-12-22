@@ -59,16 +59,15 @@ export const ICONS: Record<FunId, { f?: string; s: string }> = {
 /** Fitur → icon. Nama persis dulu, lalu kata kunci. */
 const BY_NAME: Record<string, FunId> = {
   "Modular Modules": "puzzle", "Paid Add-ons": "gift", "Smart Pricing": "tag", "Free Microsite": "browser",
-  "Offline Check-in": "wifi-off", "Finance & Payout D+2": "coins", "OTS di Gate": "gate", "Wristband per Kategori": "band",
+  "Offline Check-in": "wifi-off", "Finance & Payout D+1": "coins", "OTS di Gate": "gate", "Wristband per Kategori": "band",
   "Crew Pass & Accreditation": "badge", "Referral Rewards": "gift", "Referral & Agent Leaderboard": "trophy",
   "SIM Share Card": "share", "Digital Passport": "passport", "Sponsor/Tenant Quests": "quest", "3D Venue & Seating": "seat",
-  "Post-event Engagement": "heart", "Promo di Kanal Nexuratix": "megaphone", "Desain Materi Promo": "brush",
-  "Agent & Affiliate Links": "link", "WA Checkout Recovery": "chat", "Pre-registration & Presale": "rocket",
+  "Promo di Kanal Nexuratix": "megaphone", "Desain Materi Promo": "brush",
+  "Agent & Affiliate Links": "link", "Pre-registration & Presale": "rocket",
   "Agent Dashboard": "chart", "Meta & TikTok Pixel": "pixel", "Tracking Links & QR": "qr", "IG Comment-to-DM": "dm",
   "KOL & Ads Management": "star", Government: "gov", Academia: "cap", "Sponsor & Tenant": "handshake", Community: "people",
   Media: "mic", "IP & Concept Development": "bulb", "Event OS Lite": "clipboard", "Production Network": "network",
-  "AI Sales Alert": "bell", "AI Microsite Builder": "magic", "AI Admin": "robot", "AI Event Assistant": "bot-chat",
-  "AI Sponsor Deck & ROI Report": "deck",
+  "AI Microsite Builder": "magic", "AI Admin": "robot", "AI Event Assistant": "bot-chat",
 };
 const KEYS: [RegExp, FunId][] = [
   [/tiket|ticket/i, "ticket"], [/bayar|pay|qris|wallet|dana/i, "wallet"], [/qr|scan|gate/i, "qr"], [/referral|teman|poin/i, "gift"],

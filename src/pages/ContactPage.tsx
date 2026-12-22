@@ -11,7 +11,7 @@ export default function Contact() {
   ];
   return (
     <Shell current="contact" street={home.street}>
-      <Seo title="Contact — Nexuratix" description="Hubungi tim Nexuratix." />
+      <Seo title="Contact | Nexuratix" description="Hubungi tim Nexuratix." />
       <PageHead crumbs={[{ label: "Contact" }]} title="Contact" sub="CS kami siap bantu urusan tiket & pembayaran. Untuk urusan event atau konten, hubungi admin event terkait." />
       <section className="block wrap tight">
         <ul className="contact-list">
