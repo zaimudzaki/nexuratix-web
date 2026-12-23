@@ -1,10 +1,13 @@
-import Logo from "@/components/Logo";
 import { home } from "@/lib/content";
 
 /**
  * Pembuka Home (konten sama dengan A): kicker, judul, teks, empat alasan, diagram ekosistem.
- * Desain B: section terang, judul raksasa, teks yang "terisi" saat di-scroll, alasan sebagai baris bernomor.
+ * Desain B: section terang, judul raksasa, teks yang "terisi" saat di-scroll, alasan sebagai baris bernomor,
+ * dan jenis event sebagai tumpukan chip miring yang jatuh memantul (ala chip gsap.com).
  */
+const PILE: [number, number, number][] = [
+  [6, 72, -8], [30, 78, 6], [58, 74, -4], [12, 56, 12], [44, 60, -10], [70, 58, 7], [4, 88, 3], [36, 90, -5], [64, 88, 9], [20, 40, -14], [56, 42, 10],
+];
 export default function HomeIntro() {
   const x = home.intro;
   return (
@@ -20,18 +23,15 @@ export default function HomeIntro() {
             ))}
           </ol>
         </div>
-        <figure className="orbit rv" aria-label={`${x.hub.join(", ")}; ${x.orbit.join(", ")}`}>
-          <div className="orbit-ring outer" aria-hidden="true">
-            {x.orbit.map((o, i) => (
-              <span key={o} className="orbit-pill" style={{ "--a": `${(360 / x.orbit.length) * i - 90}deg` } as React.CSSProperties}><i>{o}</i></span>
-            ))}
+        <figure className="bi-pile" aria-label={`${x.hub.join(", ")}; ${x.orbit.join(", ")}`}>
+          <div className="bi-pile-box" aria-hidden="true">
+            <p className="bi-hub">{x.hub.map((h) => <span key={h}>{h}</span>)}</p>
+            <b className="bi-core">Nexuratix</b>
+            <div className="bi-chips" data-pile>
+              {x.orbit.map((o, i) => <span key={o} className={`chip c${i % 4}`} style={{ "--x": `${PILE[i % PILE.length][0]}%`, "--y": `${PILE[i % PILE.length][1]}%`, "--r": `${PILE[i % PILE.length][2]}deg` } as React.CSSProperties}>{o}</span>)}
+            </div>
           </div>
-          <div className="orbit-ring inner" aria-hidden="true" />
-          <div className="orbit-core" aria-hidden="true"><Logo /></div>
-          <span className="orbit-hub h0" aria-hidden="true">{x.hub[0]}</span>
-          <span className="orbit-hub h1" aria-hidden="true">{x.hub[1]}</span>
-          <span className="orbit-hub h2" aria-hidden="true">{x.hub[2]}</span>
-          <figcaption>{x.foot}</figcaption>
+          <figcaption><span className="cb">{"{"}</span>{x.foot}<span className="cb">{"}"}</span></figcaption>
         </figure>
       </div>
     </section>

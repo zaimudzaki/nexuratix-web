@@ -103,9 +103,10 @@
 
 /* ── dashboard demo (bingkai "film" ala filmstrip) ── */
 .vb .dd { margin-bottom: 60px; }
-.vb .dd-frame { border-radius: 26px; border: 0; background: #0c0e0a; padding: 0 0 18px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.25); position: relative; }
-.vb .dd-frame::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 5px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 10px, transparent 10px 22px); border-radius: 2px; }
-.vb .dd-bar { border-color: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.6); }
+.vb .dd-frame { border-radius: 30px; border: 0; background: var(--lime); padding: clamp(12px, 2vw, 28px); box-shadow: none; position: relative; rotate: -0.6deg; transition: rotate 0.6s var(--pop); }
+.vb .dd-frame:hover { rotate: 0deg; }
+.vb .dd-frame > * { border-radius: 14px; }
+.vb .dd-bar { background: #fff; color: rgba(0, 0, 0, 0.6); border-color: rgba(0, 0, 0, 0.08); border-radius: 14px 14px 0 0 !important; font-family: var(--mono); }
 .vb .dd-arrow { transition: background 0.3s, scale 0.4s var(--pop); }
 .vb .dd-arrow:hover { background: var(--lime); scale: 1.1; }
 .vb .b-light .dd-cap, .vb .b-grey .dd-cap { color: rgba(0, 0, 0, 0.75); }

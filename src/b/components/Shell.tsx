@@ -1,4 +1,9 @@
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter-tight/wght.css";
+import "@fontsource-variable/stix-two-text/wght-italic.css";
+import "@fontsource-variable/stix-two-text/wght.css";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
 import "../b.css";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Mast from "./Mast";

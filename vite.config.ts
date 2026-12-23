@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { existsSync } from "node:fs";
+import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { fxHeadScript } from "./src/lib/fx";
 
@@ -22,13 +23,14 @@ const variantB = (): Plugin => ({
   name: "nx-variant-b",
   enforce: "pre",
   async resolveId(source, importer, opts) {
-    if (importer?.startsWith(B)) return null;
+    // import relatif antar komponen A ("./FunIcon") juga ikut dialihkan ke versi B
+    if (source.startsWith(".") && importer?.startsWith(`${SRC}/`) && !importer.startsWith(`${B}/`)) source = resolvePath(dirname(importer), source);
     const pre = ["@/components/", `${SRC}/components/`].find((p) => source.startsWith(p));
     if (!pre) return null;
     const rel = source.slice(pre.length).replace(/\.tsx?$/, "");
     for (const ext of [".tsx", ".ts"]) {
       const f = `${B}/components/${rel}${ext}`;
-      if (existsSync(f)) return this.resolve(f, importer, { ...opts, skipSelf: true });
+      if (existsSync(f) && f !== importer) return this.resolve(f, importer, { ...opts, skipSelf: true });
     }
     return null;
   },

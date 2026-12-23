@@ -129,10 +129,12 @@ Cara kerjanya: di mode `b`, plugin `nx-variant-b` di `vite.config.ts` mengalihka
 ```
 src/b/
   components/   versi B dari komponen A (nama file sama)
-  chrome/       Cursor, Curtain (transisi halaman + preloader), Orbit
+  chrome/       Cursor, Curtain (transisi halaman + preloader), Orbit, Mock (mockup UI produk)
   lib/motion.ts GSAP + ScrollTrigger + SplitText + Lenis, dan atribut motion
-  b.css         gaya B;  b-legacy.css  gaya untuk komponen A yang dipakai ulang
+  b.css         gaya B;  b-mock.css  mockup UI;  b-legacy.css  gaya untuk komponen A yang dipakai ulang
 ```
+
+B sengaja tidak memakai gaya visual A sama sekali: tidak ada ilustrasi canvas kota/panggung, ikon stiker, atau font A. Visualnya berupa mockup UI produk (e-ticket, scan gate, dashboard, chat AI, leaderboard) dari `chrome/Mock.tsx`, dengan font Archivo (judul), Inter Tight (teks), Space Mono (label), dan STIX Two Text (aksen miring). Import `@/components/X` dari mana pun, termasuk import relatif antar komponen A, otomatis memakai versi B kalau ada.
 
 Di dalam `src/b`, pakai import relatif untuk sesama file B, atau `@a/components/X` untuk mengambil versi A asli (misalnya ilustrasi canvas kota).
 

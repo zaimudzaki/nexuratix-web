@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { streetScene } from "@a/components/Street";
+import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
-import { useCanvas } from "@/lib/useCanvas";
 import { contact, copyright, footerLinks, links, tagline } from "@/lib/content";
 import { t } from "@/lib/i18n";
 import Orbit from "../chrome/Orbit";
@@ -21,13 +19,11 @@ function Clock() {
 }
 
 /**
- * Footer desain B. Isi sama dengan A (judul + CTA, tagline, kontak, copyright, link footer, wordmark NEXURATIX,
- * ilustrasi antrean → gate → panggung) dalam tata letak baru: logo di dalam orbit, kolom mono,
- * jam WIB, tombol kembali ke atas, dan ilustrasi jalan raya di panel membulat.
+ * Footer desain B. Isi sama dengan A (judul + CTA, tagline, kontak, copyright, link footer, wordmark NEXURATIX)
+ * dalam tata letak baru: logo di dalam orbit, kolom mono, jam WIB, tombol kembali ke atas,
+ * dan wordmark raksasa di panel lime membulat yang hurufnya melompat saat disentuh kursor.
  */
 export default function Street({ title, cta, href }: { title: string; cta: string; href: string }) {
-  const ref = useCanvas(streetScene, 2, 30, true);
-  const mark = useRef<HTMLDivElement>(null);
   return (
     <footer className="sf" data-tone="dark">
       <div className="sf-top wrap">
@@ -61,18 +57,9 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
         </div>
       </div>
 
-      <div
-        ref={mark}
-        className="sf-mark"
-        aria-hidden="true"
-        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
-      >
-        <span className="sm-line">NEXURATIX</span>
-        <span className="sm-glow">NEXURATIX</span>
-      </div>
-
-      <div className="sf-street" data-round>
-        <canvas ref={ref} className="sf-canvas" aria-hidden="true" />
+      <div className="sf-street" data-round aria-hidden="true">
+        <p className="sf-big">{"NEXURATIX".split("").map((c, k) => <span key={k} style={{ "--k": k } as React.CSSProperties}>{c}</span>)}</p>
+        <p className="sf-sub"><span>Nexuratix</span><span>✦</span><span>Nexuraverse</span><span>✦</span><span>{t("Dibuat di Indonesia", "Made in Indonesia")}</span></p>
       </div>
 
       <div className="sf-bar wrap">

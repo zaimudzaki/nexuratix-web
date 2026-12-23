@@ -121,6 +121,11 @@ export function mountMotion(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>("[data-chip]").forEach((el, i) => {
       gsap.from(el, { autoAlpha: 0, yPercent: 120, rotate: i % 2 ? 14 : -14, duration: 1, ease: "elastic.out(1,0.75)", delay: (i % 4) * 0.12, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
     });
+
+    // 11) tumpukan chip yang jatuh dari atas dan memantul (bounce) satu per satu
+    root.querySelectorAll<HTMLElement>("[data-pile]").forEach((el) => {
+      gsap.from(el.children, { y: () => -el.offsetHeight * 0.9, rotate: () => gsap.utils.random(-50, 50), autoAlpha: 0, duration: 1.3, ease: "bounce.out", stagger: { each: 0.07, from: "random" }, scrollTrigger: { trigger: el, start: "top 75%", once: true } });
+    });
   }, root);
 
   // tombol magnet
