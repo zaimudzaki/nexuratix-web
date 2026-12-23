@@ -3,6 +3,7 @@ node_modules/
 
 # hasil build
 dist/
+dist-b/
 *.tsbuildinfo
 
 # keluaran ekspor Figma (bisa dibuat ulang: npm run figma:export)

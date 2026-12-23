@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESAIN B · gaya ulang komponen A yang dipakai bersama (konten & logika sama):
+   AI Partner, diagram ekosistem, kartu pilar, kota (Line), jalur perjalanan, dashboard demo,
+   formulir demo, serta isi halaman Solusi, Guidebook, Contact, About, Legal.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── section terang: variabel warna A dibalik supaya teks & garis ikut terbaca ── */
+.vb .b-light, .vb .b-grey { --mute: rgba(0, 0, 0, 0.62); --line: rgba(0, 0, 0, 0.14); --card: #fff; --bg: #fff; --plate: #0a0b09; --white: #000; color: #000; }
+.vb .b-grey { --card: #fff; }
+.vb section.block { padding-block: clamp(70px, 8vw, 130px); }
+.vb section.block.tight { padding-block: clamp(56px, 6vw, 100px); }
+
+/* tombol berbingkai A → pil */
+.vb .btn-frame { min-height: 48px; padding: 0 22px; border-radius: 999px; outline: 0; border: 1px solid currentColor; background: transparent; font: 600 14px var(--sans); transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s; }
+.vb .btn-frame:hover { background: #fff; color: #000; border-color: #fff; }
+.vb .btn-frame.solid { background: var(--lime); color: #000; border-color: var(--lime); }
+.vb .btn-frame.solid:hover { background: #fff; border-color: #fff; }
+.vb .b-light .btn-frame:hover, .vb .b-grey .btn-frame:hover { background: #000; color: #fff; border-color: #000; }
+.vb .b-light .btn-frame.solid:hover, .vb .b-grey .btn-frame.solid:hover { background: #000; color: var(--lime); border-color: #000; }
+.vb .center-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
+
+/* judul section A → tipografi B */
+.vb .block-head { margin-bottom: clamp(36px, 4vw, 60px); }
+.vb .block-head h2, .vb .sec-title, .vb .line-copy h2, .vb .ai-head h2 { font: 800 clamp(36px, 5vw, 80px)/0.92 var(--disp); font-stretch: 72%; text-transform: uppercase; letter-spacing: -0.01em; }
+.vb .sec-title { font-size: clamp(30px, 3.6vw, 56px); margin-bottom: 26px; }
+.vb .mono-sub { font: 400 14px/1.6 var(--sans); max-width: 56ch; }
+.vb .ai-head h2 em { display: inline; font: italic 400 1.02em/0.9 var(--serif); text-transform: none; letter-spacing: -0.04em; color: var(--lime); text-shadow: 0 0 28px rgba(187, 242, 19, 0.45); }
+.vb .legend { justify-content: flex-start; font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.vb .b-light .dot.live, .vb .b-grey .dot.live { box-shadow: 0 0 0 3px rgba(187, 242, 19, 0.35); }
+.vb .funico { border-radius: 16px; }
+
+/* ── AI Partner ── */
+.vb .ai-sec { padding-block: var(--pad); max-width: none; padding-inline: max(clamp(16px, 2vw, 28px), calc((100% - 1440px) / 2 + 28px)); }
+.vb .ai-kicker { font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+.vb .ai-sub { font-size: 16px; }
+.vb .ai-tab { border-radius: 18px; padding: 16px 18px; transition: background 0.3s, border-color 0.3s, padding 0.4s var(--ease); }
+.vb .ai-tab:hover { padding-left: 24px; }
+.vb .ai-tab.on { background: var(--lime); color: #000; border-color: var(--lime); }
+.vb .ai-tab.on small { color: rgba(0, 0, 0, 0.65); }
+.vb .ai-tab-bar { background: #000; height: 3px; }
+.vb .ai-console { border-radius: 26px; }
+.vb .ai-cta { margin-top: 6px; }
+
+/* ── diagram ekosistem ── */
+.vb .eco { max-width: 1080px; gap: 14px; }
+.vb .eco-top { border-radius: 999px; padding: 18px 34px; outline: 0; background: rgba(187, 242, 19, 0.06); }
+.vb .eco-top b { font: 800 clamp(22px, 2.4vw, 34px)/1 var(--disp); font-stretch: 76%; text-transform: uppercase; }
+.vb .eco-pillar { border-radius: 24px; padding: 28px 20px; transition: translate 0.5s var(--ease), border-color 0.3s, background 0.3s; }
+.vb .eco-pillar:hover { translate: 0 -6px; border-color: var(--lime); }
+.vb .eco-pillar .ico { width: 46px; height: 46px; padding: 10px; border-radius: 14px; background: var(--lime); color: #000; }
+.vb .eco-pillar h3 { font: 800 clamp(22px, 2vw, 30px)/0.95 var(--disp); font-stretch: 76%; text-transform: uppercase; }
+.vb .eco-base { border-radius: 999px; padding: 18px; }
+.vb .eco.detail .eco-base { border-radius: 24px; }
+.vb .lede { font: 500 clamp(22px, 2.4vw, 36px)/1.18 var(--sans); letter-spacing: -0.03em; max-width: 34ch; margin-bottom: 50px; }
+
+/* ── kartu pilar bertumpuk ── */
+.vb .stack { padding-block: var(--pad); max-width: none; padding-inline: max(clamp(16px, 2vw, 28px), calc((100% - 1440px) / 2 + 28px)); }
+.vb .stack-card { border-radius: 34px; top: calc(96px + var(--i) * 30px); }
+.vb .sc-0 { background: #fff; }
+.vb .sc-2 { background: #1b1e18; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 -18px 40px rgba(0, 0, 0, 0.35); }
+.vb .sc-3 { background: #000; }
+.vb .stack-card h3 { font: 900 clamp(48px, 8vw, 136px)/0.86 var(--disp); font-stretch: 64%; text-transform: uppercase; letter-spacing: -0.01em; }
+.vb .sc-no { font-size: 14px; }
+.vb .sc-sol { border-radius: 20px; }
+.vb .sc-sol b { font: 800 22px/1 var(--disp); font-stretch: 80%; text-transform: uppercase; }
+
+/* ── kota tumbuh (Line) ── */
+.vb .line { margin-top: 0; }
+.vb .line-copy h2 { max-width: 11em; font-size: clamp(30px, 4vw, 64px); }
+.vb .line-stage-name { font-size: 12px; letter-spacing: 0.18em; }
+.vb .sign-board { border-radius: 4px; }
+
+/* ── jalur perjalanan ── */
+.vb .jp-step h3 { font: 800 clamp(26px, 3vw, 46px)/0.92 var(--disp); font-stretch: 74%; text-transform: uppercase; letter-spacing: 0; }
+.vb .jp-step { gap: 10px; }
+.vb .jp-step .jp-fix { display: inline-block; justify-self: start; padding: 8px 14px; border-radius: 999px; background: rgba(187, 242, 19, 0.12); color: var(--lime); font: 500 13px var(--sans); }
+.vb .jp-step.l .jp-fix { justify-self: end; }
+
+/* ── halaman solusi ── */
+.vb .hero-plate { border-radius: 30px; overflow: hidden; border: 0; height: clamp(280px, 38vw, 560px); }
+.vb .usp-row { gap: 14px; margin-bottom: clamp(60px, 7vw, 110px); }
+.vb .usp { border-radius: 24px; border: 0; background: var(--lime); color: #000; padding: 26px; }
+.vb .usp b { color: #000; font: 800 clamp(22px, 2vw, 30px)/0.95 var(--disp); font-stretch: 76%; text-transform: uppercase; }
+.vb .usp p { color: rgba(0, 0, 0, 0.75); }
+.vb .usp:nth-child(2) { background: #000; color: #fff; }
+.vb .usp:nth-child(2) b { color: var(--lime); }
+.vb .usp:nth-child(2) p { color: rgba(255, 255, 255, 0.75); }
+.vb .usp:nth-child(3) { background: var(--mist); }
+.vb .feat-grid { gap: 12px; background: none; border: 0; }
+.vb .feat { border-radius: 24px; background: var(--mist); padding: 26px 24px 30px; transition: background 0.35s, translate 0.5s var(--ease); }
+.vb .feat:hover { background: var(--lime); translate: 0 -5px; }
+.vb .feat small { color: rgba(0, 0, 0, 0.6); }
+.vb .feat h3 { font: 800 clamp(22px, 1.9vw, 28px)/0.98 var(--disp); font-stretch: 78%; text-transform: uppercase; }
+.vb .feat p { color: rgba(0, 0, 0, 0.66); }
+.vb .badge { border-radius: 999px; padding: 4px 9px; }
+.vb .b-light .badge.live { background: #000; color: var(--lime); }
+.vb .guide-link { margin: 0 0 40px; font: 500 14px var(--sans); }
+.vb .b-light .guide-link a, .vb .b-grey .guide-link a { color: #000; border-bottom: 2px solid var(--lime); }
+.vb .pager { gap: 14px; }
+.vb .pager a { border-radius: 26px; padding: 26px 28px; background: #fff; border: 0; font: 800 clamp(22px, 2.4vw, 38px)/0.95 var(--disp); font-stretch: 72%; text-transform: uppercase; transition: background 0.35s, color 0.35s; }
+.vb .pager a:hover { background: #000; color: var(--lime); }
+.vb .pager small { color: inherit; opacity: 0.6; font-weight: 500; text-transform: none; }
+
+/* ── dashboard demo (bingkai "film" ala filmstrip) ── */
+.vb .dd { margin-bottom: 60px; }
+.vb .dd-frame { border-radius: 26px; border: 0; background: #0c0e0a; padding: 0 0 18px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.25); position: relative; }
+.vb .dd-frame::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 5px; height: 8px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 10px, transparent 10px 22px); border-radius: 2px; }
+.vb .dd-bar { border-color: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.6); }
+.vb .dd-arrow { transition: background 0.3s, scale 0.4s var(--pop); }
+.vb .dd-arrow:hover { background: var(--lime); scale: 1.1; }
+.vb .b-light .dd-cap, .vb .b-grey .dd-cap { color: rgba(0, 0, 0, 0.75); }
+.vb .b-light .dd-cap b, .vb .b-grey .dd-cap b { color: #000; background: var(--lime); padding: 2px 8px; border-radius: 999px; }
+.vb .b-light .dd-dots button, .vb .b-grey .dd-dots button { background: rgba(0, 0, 0, 0.2); }
+.vb .b-light .dd-dots button.on, .vb .b-grey .dd-dots button.on { background: #000; }
+.vb .b-light .dd-thumbs button.on, .vb .b-grey .dd-thumbs button.on { background: #000; border-color: #000; color: var(--lime); }
+.vb .b-light .dash-sub, .vb .b-grey .dash-sub { color: rgba(0, 0, 0, 0.66); }
+
+/* ── Guidebook ── */
+.vb .gb-start { gap: 14px; }
+.vb .gb-start li { border-radius: 24px; border: 0; background: #fff; padding: 24px; }
+.vb .gb-start small, .vb .b-light .gb-sol header small { color: #000; background: var(--lime); justify-self: start; padding: 3px 9px; border-radius: 999px; }
+.vb .gb-start b { font: 800 22px/1 var(--disp); font-stretch: 78%; text-transform: uppercase; }
+.vb .gb-toc { top: 110px; padding: 14px; border-radius: 22px; background: var(--mist); }
+.vb .gb-toc a { border: 0; border-radius: 12px; }
+.vb .gb-toc a small { color: rgba(0, 0, 0, 0.5); }
+.vb .gb-toc a:hover { background: #fff; color: #000; }
+.vb .gb-toc .gb-manual { margin-top: 8px; background: #000; color: var(--lime); border: 0; }
+.vb .gb-sol h2 { font: 900 clamp(40px, 5vw, 84px)/0.88 var(--disp); font-stretch: 66%; text-transform: uppercase; }
+.vb .b-light .gb-sol header > p { color: rgba(0, 0, 0, 0.75); }
+.vb .gb-for b { border-radius: 999px; padding: 3px 10px; }
+.vb .gb-h { font: 500 12px var(--mono); letter-spacing: 0.18em; }
+.vb .gb-steps { border-radius: 22px; overflow: hidden; background: var(--mist); border: 0; gap: 2px; }
+.vb .gb-steps li { border: 0; background: #fff; }
+.vb .gb-steps small { background: #000; color: var(--lime); }
+.vb .gb-steps b { font: 700 17px/1.2 var(--sans); }
+.vb .gb-feats b { font: 700 17px/1.2 var(--sans); }
+.vb .gb-benefit { border-radius: 0 14px 14px 0; background: rgba(187, 242, 19, 0.25); }
+.vb .b-light .gb-benefit span { color: #000; }
+.vb .gb-faq { border-radius: 18px; padding: 0 20px; }
+.vb .b-light .gb-faq summary::marker { color: #000; }
+.vb .b-light .gb-links a { color: #000; border-bottom: 2px solid var(--lime); }
+.vb .gb-help { border-radius: 26px; background: #000; color: #fff; border: 0; --mute: rgba(255, 255, 255, 0.62); }
+.vb .gb-help b { font: 900 clamp(30px, 3vw, 46px)/0.9 var(--disp); font-stretch: 66%; text-transform: uppercase; }
+.vb .gb-help .gb-links a { color: var(--lime); border-color: var(--lime); }
+
+/* ── Contact, About, Legal ── */
+.vb .contact-list { border-color: rgba(0, 0, 0, 0.16); }
+.vb .contact-list li { padding: 28px 0; transition: padding 0.4s var(--ease); }
+.vb .contact-list li:hover { padding-left: 14px; }
+.vb .b-light .contact-list small { color: #000; }
+.vb .contact-list a, .vb .contact-list span { font: 800 clamp(24px, 3.4vw, 54px)/1 var(--disp); font-stretch: 72%; text-transform: uppercase; }
+.vb .b-light .contact-list a:hover { color: #000; background: linear-gradient(transparent 60%, var(--lime) 60%); }
+.vb .cs-title { margin-top: 70px; }
+.vb .mono-sub.left { margin-left: 0; }
+.vb .cs-topics a { border-radius: 22px; border: 0; background: var(--mist); padding: 24px; transition: background 0.35s, translate 0.5s var(--ease); }
+.vb .cs-topics a:hover { background: var(--lime); translate: 0 -5px; }
+.vb .cs-topics b { font: 800 22px/1 var(--disp); font-stretch: 78%; text-transform: uppercase; }
+.vb .b-light .cs-topics i { color: #000; }
+.vb .split-cta .bcard { border-radius: 26px; border: 0; padding: 28px; background: #000; color: #fff; }
+.vb .split-cta .bcard:last-child { background: var(--lime); color: #000; }
+.vb .split-cta .bcard b { font: 900 clamp(28px, 3vw, 48px)/0.9 var(--disp); font-stretch: 66%; text-transform: uppercase; }
+.vb .split-cta .bcard small { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.vb .prose { max-width: 900px; gap: 24px; margin-left: 0; }
+.vb .prose p { font: 500 clamp(21px, 2vw, 30px)/1.3 var(--sans); letter-spacing: -0.025em; }
+.vb .legal-docs { gap: 14px; }
+.vb .legal-doc { border-radius: 26px; border: 0; background: var(--mist); padding: 30px; }
+.vb .legal-doc h2 { font: 900 clamp(30px, 3vw, 50px)/0.9 var(--disp); font-stretch: 66%; text-transform: uppercase; }
+.vb .b-light .legal-doc ol { color: rgba(0, 0, 0, 0.8); }
+.vb .b-light .legal-doc li::marker { color: #000; }
+
+/* ── formulir Book a Demo ── */
+.vb .demo { border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(180deg, #13160f, #0b0d09); padding: clamp(20px, 3vw, 40px); }
+.vb .demo input, .vb .demo select, .vb .demo textarea { border-radius: 14px; }
+.vb .chips button { border-radius: 999px; }
+.vb .wiz-tpl, .vb .wiz-sol, .vb .wiz-sum { border-radius: 20px; overflow: hidden; }
+.vb .wiz-tpl b, .vb .wiz-sol-head b { font: 800 21px/1 var(--disp); font-stretch: 78%; text-transform: uppercase; }
+.vb .wiz-check { border-radius: 8px; }
+.vb .wiz-done h2 { font: 900 clamp(36px, 4vw, 64px)/0.9 var(--disp); font-stretch: 66%; text-transform: uppercase; }
+.vb .wiz-steps button { border-radius: 12px 12px 0 0; }
+
+/* ── responsif bagian A ── */
+@media (max-width: 760px) {
+  .vb .pager { grid-template-columns: 1fr; }
+  .vb .pager a:last-child { text-align: left; }
+}

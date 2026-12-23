@@ -23,6 +23,9 @@ Buka `http://localhost:5173`. Folder `node_modules` sengaja tidak ikut di repo, 
 | `npm run build` | Cek TypeScript lalu build produksi ke `dist/` |
 | `npm run preview` | Jalankan hasil build `dist/` secara lokal |
 | `npm run typecheck` | Cek TypeScript saja |
+| `npm run dev:b` | Server development untuk **desain B** (A/B testing) |
+| `npm run build:b` | Build desain B ke `dist-b/` |
+| `npm run preview:b` | Jalankan hasil build `dist-b/` secara lokal |
 | `npm run figma:export` | Ekspor ilustrasi, ikon, dan logo jadi SVG berlayer untuk Figma (lihat bawah) |
 
 ## Halaman (sitemap)
@@ -113,6 +116,29 @@ Spesifikasi lengkap ada di halaman `/motion`.
 ### 5. Desain
 - **Palet:** lime `#BBF213` dominan, hitam `#000000`, putih `#FFFFFF`, abu `#D9D9D9`; biru `#2588FF` hanya aksen kecil; latar malam `#070A06`. Semua variabel ada di awal `globals.css`.
 - **Font:** Geist, Geist Mono, dan Newsreader, di-host sendiri lewat paket `@fontsource` (tanpa CDN).
+
+## Desain B (A/B testing)
+
+Repo ini berisi dua desain dengan **konten, halaman, dan alur yang sama persis**. Yang beda hanya tampilan dan motion.
+
+- **A** (default): `npm run dev` / `npm run build` → `dist/`
+- **B**: `npm run dev:b` / `npm run build:b` → `dist-b/`
+
+Cara kerjanya: di mode `b`, plugin `nx-variant-b` di `vite.config.ts` mengalihkan setiap import `@/components/X` ke `src/b/components/X.tsx` **kalau file itu ada**. Halaman (`src/pages`) dan semua konten (`src/lib`) tetap dipakai bersama, jadi mengubah teks cukup sekali dan berlaku di A maupun B. Komponen yang tidak punya versi B otomatis memakai versi A (dirapikan oleh `src/b/b-legacy.css`).
+
+```
+src/b/
+  components/   versi B dari komponen A (nama file sama)
+  chrome/       Cursor, Curtain (transisi halaman + preloader), Orbit
+  lib/motion.ts GSAP + ScrollTrigger + SplitText + Lenis, dan atribut motion
+  b.css         gaya B;  b-legacy.css  gaya untuk komponen A yang dipakai ulang
+```
+
+Di dalam `src/b`, pakai import relatif untuk sesama file B, atau `@a/components/X` untuk mengambil versi A asli (misalnya ilustrasi canvas kota).
+
+Motion di B dipasang lewat atribut HTML, jadi tidak perlu menulis JS per section: `data-split` (judul muncul per kata), `data-fill` (kata menyala saat scroll), `data-rows`, `data-cards`, `data-pop`, `data-chip` (muncul bertahap), `data-count` (angka menghitung), `data-bar`, `data-speed` (parallax), `data-round`, `data-magnet` (tombol magnet), `data-cursor="Teks"` (label kursor). Tone section diatur dengan `data-tone="light|dark|lime"`, navbar otomatis ganti warna mengikutinya. Semua motion mati untuk pengguna yang mengaktifkan *reduce motion*.
+
+Untuk A/B testing, deploy `dist/` dan `dist-b/` sebagai dua situs (atau dua path), lalu bagi trafik di level hosting/CDN atau tool eksperimen.
 
 ## Deploy
 
