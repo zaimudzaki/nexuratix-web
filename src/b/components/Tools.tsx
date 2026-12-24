@@ -11,7 +11,8 @@ const TONE = ["lime", "blue", "white"];
 
 /**
  * Alat hari-H (scanner, device, wristband), konten sama dengan A.
- * Desain B: baris "tool" lebar: mockup alat di kiri, label berwarna, judul & lead besar, daftar kegunaan sebagai chip.
+ * Format sama dengan A: tiga kartu berjejer (visual di atas, judul, lead, daftar kegunaan bercentang).
+ * Gaya B: kartu warna (lime, biru, putih) bergaris hitam tebal dengan bayangan datar, terangkat saat di-hover.
  */
 export default function Tools({ compact = false }: { compact?: boolean }) {
   return (
@@ -22,7 +23,7 @@ export default function Tools({ compact = false }: { compact?: boolean }) {
           <h2 id="tools-title" className="b-h2" data-split>{tools.title}</h2>
           {!compact && <p className="b-sub">{tools.sub}</p>}
         </header>
-        <ul className="btl-list" data-rows>
+        <ul className="btl-list" data-cards>
           {tools.items.map((it, i) => (
             <li key={it.id} className={`btl-row t-${TONE[i % 3]}`}>
               {ART[it.id]}
@@ -31,7 +32,7 @@ export default function Tools({ compact = false }: { compact?: boolean }) {
                 <h3>{it.title}</h3>
                 <p className="btl-lead">{it.lead}</p>
               </div>
-              <ul className="btl-uses">{it.uses.map((u) => <li key={u}>{u}</li>)}</ul>
+              <ul className="btl-uses">{it.uses.map((u) => <li key={u}><i aria-hidden="true">✓</i>{u}</li>)}</ul>
             </li>
           ))}
         </ul>

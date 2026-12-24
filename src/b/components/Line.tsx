@@ -1,54 +1,83 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Sign, Stage } from "@/lib/content";
 import { t } from "@/lib/i18n";
 import Icon from "@/components/Icon";
+import { CityStrip, Train } from "../chrome/Flat";
 import { gsap, reduced } from "../lib/motion";
 
-const TONES = ["ink", "mist", "lime", "paper"] as const;
-
 /**
- * "Bagaimana Nexuraverse tumbuh" desain B (konten sama: judul, 4 tahap, semua papan fitur).
- * Bukan kota canvas lagi: panel-panel besar yang digeser horizontal saat di-scroll (pin + scrub ala gsap.com),
- * angka romawi raksasa bergaris, fitur tiap tahap sebagai chip bernomor, bar progres di atas.
+ * "Bagaimana Nexuraverse tumbuh" desain B. Format sama dengan A: judul + tahap aktif di kiri atas,
+ * kota yang bergeser ke samping saat di-scroll (pin) sampai tahap terakhir, kereta NX EXPRESS melaju
+ * di rel, papan fitur (bentuk tiket) muncul satu per satu saat kereta lewat.
+ * Gaya B: ilustrasi vektor flat (rumah, candi, gapura PENTAS, menara jam, gedung, festival) di atas lime.
+ * Layar kecil / reduced motion: tiap tahap ditumpuk vertikal dengan papan fiturnya.
  */
 export default function Line({ id, title, stages, signs }: { id: string; title: string; stages: Stage[]; signs: Sign[] }) {
   const sec = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const world = useRef<HTMLDivElement>(null);
+  const [cur, setCur] = useState(0);
   useEffect(() => {
-    const el = sec.current!, tr = track.current!;
-    if (reduced() || innerWidth < 760) return;
+    const el = sec.current!, wd = world.current!;
+    if (reduced() || innerWidth < 760) { el.classList.add("static"); return; }
     const ctx = gsap.context(() => {
-      const dist = () => tr.scrollWidth - innerWidth;
-      const tw = gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: el, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: (st) => el.style.setProperty("--p", st.progress.toFixed(3)) } });
-      tr.querySelectorAll<HTMLElement>(".bln-panel").forEach((p) => {
-        gsap.from(p.querySelectorAll(".bln-chips li"), { y: 40, rotate: () => gsap.utils.random(-12, 12), autoAlpha: 0, duration: 0.9, ease: "back.out(1.6)", stagger: 0.06, scrollTrigger: { trigger: p, containerAnimation: tw, start: "left 70%" } });
-        gsap.from(p.querySelector(".bln-roman"), { xPercent: 30, ease: "none", scrollTrigger: { trigger: p, containerAnimation: tw, start: "left right", end: "right left", scrub: true } });
+      const dist = () => wd.scrollWidth - innerWidth * 0.55;
+      const tw = gsap.to(wd, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: {
+          trigger: el, start: "top top", end: () => `+=${dist() * 1.1}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+          onUpdate: (st) => {
+            el.style.setProperty("--p", st.progress.toFixed(3));
+            setCur(Math.min(stages.length - 1, Math.floor(st.progress * stages.length * 0.999)));
+            el.classList.toggle("moving", Math.abs(st.getVelocity()) > 20);
+          },
+        },
+      });
+      wd.querySelectorAll<HTMLElement>(".bct-sign").forEach((s) => {
+        gsap.from(s, { scale: 0, rotate: gsap.utils.random(-25, 25), y: 60, transformOrigin: "50% 100%", duration: 0.8, ease: "back.out(2)", scrollTrigger: { trigger: s, containerAnimation: tw, start: "left 62%", toggleActions: "play none none reverse" } });
       });
     }, el);
     return () => ctx.revert();
-  }, []);
+  }, [stages.length]);
+
   let n = 0;
+  const s = stages[cur];
   return (
-    <section id={id} ref={sec} className="bln" data-tone="dark" aria-labelledby={`${id}-t`}>
-      <div className="bln-bar" aria-hidden="true"><i /></div>
-      <div className="bln-track" ref={track}>
-        <header className="bln-intro">
-          <p className="lbl"><i className="lbl-o" />{stages.length} {t("tahap", "stages")}</p>
-          <h2 id={`${id}-t`} className="bln-title">{title}</h2>
-          <p className="bln-cue"><span className="hand" aria-hidden="true">☞</span>{t("Scroll, panel bergeser ke samping", "Scroll, the panels slide sideways")}</p>
-        </header>
-        {stages.map((s, i) => (
-          <article key={s.roman} className={`bln-panel t-${TONES[i % TONES.length]}`}>
-            <span className="bln-roman" aria-hidden="true">{s.roman}</span>
-            <p className="bln-no">{String(i + 1).padStart(2, "0")} / {String(stages.length).padStart(2, "0")}</p>
-            <h3>{s.name}</h3>
-            <p className="bln-text">{s.text}</p>
-            <ul className="bln-chips">
-              {signs.filter((g) => g.stage === i).map((g) => { n++; return <li key={g.label}><small>{String(n).padStart(2, "0")}</small><Icon id={g.icon} /><span>{g.label}</span></li>; })}
-            </ul>
-          </article>
-        ))}
+    <section id={id} ref={sec} className="bct" data-tone="light" aria-labelledby={`${id}-t`}>
+      <header className="bct-head">
+        <h2 id={`${id}-t`} className="bct-title">{title}</h2>
+        <p className="bct-dash" aria-hidden="true">{stages.map((x, i) => <i key={x.roman} className={i <= cur ? "on" : ""} />)}</p>
+        <div className="bct-now" aria-live="polite">
+          <p className="lbl"><b>{s.roman}</b> · {s.name}</p>
+          <p className="bct-text" key={cur}>{s.text}</p>
+        </div>
+        <p className="bct-cue"><span className="hand" aria-hidden="true">☞</span>{t("Scroll, kereta melaju", "Scroll, the train rolls on")}</p>
+      </header>
+      <div className="bct-world" ref={world}>
+        {stages.map((st, i) => {
+          const mine = signs.filter((g) => g.stage === i);
+          return (
+            <div key={st.roman} className="bct-seg">
+              <div className="bct-seg-head"><b>{st.roman}</b><span>{st.name}</span><p>{st.text}</p></div>
+              <CityStrip w={1600} h={560} stage={i} seed={7 + i * 13} />
+              <ul className="bct-signs">
+                {mine.map((g, k) => {
+                  n++;
+                  return (
+                    <li key={g.label} className="bct-sign" style={{ "--k": (k + 1) / (mine.length + 1), "--hgt": `${[150, 230, 190, 260][k % 4]}px` } as CSSProperties}>
+                      <span className="bct-no">{String(n).padStart(2, "0")}</span>
+                      <Icon id={g.icon} />
+                      <i aria-hidden="true" />
+                      <em>{g.label}</em>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </div>
+      <Train className="bct-train" />
+      <div className="bct-bar" aria-hidden="true"><i /></div>
     </section>
   );
 }

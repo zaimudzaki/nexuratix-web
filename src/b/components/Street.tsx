@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import Logo from "@/components/Logo";
 import { contact, copyright, footerLinks, links, tagline } from "@/lib/content";
 import { t } from "@/lib/i18n";
-import Orbit from "../chrome/Orbit";
+import { GateScene } from "../chrome/Flat";
 import { scrollToEl } from "../lib/motion";
 
 /** Jam Jakarta yang berdetak (WIB). */
@@ -20,7 +19,7 @@ function Clock() {
 
 /**
  * Footer desain B. Isi sama dengan A (judul + CTA, tagline, kontak, copyright, link footer, wordmark NEXURATIX)
- * dalam tata letak baru: logo di dalam orbit, kolom mono, jam WIB, tombol kembali ke atas,
+ * dalam tata letak baru: ilustrasi flat panggung + gerbang GATE dengan antrean penonton, kolom mono, jam WIB, tombol kembali ke atas,
  * dan wordmark raksasa di panel lime membulat yang hurufnya melompat saat disentuh kursor.
  */
 export default function Street({ title, cta, href }: { title: string; cta: string; href: string }) {
@@ -33,9 +32,8 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
         <a className="pill solid big" href={href} data-magnet><span>{cta}</span><i className="pill-ar" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></i></a>
       </div>
 
-      <div className="sf-orbit wrap" aria-hidden="true">
-        <Orbit tilt={-7} draw={false} />
-        <Logo className="sf-logo" />
+      <div className="sf-scene" data-cursor="GATE">
+        <GateScene />
       </div>
 
       <div className="sf-cols wrap">

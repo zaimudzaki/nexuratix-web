@@ -6,17 +6,20 @@ const title = (slug: string) => solutions.find((s) => s.slug === slug)?.title ??
 
 /**
  * Diagram ekosistem desain B (isi sama: nama ekosistem + tagline, 3 pilar, fondasi AI Partner).
- * Bukan kotak bergaris gaya A: tiga kolom tipografi raksasa seperti papan tulis gsap,
- * kolom terangkat & berganti lime saat di-hover, fondasi AI sebagai pita lime di bawah semuanya.
+ * Format pohon seperti A (kotak ekosistem di atas, garis cabang ke 3 pilar, fondasi AI di bawah),
+ * gaya B: kartu putih bergaris hitam tebal dengan bayangan datar, ikon lingkaran berwarna,
+ * garis cabang tergambar saat terlihat, kartu terangkat & berganti lime saat di-hover.
  */
 export default function EcoDiagram({ detail = false }: { detail?: boolean }) {
   return (
     <div className={`beco${detail ? " detail" : ""}`}>
-      <p className="beco-top"><b>{ecosystem.title}</b><span className="cb" aria-hidden="true">{"{"}</span><span>{ecosystem.tagline}</span><span className="cb" aria-hidden="true">{"}"}</span></p>
+      <div className="beco-top rv"><b>{ecosystem.title}</b><span>{ecosystem.tagline}</span></div>
+      <div className="beco-wire rv" aria-hidden="true"><i /><i /><i /></div>
       <div className="beco-cols" data-cards>
-        {ecosystem.pillars.map((p) => (
+        {ecosystem.pillars.map((p, i) => (
           <article key={p.id} className="beco-col">
-            <p className="beco-no"><span>{p.no}</span><Icon id={p.icon} /></p>
+            <p className="beco-no"><span>{p.no}</span></p>
+            <span className={`bico k${i % 4}`} aria-hidden="true"><Icon id={p.icon} /></span>
             <h3>{p.title}</h3>
             {detail && <p className="beco-text">{p.text}</p>}
             {detail && (

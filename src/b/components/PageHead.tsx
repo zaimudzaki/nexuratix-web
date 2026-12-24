@@ -15,7 +15,7 @@ export default function PageHead({ crumbs, title, sub, children }: { crumbs: { l
         </ol>
         <h1 className="bph-title" data-split>{title}</h1>
         <div className="bph-foot">
-          {sub && <p className="curly rv"><span className="cb" aria-hidden="true">{"{"}</span><span>{sub}</span><span className="cb" aria-hidden="true">{"}"}</span></p>}
+          {sub && <p className="curly rv"><i className="curly-ic" aria-hidden="true">✦</i><span>{sub}</span></p>}
           {children}
         </div>
       </div>

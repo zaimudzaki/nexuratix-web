@@ -1,13 +1,12 @@
+import Logo from "@/components/Logo";
 import { home } from "@/lib/content";
 
 /**
- * Pembuka Home (konten sama dengan A): kicker, judul, teks, empat alasan, diagram ekosistem.
- * Desain B: section terang, judul raksasa, teks yang "terisi" saat di-scroll, alasan sebagai baris bernomor,
- * dan jenis event sebagai tumpukan chip miring yang jatuh memantul (ala chip gsap.com).
+ * Pembuka Home (konten & format sama dengan A): kiri kicker, judul, teks, empat alasan bernomor;
+ * kanan diagram orbit: jenis event berputar di cincin luar, Promotor/Partner/Penonton di cincin dalam,
+ * logo Nexuratix di inti. Desain B: lingkaran abu bertitik, chip berwarna bergaris hitam (tetap tegak saat berputar).
  */
-const PILE: [number, number, number][] = [
-  [6, 72, -8], [30, 78, 6], [58, 74, -4], [12, 56, 12], [44, 60, -10], [70, 58, 7], [4, 88, 3], [36, 90, -5], [64, 88, 9], [20, 40, -14], [56, 42, 10],
-];
+const HUB = [-90, 150, 30];
 export default function HomeIntro() {
   const x = home.intro;
   return (
@@ -23,15 +22,23 @@ export default function HomeIntro() {
             ))}
           </ol>
         </div>
-        <figure className="bi-pile" aria-label={`${x.hub.join(", ")}; ${x.orbit.join(", ")}`}>
-          <div className="bi-pile-box" aria-hidden="true">
-            <p className="bi-hub">{x.hub.map((h) => <span key={h}>{h}</span>)}</p>
-            <b className="bi-core">Nexuratix</b>
-            <div className="bi-chips" data-pile>
-              {x.orbit.map((o, i) => <span key={o} className={`chip c${i % 4}`} style={{ "--x": `${PILE[i % PILE.length][0]}%`, "--y": `${PILE[i % PILE.length][1]}%`, "--r": `${PILE[i % PILE.length][2]}deg` } as React.CSSProperties}>{o}</span>)}
+        <figure className="bi-orb rv" aria-label={`${x.hub.join(", ")}; ${x.orbit.join(", ")}`}>
+          <div className="bi-orb-box" aria-hidden="true">
+            <div className="bi-ring">
+              <div className="bi-slots">
+                {x.orbit.map((o, i) => (
+                  <i key={o} className="bi-slot" style={{ "--a": `${(i / x.orbit.length) * 360}deg` } as React.CSSProperties}>
+                    <span className="bi-up"><b className={`chip c${i % 4}`}>{o}</b></span>
+                  </i>
+                ))}
+              </div>
             </div>
+            <div className="bi-hring">
+              {x.hub.map((h, i) => <i key={h} className="bi-slot" style={{ "--a": `${HUB[i]}deg` } as React.CSSProperties}><b className="bi-hp">{h}</b></i>)}
+            </div>
+            <div className="bi-core"><Logo /></div>
           </div>
-          <figcaption><span className="cb">{"{"}</span>{x.foot}<span className="cb">{"}"}</span></figcaption>
+          <figcaption>{x.foot}</figcaption>
         </figure>
       </div>
     </section>

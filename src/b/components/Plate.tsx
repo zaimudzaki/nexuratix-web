@@ -1,10 +1,11 @@
 import type { Motif, SceneId } from "@/lib/content";
 import { t } from "@/lib/i18n";
+import { AiStory, CoStory, GameStory, MktStory, PentaStory, TixStory } from "../chrome/Story";
 import { at, Browser, Channels, Chat, Growth, Leader, Network, Passport, Payout, Poster, Referral, Sales, Scan, Stage, Steps, Tiers, Toast, Ticket } from "../chrome/Mock";
 
 /**
- * Desain B: "Plate" bukan lagi ilustrasi canvas kota, tapi panggung mockup UI produk
- * sesuai solusi/tahap (e-ticket, scan gate, leaderboard, link agent, chat AI, dst).
+ * Desain B: "Plate" bukan lagi ilustrasi canvas kota. Enam solusi memakai adegan animasi otomatis
+ * (chrome/Story) yang menceritakan cara kerjanya; tahap & poster memakai panggung mockup UI produk.
  */
 export default function Plate({ scene, motif, className = "plate" }: { scene?: SceneId; motif?: Motif; seed?: number; className?: string }) {
   const k = scene ?? "poster";
@@ -17,35 +18,12 @@ const TONE: Record<string, "lime" | "ink" | "mist"> = {
 };
 
 const SCENE: Record<string, (m?: Motif) => React.ReactNode> = {
-  ticketing: () => <>
-    <Ticket s={at(8, 10, -5, 1.4, 44)} />
-    <Scan s={at(56, 6, 4, 0.8, 36)} />
-    <Payout s={at(40, 70, -2, 1.8, 54)} />
-  </>,
-  gamification: () => <>
-    <Leader s={at(8, 10, -3, 1.2, 48)} />
-    <Passport s={at(58, 14, 5, 0.8, 36)} lime />
-    <Toast s={at(46, 66, -2, 1.7, 48)} ico="★" a={t("Quest selesai: Bawa 3 teman", "Quest done: Bring 3 friends")} b="+300 poin · merch unlocked" />
-  </>,
-  marketing: () => <>
-    <Referral s={at(6, 12, -3, 1.4, 54)} />
-    <Channels s={at(58, 8, 4, 0.9, 36)} dark />
-    <Toast s={at(28, 70, 2, 1.8, 50)} ico="↗" a="Meta & TikTok Pixel" b={t("Konversi tercatat otomatis", "Conversions tracked automatically")} lime />
-  </>,
-  pentahelix: () => <>
-    <Network s={at(18, 8, -2, 1.1, 64)} dark />
-    <Toast s={at(4, 72, -4, 1.8, 42)} ico="✦" a="Sponsor quest" b={t("Booth ramai, laporan otomatis", "Busy booth, auto report")} />
-  </>,
-  cocreate: () => <>
-    <Steps s={at(8, 8, -3, 1.2, 46)} title="Event OS Lite" items={[[t("Konsep & IP", "Concept & IP"), true], ["Venue", true], [t("Rundown & RAB", "Rundown & budget"), true], ["Lineup", false], [t("Multi-kota", "Multi-city"), false]]} />
-    <Growth s={at(58, 16, 4, 0.8, 36)} lime />
-    <Toast s={at(36, 74, -2, 1.7, 46)} ico="⌘" a={t("Tim produksi terhubung", "Production team linked")} b={t("12 vendor · 3 kota", "12 vendors · 3 cities")} />
-  </>,
-  ai: () => <>
-    <Chat s={at(6, 8, -2, 1.3, 56)} dark />
-    <Sales s={at(64, 12, 5, 0.8, 30)} label={t("Insight", "Insight")} value="19.00" delta={t("jam ramai", "peak hour")} lime />
-    <Toast s={at(48, 74, -3, 1.8, 46)} ico="AI" a={t("Microsite dari poster", "Microsite from poster")} b={t("Selesai dalam 40 detik", "Done in 40 seconds")} />
-  </>,
+  ticketing: () => <TixStory />,
+  gamification: () => <GameStory />,
+  marketing: () => <MktStory />,
+  pentahelix: () => <PentaStory />,
+  cocreate: () => <CoStory />,
+  ai: () => <AiStory />,
   rancang: () => <>
     <Tiers s={at(8, 10, -3, 1.2, 56)} />
     <Toast s={at(46, 70, 3, 1.8, 48)} ico="✓" a={t("Modul dipilih", "Modules picked")} b="Ticketing · Referral · Scan" dark />

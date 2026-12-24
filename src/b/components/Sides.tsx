@@ -1,4 +1,4 @@
-import Plate from "@/components/Plate";
+import { ArenaScene, BuildScene } from "../chrome/Flat";
 import { home } from "@/lib/content";
 
 const ext = (h: string) => (h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -6,7 +6,7 @@ const Ar = () => <i className="pill-ar" aria-hidden="true"><svg viewBox="0 0 12 
 
 /**
  * Dua pintu masuk (Buy Tickets / Build Your Event), konten sama dengan A.
- * Desain B: dua panel membulat besar (gelap & lime) dengan ilustrasi panggung A sebagai "jendela",
+ * Desain B: dua panel membulat besar (gelap & lime) dengan ilustrasi flat (arena konser / panggung dibangun) sebagai "jendela",
  * link sebagai baris yang bergeser saat di-hover, dan tombol pil berpanah.
  */
 export default function Sides() {
@@ -21,7 +21,7 @@ export default function Sides() {
           {home.sides.map((s, i) => (
             <article key={s.who} className={`bs-card ${i ? "lime" : "ink"}`} data-tone={i ? "lime" : "dark"}>
               <div className="bs-win" data-cursor={s.who}>
-                {"scene" in s ? <Plate scene={s.scene} className="plate" /> : <Plate motif={s.motif} seed={s.seed} className="plate" />}
+                {i ? <BuildScene className="plate" /> : <ArenaScene className="plate" />}
                 <span className="bs-no">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <div className="bs-body">

@@ -1,0 +1,37 @@
+/* ═══ Ilustrasi vektor flat desain B (chrome/Flat.tsx) ═══════════════════════ */
+.fl { --mx: 0; --my: 0; position: relative; width: 100%; height: 100%; overflow: hidden; }
+.fl > svg { display: block; width: 100%; height: 100%; }
+.fl-l { transform: translate(calc(var(--mx) * var(--d) * -34px), calc(var(--my) * var(--d) * -16px)); transition: transform 0.8s var(--ease); }
+.fl-in { opacity: 0; transform: translateY(120px); transition: opacity 0.6s var(--ease), transform 1.1s var(--pop); transition-delay: calc(var(--i) * 110ms); }
+.fl.on .fl-in { opacity: 1; transform: none; }
+.fl-mono { font-family: var(--mono); font-weight: 700; letter-spacing: 0.08em; }
+.fl-disp { font-family: var(--disp); font-weight: 900; font-stretch: 112%; letter-spacing: -0.01em; }
+
+.fl-spin { animation: flSpin 34s linear infinite; }
+.fl-cab { animation: flSpin 34s linear infinite reverse; }
+.fl-wheel { animation: flSpin 0.9s linear infinite; }
+.fl-beam { animation: flSweep 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.4s); }
+.fl-blink { animation: flBlink 2.2s steps(2) infinite; animation-delay: calc(var(--i) * -0.37s); }
+.fl-bob { animation: flBob 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.27s); }
+.fl-twinkle { transform-box: fill-box; transform-origin: center; animation: flTw 3.2s ease-in-out infinite; }
+.fl-eq { transform-box: fill-box; transform-origin: left; animation: flEq 1.4s ease-in-out infinite alternate; }
+.fl-crane { animation: flCrane 7s ease-in-out infinite alternate; }
+.fl-hook { animation: flHook 3.6s ease-in-out infinite alternate; }
+.fl-progress-bar { transform-box: fill-box; transform-origin: left; animation: flProg 4.5s var(--ease) infinite; }
+.fl-gatebar { transform-box: fill-box; transform-origin: center top; animation: flSwing 4s ease-in-out infinite alternate; }
+.fl-headlight { animation: flBlink 1.8s ease-in-out infinite; }
+@keyframes flSpin { to { transform: rotate(360deg); } }
+@keyframes flSweep { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes flBlink { 50% { opacity: 0.25; } }
+@keyframes flBob { to { transform: translateY(-9px); } }
+@keyframes flTw { 50% { transform: scale(0.62) rotate(30deg); } }
+@keyframes flEq { from { transform: scaleX(0.25); } to { transform: scaleX(1); } }
+@keyframes flCrane { from { transform: rotate(-3deg); } to { transform: rotate(2.5deg); } }
+@keyframes flHook { to { transform: translateY(46px); } }
+@keyframes flProg { 0% { transform: scaleX(0.05); } 70%, 100% { transform: scaleX(1); } }
+@keyframes flSwing { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl *, .fl-train * { animation: none !important; }
+  .fl-in { opacity: 1; transform: none; transition: none; }
+}
