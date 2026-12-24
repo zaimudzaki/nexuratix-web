@@ -230,14 +230,16 @@ html.fx-cover .vb-curtain { visibility: visible; }
 
 /* ══ HERO ════════════════════════════════════════════════════════════════ */
 .bh { position: relative; padding-top: clamp(118px, 15vh, 160px); padding-bottom: 0; background: radial-gradient(90% 60% at 50% 0%, rgba(187, 242, 19, 0.08), transparent 70%), var(--ink); overflow: hidden; }
-.bh-copy { position: relative; z-index: 1; text-align: center; }
+.bh-copy { position: relative; z-index: 1; text-align: center; will-change: transform, opacity; }
+.bh-orbit { will-change: transform; }
+html.fl-scrolling .bh-em, html.fl-scrolling .bh-tick-tr { animation-play-state: paused; }
 .bh-tagrow { justify-content: center; opacity: 0.8; }
 .bh-tagrow span { color: var(--lime); }
 .bh-titlebox { position: relative; margin: clamp(30px, 6vh, 70px) auto 0; max-width: 1320px; }
 .orbit-b { position: absolute; left: -2%; right: -2%; top: 50%; width: 104%; height: auto; translate: 0 -50%; overflow: visible; pointer-events: none; }
-.ob-ring { fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.6; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35)); }
-.ob-dot.d0 path { fill: var(--lime); filter: drop-shadow(0 0 8px var(--lime)); }
-.ob-dot.d1 circle { fill: var(--blue); filter: drop-shadow(0 0 8px var(--blue)); }
+.ob-ring { fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.ob-dot.d0 path { fill: var(--lime); }
+.ob-dot.d1 circle { fill: var(--blue); }
 .ob-dot.d2 circle { fill: #fff; }
 .ob-dot.d2 .halo { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; }
 .ob-dot { transition: opacity 0.4s; }
@@ -254,12 +256,12 @@ html.fx-cover .vb-curtain { visibility: visible; }
 .bh-cue .hand.r { animation-delay: 0.2s; }
 @keyframes point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .bh-ctas { display: flex; gap: 10px; }
-.bh-card { --x: max(calc((100vw - 1240px) / 2), clamp(14px, 4vw, 56px)); --rad: 34px; position: relative; width: calc(100% - 2 * var(--x)); margin: clamp(36px, 6vh, 70px) auto 0; height: clamp(420px, 78vh, 860px); border-radius: var(--rad) var(--rad) 0 0; overflow: hidden; background: #000; isolation: isolate; }
+.bh-card { --x: max(calc((100vw - 1240px) / 2), clamp(14px, 4vw, 56px)); --rad: 34px; position: relative; will-change: transform; width: calc(100% - 2 * var(--x)); margin: clamp(36px, 6vh, 70px) auto 0; height: clamp(420px, 78vh, 860px); border-radius: var(--rad) var(--rad) 0 0; overflow: hidden; background: #000; isolation: isolate; }
 .bh-paint { position: absolute; inset: 0; }
 .bh-tagline { position: absolute; z-index: 3; left: clamp(14px, 2.4vw, 32px); top: clamp(14px, 2.4vw, 32px); max-width: min(46ch, 44%); box-shadow: 5px 5px 0 #000; }
 .bh-card .mk-word { font-size: 30cqw; opacity: 0.22; bottom: -0.1em; }
 
-.bh-tick { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; padding: 14px 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid rgba(187, 242, 19, 0.35); }
+.bh-tick { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; padding: 14px 0; background: rgba(0, 0, 0, 0.82); border-top: 1px solid rgba(187, 242, 19, 0.35); }
 .bh-tick-tr { display: flex; width: max-content; animation: tick 42s linear infinite; }
 .bh-tick-tr span { display: flex; }
 .bh-tick b { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font: 500 12px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }

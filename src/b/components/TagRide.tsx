@@ -16,7 +16,6 @@ const Tix = () => <svg viewBox="0 0 120 70" className="tr-sh tr-tix"><path d="M8
 const Dome = () => <svg viewBox="0 0 120 70" className="tr-sh tr-dome"><path d="M6 66a54 54 0 0 1 108 0z" fill="currentColor" stroke="#000" strokeWidth="4" /></svg>;
 const Lens = () => <svg viewBox="0 0 100 100" className="tr-sh tr-lens"><circle cx="42" cy="42" r="26" fill="#fff" stroke="#000" strokeWidth="8" /><path d="M62 62l26 26" stroke="#000" strokeWidth="12" strokeLinecap="round" /></svg>;
 const Plus = () => <svg viewBox="0 0 100 100" className="tr-sh tr-plus"><path d="M38 8h24v30h30v24H62v30H38V62H8V38h30z" fill="currentColor" stroke="#000" strokeWidth="4" strokeLinejoin="round" /></svg>;
-const Hand = () => <svg viewBox="0 0 60 70" className="tr-hand" aria-hidden="true"><path d="M22 66c-8-4-14-12-15-20l-3-14c-1-4 5-6 7-2l5 10V10c0-5 7-5 7 0v20-24c0-5 7-5 7 0v24-20c0-5 7-5 7 0v22-14c0-5 7-5 7 0v26c0 8-2 14-6 20z" fill="#fff" stroke="#000" strokeWidth="3.5" strokeLinejoin="round" /></svg>;
 
 export default function TagRide() {
   const box = useRef<HTMLElement>(null);
@@ -50,9 +49,7 @@ export default function TagRide() {
   return (
     <section ref={box} className="btr" data-tone="dark" aria-label="The trusted event ticketing platform for Indonesian communities. Discover, create, and celebrate your best moments.">
       <div className="tr-pin">
-        <p className="tr-cue lbl"><i className="lbl-o" />{t("Kenalan dulu", "Say hello")}<span>✦</span>{t("geser terus", "keep scrolling")} →</p>
         <div className="tr-track" aria-hidden="true">
-          <div className="tr-beat tr-open"><Hand /><span className="tr-say">Nexuratix<em> is…</em></span></div>
           {beats.map((b, i) => (
             <div key={i} className={`tr-beat b${i}`}>
               <div className="tr-chips">{b.chips.map((c) => <span key={c.l} className={`tr-chip c-${c.c}`} data-r={c.r} style={{ "--r": `${c.r}deg` } as CSSProperties}>{c.l}</span>)}</div>

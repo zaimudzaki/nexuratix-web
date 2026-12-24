@@ -12,12 +12,27 @@ import { FULL_D } from "@/lib/logo";
 const K = "#000", W = "#fff", L = "#bbf213", G = "#d9d9d9", B = "#2588ff";
 const S = { stroke: K, strokeWidth: 4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
+/* Saat halaman di-scroll, animasi SVG dijeda sebentar (html.fl-scrolling) supaya tidak digambar ulang tiap frame. */
+let scrollHooked = false;
+function hookScroll() {
+  if (scrollHooked || typeof window === "undefined") return;
+  scrollHooked = true;
+  let t = 0;
+  addEventListener("scroll", () => {
+    if (!t) document.documentElement.classList.add("fl-scrolling");
+    clearTimeout(t);
+    t = window.setTimeout(() => { document.documentElement.classList.remove("fl-scrolling"); t = 0; }, 180);
+  }, { passive: true });
+}
+
 /** Kotak pembungkus: kelas .on saat terlihat + posisi pointer untuk parallax per layer. */
 export function Flat({ className = "", vb, fit = "xMidYMax slice", children }: { className?: string; vb: string; fit?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("on", e.isIntersecting), { threshold: 0.15 });
+    hookScroll();
+    // .in: animasi masuk sekali saja (tidak diulang tiap keluar-masuk layar); .on: animasi loop jalan hanya saat terlihat
+    const io = new IntersectionObserver(([e]) => { el.classList.toggle("on", e.isIntersecting); if (e.isIntersecting) el.classList.add("in"); }, { threshold: 0.15 });
     io.observe(el);
     if (matchMedia("(hover: none)").matches) return () => io.disconnect();
     let raf = 0;
@@ -244,7 +259,7 @@ function ConcertRig({ cx, base, w, line }: { cx: number; base: number; w: number
 /** Sorot lampu dari atap ke arah penonton (bersilang), menyapu pelan. */
 function DownBeams({ pts, y0, y1 }: { pts: [number, number][]; y0?: number; y1: number }) {
   return (
-    <g style={{ mixBlendMode: "screen" }}>
+    <g>
       {pts.map(([px, tx], i) => (
         <polygon key={i} className="fl-beam" style={{ transformOrigin: `${px}px ${y0 ?? 0}px`, "--i": i } as CSSProperties} points={`${px - 8},${y0} ${px + 8},${y0} ${tx + 90},${y1} ${tx - 90},${y1}`} fill={i % 2 ? B : W} opacity={i % 2 ? 0.34 : 0.26} />
       ))}
@@ -398,7 +413,7 @@ function Row({ x0, x1, base, seed, hMin, hMax, skip, house = false }: { x0: numb
         out.push(<g key={k}><rect x={x} y={base - h} width={w} height={h} fill={fill} {...S} />{win}</g>);
       }
     }
-    x += w + (house ? 26 + r() * 40 : -4 + r() * 10);
+    x += w + (house ? 18 + r() * 28 : -4 + r() * 6);
   }
   return <>{out}</>;
 }
@@ -525,29 +540,32 @@ function Firework({ x, y, r, fill, i }: { x: number; y: number; r: number; fill:
 export function CityStrip({ w, h, stage, seed }: { w: number; h: number; stage: number; seed: number }) {
   const base = h - 120;
   const parts: ReactNode[] = [];
+  // lapisan belakang: deretan gedung pudar di seluruh lebar (seperti A), landmark tetap di depan
+  parts.push(<g key="back" opacity={0.35}><Row x0={-20} x1={w + 20} base={base} seed={seed + 99} hMin={stage === 0 ? 60 : 120} hMax={stage === 0 ? 120 : 260} skip={[]} /></g>);
   if (stage === 0) {
-    const spots: [number, number][] = [[w * 0.2, 110], [w * 0.52, 110], [w * 0.84, 80]];
+    const spots: [number, number][] = [[w * 0.2, 100], [w * 0.52, 100], [w * 0.84, 70]];
     parts.push(<Row key="r" x0={10} x1={w} base={base} seed={seed} hMin={40} hMax={70} skip={spots} house />);
+    parts.push(<Row key="r2" x0={w * 0.62} x1={w * 0.74} base={base} seed={seed + 3} hMin={70} hMax={120} skip={[]} />);
     parts.push(<CandiBentar key="cb" x={w * 0.2} base={base} />);
     parts.push(<g key="ps"><rect x={w * 0.52 - 80} y={base - 110} width={18} height={110} fill={W} {...S} /><rect x={w * 0.52 + 62} y={base - 110} width={18} height={110} fill={W} {...S} /><Tag x={w * 0.52} y={base - 150} w={200} label="PENTAS" /></g>);
     parts.push(<JamGadang key="jg" x={w * 0.84} base={base} />);
   }
   if (stage === 1) {
-    const spots: [number, number][] = [[w * 0.22, 200], [w * 0.52, 140], [w * 0.82, 120]];
+    const spots: [number, number][] = [[w * 0.22, 185], [w * 0.52, 125], [w * 0.82, 105]];
     parts.push(<Row key="r" x0={0} x1={w} base={base} seed={seed} hMin={70} hMax={150} skip={spots} />);
     parts.push(<GedungSate key="gs" x={w * 0.22} base={base} />);
     parts.push(<Gor key="gor" x={w * 0.52} base={base} />);
     parts.push(<TrussStage key="ts" x={w * 0.82} base={base} w={200} h={130} label="LIVE" />);
   }
   if (stage === 2) {
-    const spots: [number, number][] = [[w * 0.2, 280], [w * 0.56, 150], [w * 0.84, 130]];
+    const spots: [number, number][] = [[w * 0.2, 275], [w * 0.56, 135], [w * 0.84, 125]];
     parts.push(<Row key="r" x0={0} x1={w} base={base} seed={seed} hMin={90} hMax={190} skip={spots} />);
     parts.push(<Suramadu key="sr" x0={w * 0.2 - 270} x1={w * 0.2 + 270} base={base} />);
     parts.push(<ExpoHall key="ex" x={w * 0.56} base={base} />);
     parts.push(<TrussStage key="ts" x={w * 0.84} base={base} w={240} h={160} label="SOLD OUT" />);
   }
   if (stage === 3) {
-    const spots: [number, number][] = [[w * 0.14, 100], [w * 0.38, 160], [w * 0.74, 260]];
+    const spots: [number, number][] = [[w * 0.14, 95], [w * 0.38, 145], [w * 0.74, 225]];
     parts.push(<Row key="r" x0={0} x1={w} base={base} seed={seed} hMin={110} hMax={230} skip={spots} />);
     parts.push(<Monas key="mn" x={w * 0.14} base={base} />);
     parts.push(<Stadium key="sd" x={w * 0.38} base={base} />);

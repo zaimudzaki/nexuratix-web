@@ -20,11 +20,11 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
     const el = sec.current!, wd = world.current!;
     if (reduced() || innerWidth < 760) { el.classList.add("static"); return; }
     const ctx = gsap.context(() => {
-      const dist = () => wd.scrollWidth - innerWidth * 0.55;
+      const dist = () => wd.scrollWidth - innerWidth; // berhenti tepat di ujung kanan kota, tidak ada lime kosong
       const tw = gsap.to(wd, {
         x: () => -dist(), ease: "none",
         scrollTrigger: {
-          trigger: el, start: "top top", end: () => `+=${dist() * 1.1}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
+          trigger: el, start: "top top", end: () => `+=${dist() * 1.15}`, pin: true, scrub: 0.7, invalidateOnRefresh: true,
           onUpdate: (st) => {
             el.style.setProperty("--p", st.progress.toFixed(3));
             setCur(Math.min(stages.length - 1, Math.floor(st.progress * stages.length * 0.999)));

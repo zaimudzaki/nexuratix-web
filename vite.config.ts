@@ -36,7 +36,7 @@ const variantB = (): Plugin => ({
   },
   transformIndexHtml: (html) =>
     html
-      .replace(/<!-- fx-head:[^>]*-->/, `<script>try{var h=document.documentElement,s=sessionStorage;h.classList.add("vb");if((s.getItem("nxb-fx")||!s.getItem("nxb-pre"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-cover")}catch(e){}</script>`)
+      .replace(/<!-- fx-head:[^>]*-->/, `<script>try{var h=document.documentElement,s=sessionStorage;h.classList.add("vb");if((s.getItem("nxb-fx")||!s.getItem("nxb-pre"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-cover")}catch(e){}</script><style>html.fx-cover{background:#bbf213 radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.5px) 0 0/24px 24px}html.fx-cover body{background:transparent!important}</style>`)
       .replace("<html", '<html data-variant="b"'),
 });
 
