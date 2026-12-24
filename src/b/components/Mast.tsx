@@ -64,7 +64,8 @@ export default function Mast({ current }: { current?: string; cta?: { label: str
   const hover = (d: Drop) => ({ onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && enter(d), onPointerLeave: (e: React.PointerEvent) => e.pointerType === "mouse" && leave() });
   const toggle = (d: Drop) => () => setDrop(drop === d ? null : d);
   const inSolution = ["creator", "ecosystem", "solutions"].includes(current ?? "");
-  const so = sitemap.creator;
+  // Guidebook sudah jadi menu sendiri, jadi tidak diulang di dalam Solution
+  const so = { ...sitemap.creator, pages: sitemap.creator.pages.filter((p) => p.id !== "guidebook") };
   const on = (id: string) => (current === id ? { className: "on", "aria-current": "page" as const } : {});
 
   return (

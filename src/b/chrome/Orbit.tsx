@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { gsap, reduced } from "../lib/motion";
 
 /**
@@ -8,7 +8,7 @@ import { gsap, reduced } from "../lib/motion";
  */
 export default function Orbit({ className = "", tilt = -9, follow = false, draw = true, ry = 150 }: { className?: string; tilt?: number; follow?: boolean; draw?: boolean; ry?: number }) {
   const box = useRef<SVGSVGElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const svg = box.current!;
     const ring = svg.querySelector<SVGEllipseElement>(".ob-ring")!;
     const dots = Array.from(svg.querySelectorAll<SVGGElement>(".ob-dot"));
@@ -24,8 +24,8 @@ export default function Orbit({ className = "", tilt = -9, follow = false, draw 
     const ctx = gsap.context(() => {
       if (draw) {
         const len = ring.getTotalLength();
-        gsap.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, ease: "power3.inOut", delay: 0.4, clearProps: "strokeDasharray,strokeDashoffset" });
-        gsap.from(dots, { scale: 0, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)", stagger: 0.12, delay: 1.4 });
+        gsap.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: "power3.inOut", delay: 0.1, clearProps: "strokeDasharray,strokeDashoffset" });
+        gsap.from(dots, { scale: 0, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)", stagger: 0.12, delay: 1 });
       }
       gsap.to(st, { a: Math.PI * 2, duration: 38, repeat: -1, ease: "none", onUpdate: place });
     }, svg);

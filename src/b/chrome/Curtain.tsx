@@ -31,7 +31,6 @@ export default function Curtain() {
     const el = box.current!;
     const panel = el.querySelector<HTMLElement>(".cur-panel")!;
     const name = el.querySelector<HTMLElement>(".cur-name")!;
-    const num = el.querySelector<HTMLElement>(".cur-num")!;
     const rm = reduced();
     const bits = el.querySelectorAll<HTMLElement>(".cur-bit");
     gsap.set(bits, { scale: 0 });
@@ -44,7 +43,6 @@ export default function Curtain() {
     // ── masuk halaman ──
     let from: { n?: string } | null = null;
     try { from = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); } catch { /* */ }
-    const first = !sessionStorage.getItem(PRE);
     try { sessionStorage.setItem(PRE, "1"); } catch { /* */ }
 
     const lift = (delay = 0) => gsap.timeline({ delay, onComplete: () => { el.classList.remove("on"); h.classList.remove("fx-cover"); } })
@@ -56,16 +54,8 @@ export default function Curtain() {
     requestAnimationFrame(() => h.classList.remove("fx-boot"));
     if (rm) { el.classList.remove("on"); h.classList.remove("fx-cover"); }
     else if (from) { el.classList.add("on"); name.textContent = from.n ?? ""; gsap.set(panel, { yPercent: 0 }); gsap.set(bits, { scale: 1 }); lift(0.15); }
-    else if (first) {
-      el.classList.add("on", "pre");
-      gsap.set(panel, { yPercent: 0 });
-      pop(0.2);
-      const o = { v: 0 };
-      gsap.timeline()
-        .to(o, { v: 100, duration: 1.5, ease: "power2.inOut", onUpdate: () => { num.textContent = String(Math.round(o.v)).padStart(3, "0"); } })
-        .add(() => { el.classList.remove("pre"); name.textContent = "Nexuratix"; })
-        .add(() => { lift(0.1); });
-    } else { el.classList.remove("on"); h.classList.remove("fx-cover"); }
+    // pertama kali buka web: tanpa pembuka, langsung masuk ke halaman
+    else { el.classList.remove("on"); h.classList.remove("fx-cover"); }
 
     // ── keluar halaman ──
     const click = (e: MouseEvent) => {

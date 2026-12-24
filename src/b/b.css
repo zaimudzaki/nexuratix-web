@@ -257,7 +257,7 @@ html.fl-scrolling .bh-em, html.fl-scrolling .bh-tick-tr { animation-play-state: 
 .bh-cue .hand.r { animation-delay: 0.2s; }
 @keyframes point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .bh-ctas { display: flex; gap: 10px; }
-.bh-card { --x: max(calc((100vw - 1240px) / 2), clamp(14px, 4vw, 56px)); --rad: 34px; position: relative; will-change: transform; width: calc(100% - 2 * var(--x)); margin: clamp(36px, 6vh, 70px) auto 0; height: clamp(420px, 78vh, 860px); border-radius: var(--rad) var(--rad) 0 0; overflow: hidden; background: #000; isolation: isolate; }
+.bh-card { --x: 0px; --rad: 0px; /* panggung menyambung penuh selebar halaman */ position: relative; will-change: transform; width: calc(100% - 2 * var(--x)); margin: clamp(36px, 6vh, 70px) auto 0; height: clamp(420px, 78vh, 860px); border-radius: var(--rad) var(--rad) 0 0; overflow: hidden; background: #000; isolation: isolate; }
 .bh-paint { position: absolute; inset: 0; }
 .bh-tagline { position: absolute; z-index: 3; left: clamp(14px, 2.4vw, 32px); top: clamp(14px, 2.4vw, 32px); max-width: min(46ch, 44%); box-shadow: 5px 5px 0 #000; }
 .bh-card .mk-word { font-size: 30cqw; opacity: 0.22; bottom: -0.1em; }

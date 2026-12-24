@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { home, solutions } from "@/lib/content";
 import Orbit from "../chrome/Orbit";
 import { StageScene } from "../chrome/Flat";
@@ -33,16 +33,17 @@ export default function Hero({ title, variant = "buyer", ctas }: { title: string
   const lines = title.map((l) => l.split(" "));
   const lastLine = lines.length - 1;
 
-  useEffect(() => {
+  // useLayoutEffect: animasi masuk dipasang sebelum frame pertama tergambar (tanpa kedip judul penuh lalu hilang)
+  useLayoutEffect(() => {
     const el = box.current!;
     if (reduced()) return;
     const ctx = gsap.context(() => {
       // intro: huruf melompat masuk dengan rotasi 3D (elastis), lalu keterangan & kartu
       const s = SplitText.create(el.querySelectorAll(".bh-w"), { type: "chars", charsClass: "bh-c" });
-      gsap.from(s.chars, { yPercent: 105, rotateX: -80, autoAlpha: 0, duration: 1.2, ease: "elastic.out(1,0.75)", stagger: 0.028, delay: 0.25 });
-      gsap.from(".bh-em", { yPercent: 60, autoAlpha: 0, filter: "blur(10px)", duration: 1.2, ease: "power3.out", delay: 0.9 });
-      if (el.querySelector(".bh-meta")) gsap.from(".bh-meta > *", { y: 18, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 1.1 });
-      gsap.from(".bh-card", { y: 120, scale: 0.92, autoAlpha: 0, duration: 1.4, ease: "power4.out", delay: 0.8 });
+      gsap.from(s.chars, { yPercent: 105, rotateX: -80, autoAlpha: 0, duration: 1.2, ease: "elastic.out(1,0.75)", stagger: 0.028, delay: 0.05 });
+      gsap.from(".bh-em", { yPercent: 60, autoAlpha: 0, filter: "blur(10px)", duration: 1.2, ease: "power3.out", delay: 0.55 });
+      if (el.querySelector(".bh-meta")) gsap.from(".bh-meta > *", { y: 18, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.8 });
+      gsap.from(".bh-card", { y: 120, scale: 0.92, autoAlpha: 0, duration: 1.4, ease: "power4.out", delay: 0.45 });
       // scroll: judul naik & memudar, kartu panggung melebar penuh & sudutnya menghilang
       gsap.to(".bh-copy", { y: -90, autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "45% top", scrub: true } });
       gsap.to(".bh-orbit", { scale: 0.92, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "45% top", scrub: true } });
