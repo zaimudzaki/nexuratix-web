@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { home, solutions } from "@/lib/content";
 import Orbit from "../chrome/Orbit";
 import { StageScene } from "../chrome/Flat";
@@ -14,6 +14,21 @@ type Variant = "buyer" | "creator" | "home";
  */
 export default function Hero({ title, variant = "buyer", ctas }: { title: string[]; variant?: Variant; ctas?: readonly { label: string; href: string; solid?: boolean }[] }) {
   const box = useRef<HTMLElement>(null);
+  // tinggi elips orbit dihitung dari tinggi judul, supaya cincin hanya melingkari judul (tidak menembus kartu panggung)
+  const [ry, setRy] = useState(130);
+  useEffect(() => {
+    const t = box.current!.querySelector<HTMLElement>(".bh-title")!;
+    const fit = () => {
+      const r = t.getBoundingClientRect(); const s = (r.width * 1.04) / 1000;
+      const v = Math.max(70, Math.round((r.height * 0.6) / s));
+      setRy(v);
+      // pusat elips tepat di tengah judul (tanpa translate CSS yang bentrok dengan gerak gsap)
+      t.parentElement!.style.setProperty("--ot", `${r.height / 2 - ((2 * v + 100) * s) / 2}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(t);
+    return () => ro.disconnect();
+  }, []);
   const ticker = useMemo(() => (variant === "home" ? home.intro.orbit : solutions.map((s) => s.title)), [variant]);
   const lines = title.map((l) => l.split(" "));
   const lastLine = lines.length - 1;
@@ -41,7 +56,7 @@ export default function Hero({ title, variant = "buyer", ctas }: { title: string
     <section id="hero" ref={box} className={`bh bh-${variant}`} data-tone="dark">
       <div className="bh-copy wrap">
         <div className="bh-titlebox">
-          <Orbit className="bh-orbit" follow tilt={-6} ry={235} />
+          <Orbit className="bh-orbit" follow tilt={-4} ry={ry} />
           <h1 className="bh-title" aria-label={title.join(" ")}>
             {lines.map((ws, i) => (
               <span key={i} className={`bh-ln l${i}`} aria-hidden="true">

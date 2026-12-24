@@ -235,7 +235,8 @@ html.fx-cover .vb-curtain { visibility: visible; }
 html.fl-scrolling .bh-em, html.fl-scrolling .bh-tick-tr { animation-play-state: paused; }
 .bh-tagrow { justify-content: center; opacity: 0.8; }
 .bh-tagrow span { color: var(--lime); }
-.bh-titlebox { position: relative; margin: clamp(30px, 6vh, 70px) auto 0; max-width: 1320px; }
+.bh-titlebox { position: relative; margin: clamp(30px, 6vh, 70px) auto clamp(56px, 10vh, 110px); max-width: 1320px; }
+.bh-titlebox .orbit-b { top: var(--ot, 0px); translate: none; }
 .orbit-b { position: absolute; left: -2%; right: -2%; top: 50%; width: 104%; height: auto; translate: 0 -50%; overflow: visible; pointer-events: none; }
 .ob-ring { fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .ob-dot.d0 path { fill: var(--lime); }
