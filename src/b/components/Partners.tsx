@@ -1,4 +1,9 @@
 import { home, partnerLogos } from "@/lib/content";
+import { logoBg } from "../lib-logo-bg";
+
+/* versi B logo: latar putih dibuang + dipotong rapat (public/partners-b), supaya ukurannya seragam */
+const bSrc = (s: string) => s.replace(/partners\//, "partners-b/").replace(/\.(png|jpe?g)$/, ".webp");
+const bgOf = (s: string) => logoBg[s.split("/").pop() || ""];
 
 type L = (typeof partnerLogos)[number];
 
@@ -9,8 +14,8 @@ function Row({ items, reverse = false, speed }: { items: L[]; reverse?: boolean;
     <div className="lw-row">
       <div className={`lw-track${reverse ? " rev" : ""}`} style={{ animationDuration: `${speed}s` }}>
         {twice.map((p, i) => (
-          <span key={i} className={`lw-cell${p.dark ? " dark" : ""}`} aria-hidden={i >= items.length}>
-            <img src={p.src} alt={i < items.length ? p.name : ""} loading="lazy" decoding="async" draggable={false} />
+          <span key={i} className={`lw-cell${p.dark ? " dark" : ""}${bgOf(p.src) ? " tint" : ""}`} style={bgOf(p.src) ? { background: bgOf(p.src) } : undefined} aria-hidden={i >= items.length}>
+            <img src={bSrc(p.src)} alt={i < items.length ? p.name : ""} loading="eager" decoding="async" draggable={false} />
           </span>
         ))}
       </div>

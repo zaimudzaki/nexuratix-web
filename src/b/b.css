@@ -400,11 +400,14 @@ details[open] .bq-x { rotate: 135deg; background: var(--lime); border-color: var
 .lw-row { overflow: hidden; padding: 6px 0; }
 .lw-track { display: flex; width: max-content; animation: tick 60s linear infinite; }
 .lw-track.rev { animation-direction: reverse; }
-.lw:hover .lw-track { animation-play-state: paused; }
+.lw-track { will-change: transform; }
 .lw-cell { display: grid; place-items: center; width: clamp(150px, 15vw, 220px); height: clamp(90px, 8.4vw, 120px); margin-right: 12px; border-radius: 20px; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 #000; transition: translate 0.35s var(--pop), box-shadow 0.35s, background 0.3s; }
-.lw-cell img { max-width: 64%; max-height: 60%; object-fit: contain; transition: transform 0.35s var(--pop); }
+.lw-cell img { width: 68%; height: 56%; object-fit: contain; border-radius: 10px; transition: transform 0.35s var(--pop); }
 .lw-cell.dark { background: #000; }
 .lw-cell:hover { translate: 0 -5px; box-shadow: 6px 9px 0 #000; background: var(--lime); }
+.lw-cell.tint { overflow: hidden; }
+.lw-cell.tint img { width: 74%; height: 66%; }
+.lw-cell.tint:hover { background: inherit; }
 .lw-cell:hover img { transform: scale(1.08); }
 
 /* ══ NEXURAVERSE ═════════════════════════════════════════════════════════ */
