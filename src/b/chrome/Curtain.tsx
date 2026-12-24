@@ -52,6 +52,8 @@ export default function Curtain() {
       .to(panel, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "-=0.15")
       .fromTo("#main > *:first-child", { y: 60 }, { y: 0, duration: 1.1, ease: "power3.out", clearProps: "transform" }, "-=0.6");
 
+    // tirai sudah terpasang: lapisan lime sementara dari <head> (menutup halaman sejak frame pertama) boleh dilepas
+    requestAnimationFrame(() => h.classList.remove("fx-boot"));
     if (rm) { el.classList.remove("on"); h.classList.remove("fx-cover"); }
     else if (from) { el.classList.add("on"); name.textContent = from.n ?? ""; gsap.set(panel, { yPercent: 0 }); gsap.set(bits, { scale: 1 }); lift(0.15); }
     else if (first) {
