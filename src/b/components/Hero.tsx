@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
 import { home, solutions, tagline } from "@/lib/content";
-import { t } from "@/lib/i18n";
 import Orbit from "../chrome/Orbit";
 import { StageScene } from "../chrome/Flat";
 import { gsap, reduced, SplitText } from "../lib/motion";
@@ -42,9 +41,8 @@ export default function Hero({ title, variant = "buyer", ctas }: { title: string
   return (
     <section id="hero" ref={box} className={`bh bh-${variant}`} data-tone="dark">
       <div className="bh-copy wrap">
-        <p className="bh-tagrow lbl"><i className="lbl-o" />{variant === "home" ? "Nexuratix" : "Nexuraverse"}<span>✦</span>{t("Dibuat di Indonesia", "Made in Indonesia")}</p>
         <div className="bh-titlebox">
-          <Orbit className="bh-orbit" follow />
+          <Orbit className="bh-orbit" follow tilt={-6} ry={235} />
           <h1 className="bh-title" aria-label={title.join(" ")}>
             {lines.map((ws, i) => (
               <span key={i} className={`bh-ln l${i}`} aria-hidden="true">
@@ -56,22 +54,20 @@ export default function Hero({ title, variant = "buyer", ctas }: { title: string
             ))}
           </h1>
         </div>
-        <div className="bh-meta">
-          <p className="curly"><i className="curly-ic" aria-hidden="true">✦</i><span>{tagline}</span></p>
-          {ctas ? (
+        {ctas && (
+          <div className="bh-meta">
             <p className="bh-ctas">
               {ctas.map((c) => {
                 const ext = c.href.startsWith("http");
                 return <a key={c.label} className={`pill${c.solid ? " solid" : ""}`} href={c.href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined}>{c.label}{ext ? " ↗" : ""}</a>;
               })}
             </p>
-          ) : (
-            <p className="bh-cue"><span className="hand" aria-hidden="true">☞</span>{t("Scroll untuk mulai", "Scroll to begin")}<span className="hand r" aria-hidden="true">☜</span></p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-      <div className="bh-card" data-cursor={t("Geser", "Move")}>
+      <div className="bh-card">
         <StageScene className="bh-paint" />
+        <p className="curly bh-tagline"><i className="curly-ic" aria-hidden="true">✦</i><span>{tagline}</span></p>
         <div className="bh-tick" aria-hidden="true">
           <div className="bh-tick-tr">
             {[0, 1].map((k) => <span key={k}>{ticker.map((x) => <b key={x}>{x}<i>✦</i></b>)}</span>)}

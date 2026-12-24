@@ -9,7 +9,7 @@ import { gsap, reduced } from "../lib/motion";
  * "Bagaimana Nexuraverse tumbuh" desain B. Format sama dengan A: judul + tahap aktif di kiri atas,
  * kota yang bergeser ke samping saat di-scroll (pin) sampai tahap terakhir, kereta NX EXPRESS melaju
  * di rel, papan fitur (bentuk tiket) muncul satu per satu saat kereta lewat.
- * Gaya B: ilustrasi vektor flat (rumah, candi, gapura PENTAS, menara jam, gedung, festival) di atas lime.
+ * Gaya B: ilustrasi vektor flat dengan landmark Indonesia seperti A (Candi Bentar, Jam Gadang, Gedung Sate, GOR, Suramadu, expo, Monas, stadion, panggung konser) di atas lime; papan fitur tergantung dari tali di langit sehingga tidak menutupi bangunan.
  * Layar kecil / reduced motion: tiap tahap ditumpuk vertikal dengan papan fiturnya.
  */
 export default function Line({ id, title, stages, signs }: { id: string; title: string; stages: Stage[]; signs: Sign[] }) {
@@ -33,7 +33,7 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
         },
       });
       wd.querySelectorAll<HTMLElement>(".bct-sign").forEach((s) => {
-        gsap.from(s, { scale: 0, rotate: gsap.utils.random(-25, 25), y: 60, transformOrigin: "50% 100%", duration: 0.8, ease: "back.out(2)", scrollTrigger: { trigger: s, containerAnimation: tw, start: "left 62%", toggleActions: "play none none reverse" } });
+        gsap.from(s, { scale: 0, rotate: gsap.utils.random(-25, 25), y: -40, transformOrigin: "50% 0%", duration: 0.8, ease: "back.out(2)", scrollTrigger: { trigger: s, containerAnimation: tw, start: "left 62%", toggleActions: "play none none reverse" } });
       });
     }, el);
     return () => ctx.revert();
@@ -58,12 +58,12 @@ export default function Line({ id, title, stages, signs }: { id: string; title: 
           return (
             <div key={st.roman} className="bct-seg">
               <div className="bct-seg-head"><b>{st.roman}</b><span>{st.name}</span><p>{st.text}</p></div>
-              <CityStrip w={1600} h={560} stage={i} seed={7 + i * 13} />
+              <CityStrip w={1200} h={560} stage={i} seed={7 + i * 13} />
               <ul className="bct-signs">
                 {mine.map((g, k) => {
                   n++;
                   return (
-                    <li key={g.label} className="bct-sign" style={{ "--k": (k + 1) / (mine.length + 1), "--hgt": `${[150, 230, 190, 260][k % 4]}px` } as CSSProperties}>
+                    <li key={g.label} className="bct-sign" style={{ "--k": (k + 1) / (mine.length + 1), "--hgt": `${[18, 64, 38, 84][k % 4]}px` } as CSSProperties}>
                       <span className="bct-no">{String(n).padStart(2, "0")}</span>
                       <Icon id={g.icon} />
                       <i aria-hidden="true" />

@@ -32,8 +32,9 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
         <a className="pill solid big" href={href} data-magnet><span>{cta}</span><i className="pill-ar" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></i></a>
       </div>
 
-      <div className="sf-scene" data-cursor="GATE">
+      <div className="sf-scene">
         <GateScene />
+        <p className="sf-hint" aria-hidden="true"><i>✦</i>{t("Klik penonton, antar masuk gate", "Tap a fan to walk them through the gate")}</p>
       </div>
 
       <div className="sf-cols wrap">
@@ -57,7 +58,7 @@ export default function Street({ title, cta, href }: { title: string; cta: strin
 
       <div className="sf-street" data-round aria-hidden="true">
         <p className="sf-big">{"NEXURATIX".split("").map((c, k) => <span key={k} style={{ "--k": k } as React.CSSProperties}>{c}</span>)}</p>
-        <p className="sf-sub"><span>Nexuratix</span><span>✦</span><span>Nexuraverse</span><span>✦</span><span>{t("Dibuat di Indonesia", "Made in Indonesia")}</span></p>
+        <p className="sf-sub"><span>Nexuratix</span><span>✦</span><span>Nexuraverse</span></p>
       </div>
 
       <div className="sf-bar wrap">

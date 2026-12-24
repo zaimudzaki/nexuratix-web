@@ -6,13 +6,13 @@ import { gsap, reduced } from "../lib/motion";
  * lalu tiga "planet" (bintang lime, titik biru, titik putih) berputar pelan di jalurnya.
  * Dengan `follow`, cincin sedikit mengikuti posisi mouse.
  */
-export default function Orbit({ className = "", tilt = -9, follow = false, draw = true }: { className?: string; tilt?: number; follow?: boolean; draw?: boolean }) {
+export default function Orbit({ className = "", tilt = -9, follow = false, draw = true, ry = 150 }: { className?: string; tilt?: number; follow?: boolean; draw?: boolean; ry?: number }) {
   const box = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = box.current!;
     const ring = svg.querySelector<SVGEllipseElement>(".ob-ring")!;
     const dots = Array.from(svg.querySelectorAll<SVGGElement>(".ob-dot"));
-    const rx = 480, ry = 150, cx = 500, cy = 200;
+    const rx = 480, cx = 500, cy = ry + 50;
     const st = { a: 0 };
     const place = () => dots.forEach((d, i) => {
       const a = st.a + (i * Math.PI * 2) / dots.length + [0, 2.3, 4.1][i] * 0.2;
@@ -38,10 +38,10 @@ export default function Orbit({ className = "", tilt = -9, follow = false, draw 
       off = () => removeEventListener("pointermove", mv);
     }
     return () => { ctx.revert(); off(); };
-  }, [follow, draw]);
+  }, [follow, draw, ry]);
   return (
-    <svg ref={box} className={`orbit-b ${className}`} viewBox="0 0 1000 400" style={{ rotate: `${tilt}deg` }} aria-hidden="true">
-      <ellipse className="ob-ring" cx="500" cy="200" rx="480" ry="150" />
+    <svg ref={box} className={`orbit-b ${className}`} viewBox={`0 0 1000 ${ry * 2 + 100}`} style={{ rotate: `${tilt}deg` }} aria-hidden="true">
+      <ellipse className="ob-ring" cx="500" cy={ry + 50} rx="480" ry={ry} />
       <g className="ob-dot d0"><path d="M0-13L3.4-3.4 13 0 3.4 3.4 0 13-3.4 3.4-13 0-3.4-3.4z" /></g>
       <g className="ob-dot d1"><circle r="8" /></g>
       <g className="ob-dot d2"><circle r="6" /><circle r="11" className="halo" /></g>

@@ -85,7 +85,9 @@ export default function Curtain() {
       }
       if (rm) return;
       e.preventDefault();
-      const n = (a.dataset.fx || a.textContent || "").replace(/[→↗←]/g, "").trim().slice(0, 40);
+      const tx = a.dataset.fx || (() => { const c = a.cloneNode(true) as HTMLElement; c.querySelectorAll("small").forEach((x) => x.remove()); return c.textContent || ""; })();
+      // judul saja: tanpa "Sebelumnya/Berikutnya" (di <small>) dan tanpa nomor urut di depan
+      const n = tx.replace(/[→↗←]/g, "").replace(/^\s*\d+\.\s*/, "").trim().slice(0, 40);
       try { sessionStorage.setItem(KEY, JSON.stringify({ n })); } catch { /* */ }
       el.classList.add("on");
       name.textContent = n;

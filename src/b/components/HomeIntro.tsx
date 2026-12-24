@@ -1,5 +1,6 @@
 import Logo from "@/components/Logo";
 import { home } from "@/lib/content";
+import TagRide from "./TagRide";
 
 /**
  * Pembuka Home (konten & format sama dengan A): kiri kicker, judul, teks, empat alasan bernomor;
@@ -10,6 +11,8 @@ const HUB = [-90, 150, 30];
 export default function HomeIntro() {
   const x = home.intro;
   return (
+    <>
+    <TagRide />
     <section id="about" className="bi b-light" data-tone="light" aria-labelledby="intro-title">
       <div className="wrap bi-in">
         <div className="bi-copy">
@@ -42,5 +45,6 @@ export default function HomeIntro() {
         </figure>
       </div>
     </section>
+    </>
   );
 }

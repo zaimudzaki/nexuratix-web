@@ -134,7 +134,7 @@ src/b/
   b.css         gaya B;  b-mock.css  mockup UI;  b-legacy.css  gaya untuk komponen A yang dipakai ulang
 ```
 
-B sengaja tidak memakai gaya visual A sama sekali: tidak ada ilustrasi canvas kota/panggung, ikon stiker, atau font A. Visualnya berupa ilustrasi vektor flat (panggung, gate, kota + kereta, arena; `chrome/Flat.tsx`), adegan animasi otomatis untuk 6 solusi (`chrome/Story.tsx`), dan mockup UI produk (`chrome/Mock.tsx`), dengan font Archivo (judul), Inter Tight (teks), Space Mono (label), dan STIX Two Text (aksen miring). Import `@/components/X` dari mana pun, termasuk import relatif antar komponen A, otomatis memakai versi B kalau ada.
+B sengaja tidak memakai gaya visual A sama sekali: tidak ada ilustrasi canvas kota/panggung, ikon stiker, atau font A. Visualnya berupa ilustrasi vektor flat (panggung konser beratap lengkung, gate dengan mini game klik penonton, kota landmark Indonesia + kereta, arena; `chrome/Flat.tsx`), adegan animasi otomatis untuk 6 solusi dengan panel langkah yang sinkron (`chrome/Story.tsx`, `components/Plate.tsx`), section tagline geser ke samping di Home (`components/TagRide.tsx`), dan mockup UI produk (`chrome/Mock.tsx`), dengan font Archivo (judul), Inter Tight (teks), Space Mono (label), dan STIX Two Text (aksen miring). Import `@/components/X` dari mana pun, termasuk import relatif antar komponen A, otomatis memakai versi B kalau ada.
 
 Di dalam `src/b`, pakai import relatif untuk sesama file B, atau `@a/components/X` untuk mengambil versi A asli (misalnya ilustrasi canvas kota).
 
